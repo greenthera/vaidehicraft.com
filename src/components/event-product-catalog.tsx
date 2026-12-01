@@ -44,8 +44,8 @@ export function EventProductCatalog({ products }: { products: EventCard[] }) {
       {visible.map((product, index) => <Fragment key={product.slug}><article className="border-t border-[#bca98b]/60 pt-6 sm:pt-8">
         <div className="mb-5 flex items-center justify-between text-[10px] uppercase tracking-[0.18em] text-[#815027] sm:mb-8"><span>Infinity edit / {String(products.findIndex(item => item.slug === product.slug) + 1).padStart(2, "0")}</span><span>{categoryLabel(product.category)}</span></div>
         <div className="flex flex-col gap-7 sm:gap-10 lg:flex-row lg:items-center lg:gap-16">
-          <EventProductLink href={product.href} aria-label={`Discover ${product.name}`} className={`group relative block w-full bg-[#244536] p-3 sm:p-5 lg:w-[58%] lg:shrink-0 ${index % 2 ? "lg:order-2" : ""}`}>
-            <div className="relative mx-auto aspect-[3/4] max-h-[700px] w-full border border-[#244536] bg-[#d8d1c5]"><Image src={product.images[0]} alt={`${product.name}, full product photograph`} fill sizes="(max-width: 639px) calc(100vw - 64px), (max-width: 1023px) 80vw, 48vw" className="object-contain" /></div>
+          <EventProductLink href={product.href} aria-label={`Discover ${product.name}`} className={`group relative block w-full bg-[#e7e0d4] p-3 sm:p-5 lg:w-[58%] lg:shrink-0 ${index % 2 ? "lg:order-2" : ""}`}>
+            <div className="relative mx-auto aspect-[3/4] max-h-[700px] w-full border border-[#ac9877]/60 bg-[#d8d1c5]"><Image src={product.images[0]} alt={`${product.name}, full product photograph`} fill sizes="(max-width: 639px) calc(100vw - 64px), (max-width: 1023px) 80vw, 48vw" className="object-contain" /></div>
             <span aria-hidden="true" className="absolute bottom-6 right-6 flex size-12 items-center justify-center border border-[#c8b18a] bg-[#244536] text-[#f6f2e9] transition-colors group-hover:bg-[#815027] sm:bottom-9 sm:right-9"><IoArrowForwardOutline size={22} /></span>
           </EventProductLink>
           <div className="min-w-0 flex-1 lg:py-10">
