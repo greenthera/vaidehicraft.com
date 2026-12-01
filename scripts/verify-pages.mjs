@@ -6,7 +6,12 @@ const base = process.env.PAGES_BASE_PATH ?? '';
 const origin = process.env.PAGES_ORIGIN || 'https://vaidehicraft.com';
 const products = JSON.parse(fs.readFileSync('src/data/products.json', 'utf8'));
 const articles = JSON.parse(fs.readFileSync('src/data/journal.json', 'utf8'));
-const routes = ['/events/infinity-4/invite', '/', '/contact', '/blog', '/privacy-policy', '/cookie-policy', '/thank-you', '/make-an-inquiry', ...['chairs','sofas','tables','swings'].map(c=>`/furniture/${c}`), ...products.flatMap(p=>[p.path,p.quotePath]), ...articles.map(a=>`/blog/${a.slug}`)];
+const eventSlugs = JSON.parse(fs.readFileSync('src/data/infinity-4-products.json', 'utf8'));
+const eventRoot = '/events/infinity-4/products';
+assert.equal(new Set(eventSlugs).size, eventSlugs.length, 'Event selection must have unique products');
+assert(eventSlugs.length >= 15 && eventSlugs.length <= 20, 'Event selection must contain 15–20 products');
+for (const slug of eventSlugs) assert(products.some(product => product.slug === slug), `Unknown event product: ${slug}`);
+const routes = [eventRoot, ...eventSlugs.map(slug => `${eventRoot}/${slug}`), '/events/infinity-4/invite', '/', '/contact', '/blog', '/privacy-policy', '/cookie-policy', '/thank-you', '/make-an-inquiry', ...['chairs','sofas','tables','swings'].map(c=>`/furniture/${c}`), ...products.flatMap(p=>[p.path,p.quotePath]), ...articles.map(a=>`/blog/${a.slug}`)];
 function checkSchemaPageUrls(value) {
   if (!value || typeof value !== 'object') return;
   for (const [key, child] of Object.entries(value)) {
@@ -36,6 +41,20 @@ for (const route of routes) {
     assert.match(html, /<h1\b[^>]*>Make an inquiry<\/h1>/, `Incorrect inquiry heading: ${route}`);
     assert(html.includes('aria-current="page">Make an inquiry'), `Incorrect inquiry breadcrumb: ${route}`);
     assert.match(html, /name="robots" content="index, follow"/, `Inquiry page must be indexable: ${route}`);
+  }
+  if (route === eventRoot || route.startsWith(`${eventRoot}/`)) {
+    assert.match(html, /name="robots" content="[^"]*noindex/, `Event page should remain outside search: ${route}`);
+    assert(!/class="[^"]*object-cover/.test(html), `Event photographs must show the full product without cropping: ${route}`);
+    for (const link of html.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
+      const href = link[1].split(/[?#]/)[0];
+      if (href.startsWith(`${base}${eventRoot}/`)) assert(fs.existsSync(path.join('out', href.slice(base.length), 'index.html')), `Missing event link destination: ${href}`);
+    }
+    if (route !== eventRoot) {
+      const slug = route.split('/').pop();
+      const selected = products.find(product => product.slug === slug);
+      assert(html.includes(`href="${base}${selected.quotePath}/"`), `Missing product inquiry: ${route}`);
+      assert(html.includes('wa.me/919824177913'), `Missing event WhatsApp action: ${route}`);
+    }
   }
   for (const match of html.matchAll(/<a\b[^>]*aria-label="View [^"]+ details"[^>]*>/g)) {
     const href = match[0].match(/\bhref="([^"]+)"/)?.[1];
@@ -87,6 +106,7 @@ assert(fs.readFileSync('out/robots.txt', 'utf8').includes(`${origin}${base}/site
 const robots = fs.readFileSync('out/robots.txt', 'utf8');
 assert(robots.includes(`Disallow: ${base}/events/infinity-4/invite`), 'Private invitation must be blocked');
 assert(!sitemap.includes('/events/infinity-4/invite'), 'Private invitation must not appear in sitemap');
+assert(!sitemap.includes(eventRoot), 'QR catalogue must not appear in sitemap');
 assert.match(fs.readFileSync('out/events/infinity-4/invite/index.html', 'utf8'), /name="robots" content="[^"]*noindex/, 'Private invitation must remain noindex');
 assert(robots.includes(`Disallow: ${base}/api/`), 'API must be excluded from crawling');
 assert(!/Disallow:.*(?:make-an-inquiry|request-quote|_next|images|media|fonts)/.test(robots), 'Noindex forms and public resources must stay crawlable');
