@@ -1,8 +1,9 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { Fragment, useLayoutEffect, useRef, useState } from "react";
 import { IoArrowForwardOutline } from "react-icons/io5";
 import Image from "@/components/site-image";
+import { EventCollectionInterlude } from "@/components/event-collection-interlude";
 import { EventProductLink } from "@/components/event-product-link";
 import { productCategories, categoryLabel } from "@/lib/product-categories";
 
@@ -40,7 +41,7 @@ export function EventProductCatalog({ products }: { products: EventCard[] }) {
       </div>
     </div>
     <div className="space-y-14 sm:space-y-20 lg:space-y-28">
-      {visible.map((product, index) => <article key={product.slug} className="border-t border-[#bca98b]/60 pt-6 sm:pt-8">
+      {visible.map((product, index) => <Fragment key={product.slug}><article className="border-t border-[#bca98b]/60 pt-6 sm:pt-8">
         <div className="mb-5 flex items-center justify-between text-[10px] uppercase tracking-[0.18em] text-[#815027] sm:mb-8"><span>Infinity edit / {String(products.findIndex(item => item.slug === product.slug) + 1).padStart(2, "0")}</span><span>{categoryLabel(product.category)}</span></div>
         <div className="flex flex-col gap-7 sm:gap-10 lg:flex-row lg:items-center lg:gap-16">
           <EventProductLink href={product.href} aria-label={`Discover ${product.name}`} className={`group relative block w-full bg-[#e7e0d4] p-3 sm:p-5 lg:w-[58%] lg:shrink-0 ${index % 2 ? "lg:order-2" : ""}`}>
@@ -54,7 +55,9 @@ export function EventProductCatalog({ products }: { products: EventCard[] }) {
             <EventProductLink href={product.href} className="mt-7 inline-flex min-h-12 items-center justify-between gap-8 border-b border-[#815027] py-3 text-xs uppercase tracking-[0.15em] text-[#244536] transition-colors hover:text-[#815027] sm:mt-9">Discover the piece<IoArrowForwardOutline size={21} aria-hidden="true" /></EventProductLink>
           </div>
         </div>
-      </article>)}
+      </article>
+      {(index + 1) % 3 === 0 && index < visible.length - 1 && <EventCollectionInterlude index={Math.floor(index / 3)} />}
+      </Fragment>)}
     </div>
   </section>;
 }
