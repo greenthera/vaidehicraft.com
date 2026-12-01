@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { IoArrowForwardOutline } from "react-icons/io5";
 import Image from "@/components/site-image";
 import { EventProductLink } from "@/components/event-product-link";
@@ -10,15 +10,33 @@ type EventCard = { slug: string; name: string; images: string[]; category: strin
 
 export function EventProductCatalog({ products }: { products: EventCard[] }) {
   const [category, setCategory] = useState("all");
+  const collection = useRef<HTMLElement>(null);
+  const scrollAfterFilter = useRef(false);
+
+  useLayoutEffect(() => {
+    if (!scrollAfterFilter.current) return;
+    scrollAfterFilter.current = false;
+    // Position the updated results before paint, even when filtering shortens the page.
+    collection.current?.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [category]);
+
+  function selectCategory(nextCategory: string) {
+    if (nextCategory === category) {
+      collection.current?.scrollIntoView({ block: "start", behavior: "instant" });
+      return;
+    }
+    scrollAfterFilter.current = true;
+    setCategory(nextCategory);
+  }
   const visible = category === "all" ? products : products.filter(product => product.category === category);
-  return <section id="event-designs" aria-labelledby="event-designs-title" className="scroll-mt-28">
+  return <section ref={collection} id="event-designs" aria-labelledby="event-designs-title" className="scroll-mt-28">
     <div className="mb-8 flex flex-wrap items-end justify-between gap-5 border-t border-[#ac9877] pt-8 sm:mb-12 sm:pt-12">
       <div><p className="mb-4 text-[10px] uppercase tracking-[0.25em] text-[#815027] sm:text-xs">The Vaidehi collection / Infinity 4</p><h2 id="event-designs-title" className="text-4xl tracking-[-0.04em] text-[#244536] sm:text-5xl lg:text-6xl">The collection</h2></div>
       <p role="status" aria-live="polite" aria-atomic="true" className="text-xs uppercase tracking-[0.15em] text-[#526356]">{String(visible.length).padStart(2, "0")} selected designs</p>
     </div>
     <div className="sticky top-20 z-20 mb-10 border-y border-[#bca98b]/60 bg-[#f6f2e9] sm:top-24 sm:mb-14">
       <div role="group" aria-label="Filter event products by category" className="flex flex-wrap gap-x-5 sm:gap-x-8">
-        {[{ value: "all", label: "All designs" }, ...productCategories].map((item) => <button key={item.value} type="button" aria-pressed={category === item.value} onClick={() => setCategory(item.value)} className={`inline-flex min-h-14 shrink-0 cursor-pointer items-center border-b-2 py-4 text-[11px] uppercase tracking-[0.13em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#244536] sm:text-xs ${category === item.value ? "border-[#9c5c2f] font-bold text-[#244536]" : "border-transparent text-[#677267] hover:text-[#244536]"}`}>{item.label}</button>)}
+        {[{ value: "all", label: "All designs" }, ...productCategories].map((item) => <button key={item.value} type="button" aria-pressed={category === item.value} onClick={() => selectCategory(item.value)} className={`inline-flex min-h-14 shrink-0 cursor-pointer items-center border-b-2 py-4 text-[11px] uppercase tracking-[0.13em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#244536] sm:text-xs ${category === item.value ? "border-[#9c5c2f] font-bold text-[#244536]" : "border-transparent text-[#677267] hover:text-[#244536]"}`}>{item.label}</button>)}
       </div>
     </div>
     <div className="space-y-14 sm:space-y-20 lg:space-y-28">
