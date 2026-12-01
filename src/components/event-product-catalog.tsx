@@ -3,13 +3,13 @@
 import { Fragment, useLayoutEffect, useRef, useState } from "react";
 import { IoArrowForwardOutline } from "react-icons/io5";
 import Image from "@/components/site-image";
-import { EventCollectionInterlude } from "@/components/event-collection-interlude";
+import { EventCollectionInterlude, type EventCollectionFeature } from "@/components/event-collection-interlude";
 import { EventProductLink } from "@/components/event-product-link";
 import { productCategories, categoryLabel } from "@/lib/product-categories";
 
 type EventCard = { slug: string; name: string; images: string[]; category: string; description: string; href: string };
 
-export function EventProductCatalog({ products }: { products: EventCard[] }) {
+export function EventProductCatalog({ products, features }: { products: EventCard[]; features: EventCollectionFeature[] }) {
   const [category, setCategory] = useState("all");
   const collection = useRef<HTMLElement>(null);
   const scrollAfterFilter = useRef(false);
@@ -56,7 +56,7 @@ export function EventProductCatalog({ products }: { products: EventCard[] }) {
           </div>
         </div>
       </article>
-      {(index + 1) % 3 === 0 && index < visible.length - 1 && <EventCollectionInterlude index={Math.floor(index / 3)} />}
+      {(index + 1) % 3 === 0 && index < visible.length - 1 && <EventCollectionInterlude index={Math.floor(index / 3)} story={features[Math.floor(index / 3) % features.length]} />}
       </Fragment>)}
     </div>
   </section>;
