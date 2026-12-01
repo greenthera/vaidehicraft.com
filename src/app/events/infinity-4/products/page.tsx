@@ -23,7 +23,7 @@ export default function InfinityProductsPage() {
               <p className="mb-6 inline-flex items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-[#815027] sm:mb-8 sm:text-xs"><span aria-hidden="true" className="h-px w-8 bg-[#a57443]" />Infinity 4 · Collection 2026</p>
               <h1 id="event-collection-title" className="text-[42px] leading-[1.04] tracking-[-0.055em] min-[390px]:text-[50px] sm:text-[68px] lg:text-[64px] xl:text-[82px]">Objects of<br /><span className="font-bold">distinction.</span></h1>
               <p className="mt-6 max-w-sm text-sm leading-7 text-[#526356] sm:mt-8 sm:text-base sm:leading-8">Not just a piece of furniture.<br />A presence. A conversation. A part of you.</p>
-              <a href="#event-designs" className="button-primary mt-7 inline-flex min-h-14 items-center justify-between gap-9 px-6 py-4 text-xs uppercase tracking-[0.12em] sm:mt-9">Enter the collection <IoArrowDownOutline size={20} aria-hidden="true" /></a>
+              <a href="#event-designs" className="button-secondary mt-7 inline-flex min-h-14 items-center justify-between gap-9 px-6 py-4 text-xs uppercase tracking-[0.12em] sm:mt-9">Enter the collection <IoArrowDownOutline size={20} aria-hidden="true" /></a>
               <div className="mt-7 flex items-center gap-3 text-[10px] uppercase tracking-[0.14em] text-[#815027] sm:mt-10 sm:text-xs"><span className="text-3xl tracking-tight text-[#244536] sm:text-4xl">{infinityProducts.length}</span><span>Distinctive designs.<br />One considered collection.</span></div>
             </div>
             <div className="grid grid-cols-[1.15fr_0.85fr] items-end gap-4 sm:gap-6">
@@ -48,7 +48,7 @@ export default function InfinityProductsPage() {
         <EventProductCatalog products={infinityProducts.map((product) => ({ slug: product.slug, name: productDisplayName(product.name), category: product.category, description: product.description, images: product.images, href: infinityProductPath(product.slug) }))} />
         <aside className="mt-16 grid gap-8 border border-[#bca98b] bg-[#244536] p-7 text-[#f6f2e9] sm:mt-24 sm:p-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:p-16">
           <div><p className="mb-5 text-[10px] uppercase tracking-[0.22em] text-[#dfc69b] sm:text-xs">Made personal</p><h2 className="text-4xl leading-tight tracking-tight sm:text-5xl lg:text-6xl">Your space.<br /><span className="font-bold">Your signature.</span></h2></div>
-          <div><p className="max-w-sm text-sm leading-7 text-[#e0ddce] sm:text-base sm:leading-8">A particular finish, a different dimension, a room you’re bringing together. Let’s find the piece that belongs.</p><EventProductLink href="/make-an-inquiry" className="button-inverse mt-7 inline-flex min-h-14 items-center justify-between gap-7 px-6 py-4 text-xs uppercase tracking-wider">Speak to our team <IoArrowForwardOutline size={20} aria-hidden="true" /></EventProductLink></div>
+          <div><p className="max-w-sm text-sm leading-7 text-[#e0ddce] sm:text-base sm:leading-8">A particular finish, a different dimension, a room you’re bringing together. Let’s find the piece that belongs.</p><EventProductLink href="/make-an-inquiry" className="button-secondary mt-7 inline-flex min-h-14 items-center justify-between gap-7 px-6 py-4 text-xs uppercase tracking-wider">Speak to our team <IoArrowForwardOutline size={20} aria-hidden="true" /></EventProductLink></div>
         </aside>
       </div>
     </div>

@@ -25,7 +25,7 @@ export function EventCollectionInterlude({ index }: { index: number }) {
     <p className="mt-9 border-t border-[#dfc69b]/30 pt-5 text-[10px] uppercase tracking-[0.2em] text-[#dfc69b]">Vaidehi Craft / Since 1998</p>
   </section>;
   const reversed = index === 2 || index === 4;
-  const buttonClass = "mt-7 inline-flex min-h-12 items-center gap-5 border-b border-[#815027] py-3 text-[10px] uppercase tracking-[0.15em] text-[#244536] sm:text-xs";
+  const buttonClass = "button-secondary mt-7 inline-flex min-h-12 items-center justify-center gap-5 px-6 py-3 text-[10px] uppercase tracking-[0.15em] sm:text-xs";
   return <section aria-labelledby={titleId} className={`overflow-hidden border-y border-[#bca98b]/60 ${index === 3 ? "bg-[#e6ddcc]" : "bg-[#eee7da]"}`}>
     <div className={`flex flex-col gap-8 p-6 sm:gap-10 sm:p-10 lg:items-center lg:gap-14 lg:p-12 ${reversed ? "lg:flex-row-reverse" : "lg:flex-row"}`}>
       <figure className={`mx-auto w-full shrink-0 ${index === 4 ? "lg:w-[48%]" : "max-w-md lg:w-[43%]"}`}><Image src={story.image} alt={story.alt || ""} sizes="(max-width: 639px) calc(100vw - 88px), (max-width: 1023px) 448px, 38vw" className="h-auto w-full" /></figure>
