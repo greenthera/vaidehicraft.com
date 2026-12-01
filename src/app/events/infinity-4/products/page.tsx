@@ -1,6 +1,7 @@
 import { IoArrowDownOutline, IoArrowForwardOutline, IoLocationOutline } from "react-icons/io5";
 import { InnerPage } from "@/components/inner-page";
 import Image from "@/components/site-image";
+import { EventCollectionStory } from "@/components/event-collection-story";
 import { EventProductCatalog } from "@/components/event-product-catalog";
 import { EventProductLink } from "@/components/event-product-link";
 import { infinityProducts, infinityProductPath, infinityProductsPath } from "@/lib/infinity-4";
@@ -42,6 +43,7 @@ export default function InfinityProductsPage() {
         </div>
         <div className="bg-[#244536] text-[#f6f2e9]"><div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-[7.5%]"><p className="text-[10px] uppercase tracking-[0.17em] sm:text-xs">Handcrafted since 1998</p><p className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.12em] text-[#e2cba4] sm:text-xs"><IoLocationOutline size={17} aria-hidden="true" />Infinity 4 · Stall F-06</p></div></div>
       </section>
+      <EventCollectionStory />
       <div className="mx-auto max-w-[1600px] px-5 py-14 sm:px-[7.5%] sm:py-20 lg:py-24">
         <EventProductCatalog products={infinityProducts.map((product) => ({ slug: product.slug, name: productDisplayName(product.name), category: product.category, description: product.description, images: product.images, href: infinityProductPath(product.slug) }))} />
         <aside className="mt-16 grid gap-8 border border-[#bca98b] bg-[#244536] p-7 text-[#f6f2e9] sm:mt-24 sm:p-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:p-16">
