@@ -4,9 +4,11 @@ import { Breadcrumbs, InnerPage } from "@/components/inner-page";
 import { EventProductShowcase } from "@/components/event-product-showcase";
 import { EventProductImages } from "@/components/event-product-images";
 import { EventProductLink } from "@/components/event-product-link";
+import { EventDesignSelection } from "@/components/event-design-selection";
 import { infinityProducts, infinityProductsPath, infinityProductPath, findInfinityProduct } from "@/lib/infinity-4";
 import { products } from "@/lib/catalog";
 import { productDisplayName } from "@/lib/product-display-name";
+import { categoryLabel } from "@/lib/product-categories";
 import { pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -27,6 +29,8 @@ export default async function InfinityProductPage({ params }: Props) {
   const name = productDisplayName(product.name);
   const description = product.description.replace(/\s*(?:Request a quote\.|Ask about dimensions, finishes and a quote\.)\s*$/i, "");
   const variants = product.variantGroup ? products.filter(item => item.variantGroup === product.variantGroup) : [];
+  // Three other Infinity 4 designs: the same furniture type first, then the rest of the collection.
+  const suggestions = [...infinityProducts.filter(item => item.category === product.category && item.slug !== product.slug), ...infinityProducts.filter(item => item.category !== product.category)].slice(0, 3);
 
   return <InnerPage>
     <div className="bg-[#f6f2e9] text-[#244536]">
@@ -59,6 +63,11 @@ export default async function InfinityProductPage({ params }: Props) {
         {variants.length > 0 && <nav aria-label="Related designs and finishes" className="mt-8 border-t border-[#bca98b]/60 pt-6"><h3 className="mb-4 text-lg">Designs &amp; finishes</h3><div className="flex flex-wrap gap-3">{variants.map(item => <EventProductLink key={item.slug} href={findInfinityProduct(item.slug) ? infinityProductPath(item.slug) : item.path} aria-current={item.slug === product.slug ? "page" : undefined} className="button-outline inline-flex min-h-11 items-center px-4 py-3 text-xs uppercase aria-[current=page]:bg-[#244536] aria-[current=page]:text-white">{productDisplayName(item.name)}</EventProductLink>)}</div></nav>}
         <EventProductLink href={product.quotePath} className="button-secondary mt-9 inline-flex min-h-12 items-center justify-between gap-7 px-6 py-4 text-xs uppercase tracking-[0.12em] sm:mt-12">Speak to Our Team<IoArrowForwardOutline aria-hidden="true" size={20} /></EventProductLink>
       </section>
+
+      {suggestions.length > 0 && <section aria-labelledby="more-designs-title" className="mx-auto max-w-[1600px] px-5 pb-14 sm:px-[7.5%] sm:pb-20 lg:pb-24">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-5 border-t border-[#bca98b]/60 pt-10 sm:mb-12 sm:pt-14"><div><p className="mb-4 text-[10px] uppercase tracking-[0.22em] text-[#815027] sm:text-xs">Continue your collection</p><h2 id="more-designs-title" className="text-4xl tracking-tight sm:text-5xl">You may also like</h2></div><EventProductLink href={infinityProductsPath} className="inline-flex min-h-12 items-center gap-4 border-b border-[#ac9877] text-[10px] uppercase tracking-[0.15em] sm:text-xs">All designs <IoArrowForwardOutline size={19} aria-hidden="true" /></EventProductLink></div>
+        <EventDesignSelection products={suggestions.map(item => ({ slug: item.slug, name: productDisplayName(item.name), images: item.images, href: infinityProductPath(item.slug), categoryLabel: categoryLabel(item.category) }))} />
+      </section>}
     </div>
   </InnerPage>;
 }

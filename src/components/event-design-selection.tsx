@@ -7,7 +7,7 @@ export type EventSelectionProduct = { slug: string; name: string; images: string
 export function EventDesignSelection({ products, label }: { products: EventSelectionProduct[]; label?: string }) {
   return <div className="min-w-0">
     {label && <div className="mb-5 border-b border-[#bca98b]/60 pb-4 sm:mb-7"><p className="text-[10px] uppercase tracking-[0.18em] text-[#815027] sm:text-xs">{label}</p></div>}
-    <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-7 sm:gap-y-14 lg:grid-cols-3 lg:gap-x-10">
+    <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 sm:gap-x-7 sm:gap-y-14 lg:gap-x-10">
       {products.map((product, index) => <article key={product.slug} className="group min-w-0 border border-[#bca98b]/60 bg-[#eee7da] p-2.5 sm:p-4">
         <div className="flex items-center justify-between px-1 pb-3 pt-1 text-[9px] uppercase tracking-[0.16em] text-[#815027] sm:pb-4"><span>Infinity edition</span><span>{String(index + 1).padStart(2, "0")}</span></div>
         <EventProductImages key={product.slug} images={product.images} name={product.name} href={product.href} />
