@@ -19,7 +19,7 @@ const process = [
 export function EventCollectionStory() {
   const product = findInfinityProduct("arches-cane-sofa");
   if (!product) throw new Error("The collection story requires Arches Cane Sofa");
-  return <section aria-labelledby="collection-philosophy-title" className="border-b border-[#bca98b]/70 bg-[#eee7da]">
+  return <section aria-labelledby="collection-philosophy-title" className="border-b border-[#bca98b]/70 bg-white">
     <div className="mx-auto max-w-[1600px] px-5 py-14 sm:px-[7.5%] sm:py-20 lg:py-24">
       <div className="mb-9 flex flex-wrap justify-between gap-3 border-b border-[#ac9877]/60 pb-5 text-[10px] uppercase tracking-[0.18em] text-[#815027] sm:mb-14 sm:text-xs"><span>The thinking behind the collection</span><span>Form / Craft / Everyday living</span></div>
       <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-16 xl:gap-24">

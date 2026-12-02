@@ -20,7 +20,7 @@ export default function InfinityProductsPage() {
     return { ...story, name: productDisplayName(product.name) };
   });
   return <InnerPage>
-    <div className="bg-[#f6f2e9] text-[#244536]">
+    <div className="bg-white text-[#244536]">
       <section aria-labelledby="event-collection-title" className="border-b border-[#bca98b]">
         <div className="mx-auto max-w-[1600px] px-5 pt-5 sm:px-[7.5%] sm:pt-7">
           <div className="flex flex-wrap justify-between gap-x-6 gap-y-2 border-b border-[#bca98b]/70 pb-5 text-[9px] uppercase tracking-[0.18em] text-[#526356] sm:text-xs"><span>Vaidehi Craft / The Infinity Edit</span><span>Chairs / Sofas / Swings / Tables</span></div>

@@ -35,7 +35,7 @@ export function EventProductCatalog({ products, features }: { products: EventCar
       <div><p className="mb-4 text-[10px] uppercase tracking-[0.25em] text-[#815027] sm:text-xs">The Vaidehi collection / Infinity 4</p><h2 id="event-designs-title" className="text-4xl tracking-[-0.04em] text-[#244536] sm:text-5xl lg:text-6xl">The collection</h2></div>
       <p role="status" aria-live="polite" aria-atomic="true" className="text-xs uppercase tracking-[0.15em] text-[#526356]">{String(visible.length).padStart(2, "0")} selected designs</p>
     </div>
-    <div className="sticky top-20 z-20 mb-10 border-y border-[#bca98b]/60 bg-[#f6f2e9] sm:top-24 sm:mb-14">
+    <div className="sticky top-20 z-20 mb-10 border-y border-[#bca98b]/60 bg-white sm:top-24 sm:mb-14">
       <div role="group" aria-label="Filter event products by category" className="flex flex-wrap gap-x-5 sm:gap-x-8">
         {[{ value: "all", label: "All designs" }, ...productCategories].map((item) => <button key={item.value} type="button" aria-pressed={category === item.value} onClick={() => selectCategory(item.value)} className={`inline-flex min-h-14 shrink-0 cursor-pointer items-center border-b-2 py-4 text-[11px] uppercase tracking-[0.13em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#244536] sm:text-xs ${category === item.value ? "border-[#9c5c2f] font-bold text-[#244536]" : "border-transparent text-[#677267] hover:text-[#244536]"}`}>{item.label}</button>)}
       </div>

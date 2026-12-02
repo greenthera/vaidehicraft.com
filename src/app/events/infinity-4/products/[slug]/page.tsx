@@ -33,7 +33,7 @@ export default async function InfinityProductPage({ params }: Props) {
   const suggestions = [...infinityProducts.filter(item => item.category === product.category && item.slug !== product.slug), ...infinityProducts.filter(item => item.category !== product.category)].slice(0, 3);
 
   return <InnerPage>
-    <div className="bg-[#f6f2e9] text-[#244536]">
+    <div className="bg-white text-[#244536]">
       <header className="mx-auto max-w-[1600px] px-5 pb-7 pt-5 sm:px-[7.5%] sm:pb-10 sm:pt-7 lg:pb-12">
         <EventProductLink href={infinityProductsPath} className="mb-5 inline-flex min-h-11 items-center gap-2 text-[10px] uppercase tracking-[0.15em] sm:text-xs"><IoArrowBackOutline size={18} aria-hidden="true" />The collection</EventProductLink>
         <Breadcrumbs items={[{ name: "Infinity 4 collection", href: infinityProductsPath }, { name }]} />

@@ -6,7 +6,7 @@ export function EventCollectionInterlude({ index, story }: { index: number; stor
   const titleId = `collection-interlude-${index}`;
   const dark = index % 3 === 1;
   const open = index % 3 === 2;
-  return <section aria-labelledby={titleId} className={`relative ${dark ? "bg-[#244536] text-[#f6f2e9]" : open ? "border-y border-[#bca98b]/70 text-[#244536]" : "bg-[#eee7da] text-[#244536] shadow-[0_10px_28px_-22px_rgba(36,69,54,0.3)]"}`}>
+  return <section aria-labelledby={titleId} className={`relative ${dark ? "bg-[#244536] text-[#f6f2e9]" : open ? "border-y border-[#bca98b]/70 text-[#244536]" : "bg-white text-[#244536] shadow-[0_10px_28px_-22px_rgba(36,69,54,0.3)]"}`}>
     <div className={`px-6 py-8 sm:px-9 sm:py-10 lg:px-12 ${open ? "lg:py-10" : "lg:py-12"}`}>
       <div className={`mb-6 flex flex-wrap items-center justify-between gap-3 text-[10px] uppercase tracking-[0.18em] sm:text-xs ${dark ? "text-[#dfc69b]" : "text-[#815027]"}`}><span className="inline-flex items-center gap-3"><span aria-hidden="true" className={`h-px w-7 ${dark ? "bg-[#dfc69b]/60" : "bg-[#a57443]"}`} />{story.eyebrow}</span><span>{story.name}</span></div>
       <div className={`flex flex-col gap-5 lg:items-start lg:gap-12 ${open ? "lg:flex-row-reverse" : "lg:flex-row"}`}>
