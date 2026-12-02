@@ -65,7 +65,7 @@ export default async function InfinityProductPage({ params }: Props) {
       </section>
 
       {suggestions.length > 0 && <section aria-labelledby="more-designs-title" className="mx-auto max-w-[1600px] px-5 pb-14 sm:px-[7.5%] sm:pb-20 lg:pb-24">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-5 border-t border-[#bca98b]/60 pt-10 sm:mb-12 sm:pt-14"><div><p className="mb-4 text-[10px] uppercase tracking-[0.22em] text-[#815027] sm:text-xs">Continue your collection</p><h2 id="more-designs-title" className="text-4xl tracking-tight sm:text-5xl">You may also like</h2></div><EventProductLink href={infinityProductsPath} className="inline-flex min-h-12 items-center gap-4 border-b border-[#ac9877] text-[10px] uppercase tracking-[0.15em] sm:text-xs">All designs <IoArrowForwardOutline size={19} aria-hidden="true" /></EventProductLink></div>
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-5 border-t border-[#bca98b]/60 pt-10 sm:mb-12 sm:pt-14"><div><p className="mb-4 text-[10px] uppercase tracking-[0.22em] text-[#815027] sm:text-xs">Continue your collection</p><h2 id="more-designs-title" className="text-4xl tracking-tight sm:text-5xl">You may also like</h2></div><EventProductLink href={infinityProductsPath} className="button-secondary inline-flex min-h-12 items-center justify-center gap-4 px-6 py-3 text-[10px] uppercase tracking-[0.15em] sm:text-xs">All designs <IoArrowForwardOutline size={19} aria-hidden="true" /></EventProductLink></div>
         <EventDesignSelection products={suggestions.map(item => ({ slug: item.slug, name: productDisplayName(item.name), images: item.images, href: infinityProductPath(item.slug), categoryLabel: categoryLabel(item.category) }))} />
       </section>}
     </div>
