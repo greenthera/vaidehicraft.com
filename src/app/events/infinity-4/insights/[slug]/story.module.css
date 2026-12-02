@@ -26,3 +26,14 @@
 .natureDivider,.notesIllustration{mix-blend-mode:normal}
 .inviteImage{width:48%!important;object-fit:cover;object-position:right center;mask-image:linear-gradient(to right,transparent,#000 32%)}
 @media(max-width:767px){.heroImage{aspect-ratio:540/646.5}.heroImage img{object-fit:contain;mask-image:none}.natureLayout>figure{width:90%;padding-right:0;margin-inline:auto}.reversed .natureImage{padding-right:16px}.science{padding-top:24px}.invite{min-height:300px}.inviteImage{width:78%!important;opacity:.35}.scienceBackground{object-fit:contain}}
+
+/* Screenshot layout for the nature chapter only. */
+.natureChapter{padding-left:9%;padding-right:0;background:#f5f1e7}
+.natureChapter h2{color:#173b2e}
+.natureChapter .natureLayout{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:32px;align-items:start}
+.natureChapter .prose{max-width:none;color:#282622}
+.natureChapter .natureLayout>figure{width:100%;margin:0;padding:0}
+.natureChapter .natureLayout img{mix-blend-mode:multiply}
+.natureChapter figcaption{padding-inline:16px;color:#696157}
+@media(max-width:1023px){.natureChapter{padding-left:6%}.natureChapter .natureLayout{gap:24px}}
+@media(max-width:767px){.natureChapter{padding-inline:5%}.natureChapter .natureLayout{grid-template-columns:minmax(0,1fr);gap:24px}.natureChapter .natureLayout>figure{max-width:560px;margin-inline:auto}.natureChapter figcaption{padding-inline:0}}
