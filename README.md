@@ -97,3 +97,9 @@ The official domain is intentionally stable across hosting changes. An explicit 
 Run `npm run deploy` to build and verify a static HTML export, then publish it to the `gh-pages` branch of `greenthera/vaidehicraft.com`. Run `npm run build:pages` to export without publishing. The export includes `CNAME` containing `vaidehicraft.com`, so deployments preserve the custom domain. Existing `npm run build` and server hosting remain supported.
 
 GitHub Pages cannot run server endpoints, so its forms post directly from the browser to the Google Form. See [GitHub Pages deployment](docs/github-pages.md) for paths, forms, custom-domain settings and hosting limitations.
+
+## Event collection access
+
+The listing at `/events/infinity-4/products/` and its product pages share one password screen. The password is set in `src/lib/event-product-access.ts`. A correct password saves an access flag (not the password) in browser storage, and a small inline check in `src/app/events/infinity-4/products/layout.tsx` reads it before the page is painted, so returning visitors go straight to the collection with no password-screen flash.
+
+This is a convenience gate for the static site, not real security: the product content is still in the exported HTML, and anyone can read it with browser tools.

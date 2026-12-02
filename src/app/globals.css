@@ -472,3 +472,7 @@ button.normal-case {
     contain-intrinsic-block-size: auto calc(700px - 5rem);
   }
 }
+
+/* Infinity 4 collection password gate: the layout's inline check sets data-access="open" before paint. */
+[data-event-access]:not([data-access="open"]) > .event-access-content { display: none; }
+[data-event-access][data-access="open"] > .event-access-gate { display: none; }

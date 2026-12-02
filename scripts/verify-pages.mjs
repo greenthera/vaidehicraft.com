@@ -44,6 +44,7 @@ for (const route of routes) {
   }
   if (route === eventRoot || route.startsWith(`${eventRoot}/`)) {
     assert.match(html, /name="robots" content="[^"]*noindex/, `Event page should remain outside search: ${route}`);
+    assert(html.includes('data-event-access') && html.includes('name="collection-password"'), `Missing collection password gate: ${route}`);
     assert(!/class="[^"]*object-cover/.test(html), `Event photographs must show the full product without cropping: ${route}`);
     for (const link of html.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
       const href = link[1].split(/[?#]/)[0];
@@ -56,6 +57,7 @@ for (const route of routes) {
       assert(html.includes('wa.me/919824177913'), `Missing event WhatsApp action: ${route}`);
     }
   }
+  if (!(route === eventRoot || route.startsWith(`${eventRoot}/`))) assert(!html.includes('data-event-access'), `Collection password gate leaked to public page: ${route}`);
   for (const match of html.matchAll(/<a\b[^>]*aria-label="View [^"]+ details"[^>]*>/g)) {
     const href = match[0].match(/\bhref="([^"]+)"/)?.[1];
     assert(href?.startsWith(`${base}/furniture/`) && href.endsWith('/'), `Invalid product destination in ${route}: ${href}`);
