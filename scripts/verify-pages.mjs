@@ -8,10 +8,12 @@ const products = JSON.parse(fs.readFileSync('src/data/products.json', 'utf8'));
 const articles = JSON.parse(fs.readFileSync('src/data/journal.json', 'utf8'));
 const eventSlugs = JSON.parse(fs.readFileSync('src/data/infinity-4-products.json', 'utf8'));
 const eventRoot = '/events/infinity-4/products';
+const insightsRoot = '/events/infinity-4/insights';
 assert.equal(new Set(eventSlugs).size, eventSlugs.length, 'Event selection must have unique products');
 assert(eventSlugs.length >= 15 && eventSlugs.length <= 20, 'Event selection must contain 15–20 products');
 for (const slug of eventSlugs) assert(products.some(product => product.slug === slug), `Unknown event product: ${slug}`);
-const routes = [eventRoot, ...eventSlugs.map(slug => `${eventRoot}/${slug}`), '/events/infinity-4/invite', '/', '/contact', '/blog', '/privacy-policy', '/cookie-policy', '/thank-you', '/make-an-inquiry', ...['chairs','sofas','tables','swings'].map(c=>`/furniture/${c}`), ...products.flatMap(p=>[p.path,p.quotePath]), ...articles.map(a=>`/blog/${a.slug}`)];
+const insightDetail = `${insightsRoot}/what-coral-reefs-can-teach-us-about-furniture-design`;
+const routes = [insightDetail, insightsRoot, eventRoot, ...eventSlugs.map(slug => `${eventRoot}/${slug}`), '/events/infinity-4/invite', '/', '/contact', '/blog', '/privacy-policy', '/cookie-policy', '/thank-you', '/make-an-inquiry', ...['chairs','sofas','tables','swings'].map(c=>`/furniture/${c}`), ...products.flatMap(p=>[p.path,p.quotePath]), ...articles.map(a=>`/blog/${a.slug}`)];
 function checkSchemaPageUrls(value) {
   if (!value || typeof value !== 'object') return;
   for (const [key, child] of Object.entries(value)) {
@@ -41,6 +43,24 @@ for (const route of routes) {
     assert.match(html, /<h1\b[^>]*>Make an inquiry<\/h1>/, `Incorrect inquiry heading: ${route}`);
     assert(html.includes('aria-current="page">Make an inquiry'), `Incorrect inquiry breadcrumb: ${route}`);
     assert.match(html, /name="robots" content="index, follow"/, `Inquiry page must be indexable: ${route}`);
+  }
+  if (route === insightDetail) {
+    assert(html.includes('data-infinity-insight-story'), 'Missing insight detail');
+    for (let chapter = 1; chapter <= 7; chapter++) assert(html.includes(`id="chapter-${chapter}"`), `Missing article chapter ${chapter}`);
+    assert(html.includes('Article') && html.includes('BreadcrumbList'), 'Missing article structured data');
+    assert(!html.includes('Vaidehi to confirm'), 'Unfinished editorial placeholder must not be published');
+    assert.match(html, /name="robots" content="[^"]*noindex/, 'Event article must remain noindex');
+  }
+  if (route === insightsRoot) {
+    assert(html.includes('data-infinity-insights'), 'Missing insights listing');
+    assert.match(html, /name="robots" content="[^"]*noindex/, 'Insights preview should remain noindex');
+    assert(!/<a\b[^>]*href="[^"]*\.pdf(?:[#?][^"]*)?"/i.test(html), 'Insights listing must not depend on PDF links');
+    assert(!html.includes('Preview in journal'), 'Article sections must not appear as additional listing entries');
+    assert(html.includes(`${insightsRoot}/what-coral-reefs-can-teach-us-about-furniture-design`), 'Published insight must link to the article');
+    assert(html.includes('role="search"') && html.includes('type="search"'), 'Insights search is missing');
+    assert(html.includes('aria-label="Filter insights by topic"'), 'Insights topic filters are missing');
+    assert(html.includes('aria-label="Insights pagination"'), 'Insights pagination is missing');
+    assert(html.includes('Shortest read') && html.includes('Insights per page'), 'Insights sorting or page-size controls are missing');
   }
   if (route === eventRoot || route.startsWith(`${eventRoot}/`)) {
     assert.match(html, /name="robots" content="[^"]*noindex/, `Event page should remain outside search: ${route}`);
@@ -109,6 +129,7 @@ const robots = fs.readFileSync('out/robots.txt', 'utf8');
 assert(robots.includes(`Disallow: ${base}/events/infinity-4/invite`), 'Private invitation must be blocked');
 assert(!sitemap.includes('/events/infinity-4/invite'), 'Private invitation must not appear in sitemap');
 assert(!sitemap.includes(eventRoot), 'QR catalogue must not appear in sitemap');
+assert(!sitemap.includes(insightsRoot), 'Insights design preview must not appear in sitemap');
 assert.match(fs.readFileSync('out/events/infinity-4/invite/index.html', 'utf8'), /name="robots" content="[^"]*noindex/, 'Private invitation must remain noindex');
 assert(robots.includes(`Disallow: ${base}/api/`), 'API must be excluded from crawling');
 assert(!/Disallow:.*(?:make-an-inquiry|request-quote|_next|images|media|fonts)/.test(robots), 'Noindex forms and public resources must stay crawlable');

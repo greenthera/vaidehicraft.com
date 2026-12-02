@@ -2,8 +2,8 @@ import Link from "next/link";
 import { breadcrumbSchema } from "@/lib/seo";
 import { SiteFooter } from "@/components/site-footer";
 
-export function InnerPage({ children, flush = false }: { children: React.ReactNode; flush?: boolean }) {
-  return <><main id="main-content" className={`min-h-screen min-w-0 bg-white ${flush ? "" : "pt-20 sm:pt-24"}`}>{children}</main><SiteFooter /></>;
+export function InnerPage({ children, flush = false, fullHeight = true }: { children: React.ReactNode; flush?: boolean; fullHeight?: boolean }) {
+  return <><main id="main-content" className={`${fullHeight ? "min-h-screen " : ""}min-w-0 bg-white ${flush ? "" : "pt-20 sm:pt-24"}`}>{children}</main><SiteFooter /></>;
 }
 export function Breadcrumbs({ items }: { items: { name: string; href?: string }[] }) {
   const schema = breadcrumbSchema(items);

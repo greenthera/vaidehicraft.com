@@ -1,0 +1,161 @@
+{
+  "intro": [
+    "In a workshop in Surat, a length of cane is warmed until it softens, then guided, slowly, into a curve. An artisan holds it in place with the patience of someone who has done this thousands of times and knows that cane cannot be hurried. When it cools, it keeps the shape. No straight line in sight.",
+    "That small moment is the beginning of something larger. Vaidehi Craft, which has handcrafted cane and wicker furniture in Surat since 1998, has spent the months leading up to the IIA–IIID Showcase Infinity 4.0 building a new collection with the design studio The Company of Design (CO.DE). Its starting point was not a style, a building or a trend. It was a way of thinking: that nature has already solved the problem of form.",
+    "What follows is the story of how that idea became furniture, and what it offers architects and interior designers working with organic form today."
+  ],
+  "nature": [
+    "Nature does not decorate. A shell spirals because that is how it grows without breaking. A coral branches because that is how it reaches for light and food. A tree divides its trunk into limbs because that is how it carries weight. Every form in nature is doing a job, and each has been refined over millions of years.",
+    "Some of the greatest architects have built on that idea. Antoni Gaudí studied plants, shells, bones and trees, and believed their shapes were engineering rather than ornament. To find the strongest arches for the crypt of the Colònia Güell, he hung chains and weighted strings, let gravity draw the curves, and turned them upside down.",
+    "The CO.DE designers took the same approach as a starting point, not a style. The question was never what nature looks like, but how it works. Cane suits that question well. Heated and moistened, it has a line it wants to follow, and the skill of the artisan lies in finding that line and persuading the cane to hold it. Force it too far, and it splits. Guide it well, and it settles into a curve that looks inevitable."
+  ],
+  "studioIntro": "CO.DE's moodboard for the collection is full of life under water. Each reference was read for one idea it could teach about form, and that idea was then drawn, and tested, in cane. Four of them shaped the collection most.",
+  "patterns": [
+    {
+      "title": "Growth that never breaks its line.",
+      "text": "Each chamber of the shell is larger than the last, yet the curve never stops being one continuous line. In CO.DE's sketches, that becomes spiral vaults and curling forms that flow from one curve into the next, with no seam where one part meets another.",
+      "image": "spiral-shell-curved-study",
+      "sketch": "code-spiral-vault-sketch",
+      "caption": "A spiral vault",
+      "nature": "The spiral shell"
+    },
+    {
+      "title": "One simple unit, repeated at every size.",
+      "text": "Urchin shells pack together closely without ever feeling crowded, and each carries rows of the same small mark from its centre to its edge. In cane, that becomes weave woven at different densities, and openings that grow gradually in scale across a surface.",
+      "image": "sea-urchin-complete-curve",
+      "sketch": "cane-weave-density",
+      "caption": "Weave in changing density",
+      "nature": "Sea urchins"
+    },
+    {
+      "title": "A form that tapers and curls with no joint anywhere.",
+      "text": "A tentacle thickens, thins, twists and turns, and nowhere is there a break in the form. CO.DE turned this into one of its rules: continuous transitions, never an abrupt change of shape. In cane, columns twist and swell without a seam.",
+      "image": "tentacle-curved-study",
+      "sketch": "code-twisting-column-sketch",
+      "caption": "A twisting column",
+      "nature": "The tentacle"
+    },
+    {
+      "title": "Structure that branches outward, as if still growing.",
+      "text": "A coral's structure and its shape are the same thing: it grows by branching. In the collection, frame and form are one, and columns open into branches at the top, some holding light so the weave glows from within.",
+      "image": "coral-complete-curve",
+      "sketch": "code-branching-column-sketch",
+      "caption": "A branching column",
+      "nature": "Coral"
+    }
+  ],
+  "calm": [
+    "In 1975, the mathematician Benoît Mandelbrot gave a name to something nature had always done: fractals, patterns that repeat at every scale. A coral reef is one shape from a distance, a city of branches up close, and a universe of tiny, repeating forms closer still. Nature is endlessly intricate, yet it never feels cluttered. It feels calm.",
+    "That paradox, complexity that comforts, became the brief. The aim was furniture with nature's richness and nature's ease: backrests that open out like a fan, weaves that change direction as they follow a curve, frames that read as both structure and growth."
+  ],
+  "science": "At the University of Oregon, the physicist Richard Taylor used EEG and skin-conductance readings to show that looking at nature's fractal patterns can reduce physiological stress by as much as 60 per cent, a remarkable effect for something we simply look at.",
+  "rules": [
+    {
+      "title": "Structure becomes the form.",
+      "text": "What holds the piece up is what you see."
+    },
+    {
+      "title": "The inverted arch as a design language,",
+      "text": "after the hanging-chain method."
+    },
+    {
+      "title": "Bones, branches and anatomy.",
+      "text": "Nature’s load-bearing forms, read as structure."
+    },
+    {
+      "title": "Continuous transitions.",
+      "text": "Never an abrupt change of form; always a gradual one."
+    },
+    {
+      "title": "Asymmetry with balance.",
+      "text": "Multiples that are similar, never identical."
+    },
+    {
+      "title": "Mosaic.",
+      "text": "Small parts, woven at different densities, make a larger form."
+    },
+    {
+      "title": "Graduated perforations.",
+      "text": "Uneven openings that change gradually in scale."
+    },
+    {
+      "title": "Functional, but sculptural.",
+      "text": "Every piece must work as furniture first."
+    }
+  ],
+  "drawing": [
+    "Every architect and interior designer knows the moment a sculptural idea meets reality. A curve that flows beautifully on paper is rejected by the maker as impossible, too costly or too fragile, and the design is straightened out until it is buildable and ordinary. Organic furniture is easy to draw and notoriously difficult to make, particularly by hand."
+  ],
+  "workshop": "This collection was built to close that gap. Vaidehi Craft's artisans have worked with cane for 28 years, and they understand the material in a way no specification sheet can capture: how much heat a particular batch will take, how much moisture it needs, how long it must rest before it can be trusted to hold a curve without cracking. Every frame is shaped, woven and finished by hand, and every piece is inspected before it leaves the workshop. For this collection, that experience was pushed further than ever before.",
+  "maker": [
+    "Rather than handing over finished drawings and waiting for samples, the CO.DE designers spent time at the bench with Vaidehi's artisans. Sketches were tested against cane almost as soon as they were drawn. Where a curve refused to hold, designer and maker talked it through on the spot: could the radius open slightly, could the strand be thicker, could the bend be made in two stages rather than one?",
+    "Some shapes were adjusted to respect the limits of the material. Far more often, the artisans found ways to push past what anyone had assumed were its limits, changing the heat, the moisture, the setting time or the technique until the cane agreed."
+  ],
+  "notesIntro": "For architects and interior designers, the collection is a practical lesson as much as a poetic one. Design coverage of 2026 has been full of sculptural curves, organic silhouettes and biophilic design, as interiors move away from rigid geometry. The research supports the shift: in a 2020 Harvard study, 100 participants were placed in virtual-reality offices after a stressful task, and those in biophilic interiors, with plants and views of nature, recovered from stress better than those in conventional rooms, with the strongest effect in the first four minutes.",
+  "notes": [
+    {
+      "title": "Vary the density, not the material.",
+      "text": "Use one material at different weave densities to control light, privacy and visual weight, the way an urchin varies one mark across sizes. Dense where you need enclosure, open where light should pass."
+    },
+    {
+      "title": "Keep transitions continuous.",
+      "text": "Let a backrest flow into an armrest and on into a base in one line. Abrupt changes of section read as assembly; continuous ones read as growth."
+    },
+    {
+      "title": "Group in families, not sets.",
+      "text": "Pieces that are similar but never identical, arranged with balance rather than symmetry, give a room nature's variety without disorder."
+    },
+    {
+      "title": "Design for two distances.",
+      "text": "Research on fractals finds people respond best to patterns of moderate complexity. Aim for a calm silhouette from across the room and rich detail at arm's length."
+    },
+    {
+      "title": "Use the weave as a lighting element.",
+      "text": "A woven form filters light into shadow patterns that move through the day. Place pieces near windows, or wrap a light source in cane to make a diffuser."
+    },
+    {
+      "title": "Counterpoint the architecture.",
+      "text": "Organic forms read strongest against straight walls, glass, stone and concrete. Pair cane with linen, wool, timber and stone, and let its texture lead."
+    }
+  ],
+  "materials": [
+    {
+      "title": "Rattan",
+      "text": "A family of climbing palms from the tropical forests of South and Southeast Asia, India's northeast included. The solid core can be heated and bent into frames."
+    },
+    {
+      "title": "Cane",
+      "text": "The glossy outer skin of the rattan stem, split into strands and woven into seats, backs and surfaces."
+    },
+    {
+      "title": "Wicker",
+      "text": "A weaving technique, not a material. Wicker can be made from cane, rattan core, willow or synthetic fibre."
+    }
+  ],
+  "working": [
+    {
+      "title": "Start with a sketch.",
+      "text": "A drawing, a reference image or simply an idea is enough to begin."
+    },
+    {
+      "title": "Made to measure.",
+      "text": "Proportions, curves and weave are built to a project's needs rather than chosen from a fixed range."
+    },
+    {
+      "title": "Colour and weave.",
+      "text": "Natural cane, coloured cane and ombré effects, in weaves of different densities."
+    },
+    {
+      "title": "Light within.",
+      "text": "Woven forms can hold a light source and work as diffusers."
+    },
+    {
+      "title": "Built for Indian climates.",
+      "text": "An open weave breathes in heat and humidity. Keep pieces out of prolonged direct sun and away from AC vents."
+    }
+  ],
+  "back": [
+    "Vaidehi Craft last exhibited at Infinity 3.0 in 2024. It returns to the IIA–IIID Showcase Infinity 4.0 in Surat, 26–28 December 2026, with its most ambitious work yet, unveiled in full for the first time. An idea as old as architecture itself is being given a new material, a new city and a new generation of makers.",
+    "Architects and designers are invited to see the pieces in person, meet the people who made them, and bring their own ideas to the conversation. If you can imagine it, we can bend it."
+  ]
+}

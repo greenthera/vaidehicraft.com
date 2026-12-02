@@ -26,7 +26,7 @@ export function EventPasswordGate() {
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
-  return <main id="event-access-main" className="min-h-screen bg-[#f6f2e9] px-5 pb-12 pt-28 text-[#244536] sm:px-[7.5%] sm:pb-16 sm:pt-36 lg:flex lg:min-h-[85vh] lg:items-center lg:py-36">
+  return <main id="event-access-main" className="bg-[#f6f2e9] px-5 pb-6 pt-24 text-[#244536] sm:px-[7.5%] sm:pb-8 sm:pt-28 lg:pb-10 lg:pt-32">
     <div className="mx-auto grid w-full max-w-[1200px] border border-[#bca98b]/70 bg-[#fbf9f4] shadow-[0_24px_70px_-36px_rgba(36,69,54,0.3)] lg:grid-cols-[1.05fr_0.95fr]">
       <section aria-labelledby="collection-access-title" className="flex flex-col justify-between bg-[#244536] p-7 text-[#f6f2e9] sm:p-10 lg:p-14">
         <div><Image src={logo} alt="Vaidehi Craft" width={220} className="h-auto w-44 brightness-0 invert sm:w-52" unoptimized /><p className="mb-6 mt-10 text-[10px] uppercase tracking-[0.24em] text-[#dfc69b] sm:mt-14 sm:text-xs">Infinity 4 / Private collection</p><h1 id="collection-access-title" className="max-w-md text-4xl leading-[1.12] tracking-[-0.04em] sm:text-5xl lg:text-6xl">A closer look.<br /><span className="font-bold">Just for you.</span></h1><p className="mt-6 max-w-sm text-sm leading-7 text-[#dce3d9] sm:text-base sm:leading-8">Step inside the Vaidehi Craft collection. Enter your shared password to explore the designs and their details.</p></div>

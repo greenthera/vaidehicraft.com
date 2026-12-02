@@ -74,3 +74,31 @@ Browser testing is still disabled, so actual wheel/touch smoothness, animation s
 Target: user screenshot `Screenshot 2026-11-03 at 3.09.44 PM.png`. At the supplied 2854px image width, the photos span approximately 656 / 1464 / 654px with 40px gaps and 984px height. Updated desktop cards to have no outside horizontal padding or rounded corners, 1.4vw gaps, 34.529vw height, larger transparent white-outline Explore buttons (13.3vw by 3.15vw, 2.1vw above the bottom), and the sofa label inset observed in the screenshot. Top whitespace including the former grid padding is consolidated to 5.45214vw. Existing mobile stacking and functional collection routes are preserved. Explore remains visible by default, hides on hover, and remains visible for keyboard focus.
 
 Code/build checks are separate from rendered comparison. No browser was opened per the user's instruction; visual verification remains blocked pending user-guided review. Final result: blocked (visual QA only).
+
+
+---
+
+# Infinity 4 insight article QA
+
+- Source: the four-page Vaidehi Craft Journal PDF supplied in `public` (all four pages rendered and inspected).
+- Implementation: `/events/infinity-4/insights/what-coral-reefs-can-teach-us-about-furniture-design/`.
+- Source structure implemented: shell hero; contents and introduction; seven chapters; alternating nature/form studies; green science and maker panels; rule and design-note grids; materials; cane panorama; invitation.
+- Website font and shared navigation retained. Unfinished lead-time placeholder and unpublished next-article promotion omitted. Stall F-06 follows the existing invitation page.
+- Automated TypeScript, lint and static-export checks are recorded in the task response.
+- Browser capture and visual comparison were not performed, following the user's instruction not to open Chrome for testing. Responsive CSS has been implemented, but visual fidelity across devices remains unverified.
+
+final result: blocked
+
+Blocker: rendered browser comparison is unavailable within the user's testing constraint. This does not indicate an automated build failure.
+
+## Article artwork correction
+
+Compared the extracted artwork with all four rendered PDF pages. Restored the source-rendered curved nature studies, hero shell composition, coral background and heading illustration, star and marine dividers. Corrected the column-study compositing, panoramic image proportions, paper/green/brown colours and CTA image fade. Source artwork assets were inspected directly; browser comparison remains blocked by the user's no-Chrome instruction.
+
+## Image sizing and clarity refinement
+
+Expanded hero and CTA artwork; inset the chapter-one sketch and right-side curved studies. Re-exported the two right-side studies with their full curved boundaries, fine sketches at source resolution, and photographic compositions at higher resolution. Decorative dividers, the notes illustration and science illustration now have real alpha transparency. Rebuilt the science illustration from PDF stroke paths without the horizontal rule or text artifacts, with subdued opacity; the rule now belongs to the science text layout and has separate padding above the number. Automated checks passed; browser visual comparison remains pending under the no-Chrome constraint.
+
+## Cached artwork follow-up
+
+User screenshots still show the earlier truncated illustration crops and an opaque science background with an embedded separator. The corrected source assets have complete curves and a transparent, line-free overlay. Renamed these assets and updated article references so browser and image-optimizer caches cannot reuse the old files. Confirmed overlay alpha and absence of any long horizontal line directly from the asset. Browser comparison remains pending.
