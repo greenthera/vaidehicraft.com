@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { IoArrowBackOutline, IoArrowForwardOutline } from "react-icons/io5";
+import { IoArrowBackOutline, IoArrowForwardOutline, IoChevronDownOutline } from "react-icons/io5";
 import { Breadcrumbs, InnerPage } from "@/components/inner-page";
 import { EventProductShowcase } from "@/components/event-product-showcase";
 import { EventProductImages } from "@/components/event-product-images";
@@ -44,8 +44,17 @@ export default async function InfinityProductPage({ params }: Props) {
       </section>
 
       <section id="design-details" aria-labelledby="design-details-title" className="mx-auto max-w-[1600px] scroll-mt-28 px-5 pb-14 sm:px-[7.5%] sm:pb-20 lg:pb-24">
-        <h2 id="design-details-title" className="mb-7 border-t border-[#bca98b]/60 pt-7 text-3xl tracking-tight sm:mb-10 sm:pt-10 sm:text-4xl">Product details</h2>
-        <div className="max-w-4xl space-y-7 sm:space-y-9">{product.details.map((section, index) => <section key={`${section.heading}-${index}`}><h3 className="mb-3 text-xl tracking-tight sm:text-2xl">{section.heading}</h3><ul className="list-disc space-y-2 pl-5 text-sm leading-7 text-[#526356] sm:text-base sm:leading-8">{section.text.map((text, i) => <li key={i}>{text}</li>)}</ul></section>)}</div>
+        <div className="border-t border-[#bca98b]/60 pt-10 sm:pt-14">
+          <p className="mb-4 text-[10px] uppercase tracking-[0.22em] text-[#815027] sm:text-xs">Beyond the first impression</p>
+          <h2 id="design-details-title" className="mb-5 text-4xl leading-tight tracking-[-0.035em] sm:text-5xl lg:text-6xl">Considered.<br /><span className="font-bold">In every detail.</span></h2>
+          <p className="mb-9 max-w-xl text-sm leading-7 text-[#526356] sm:mb-12 sm:text-base">Explore the materials, proportions and finishing touches that give this piece its character.</p>
+        </div>
+        {product.details.length > 0 && <div className="border-t border-[#ac9877]">
+          {product.details.map((section, index) => <details key={`${section.heading}-${index}`} open={index < 2} className="group border-b border-[#bca98b]/70">
+            <summary className="flex min-h-20 cursor-pointer list-none items-center justify-between gap-5 py-6 [&::-webkit-details-marker]:hidden sm:min-h-24"><span className="inline-flex items-center gap-5 sm:gap-9"><span className="text-[10px] tracking-wider text-[#815027]">{String(index + 1).padStart(2, "0")}</span><span className="text-xl tracking-tight sm:text-2xl">{section.heading}</span></span><IoChevronDownOutline aria-hidden="true" size={21} className="shrink-0 text-[#815027] transition-transform group-open:rotate-180" /></summary>
+            <ul className="ml-9 max-w-3xl list-disc space-y-3 pb-7 pl-4 text-sm leading-7 text-[#526356] sm:ml-14 sm:pb-9 sm:text-base sm:leading-8">{section.text.map((text, i) => <li key={i}>{text}</li>)}</ul>
+          </details>)}
+        </div>}
         {!product.details.length && <p className="text-sm leading-7 text-[#526356] sm:text-base">Contact us for this design&apos;s dimensions, materials and available finishes.</p>}
         {variants.length > 0 && <nav aria-label="Related designs and finishes" className="mt-8 border-t border-[#bca98b]/60 pt-6"><h3 className="mb-4 text-lg">Designs &amp; finishes</h3><div className="flex flex-wrap gap-3">{variants.map(item => <EventProductLink key={item.slug} href={findInfinityProduct(item.slug) ? infinityProductPath(item.slug) : item.path} aria-current={item.slug === product.slug ? "page" : undefined} className="button-outline inline-flex min-h-11 items-center px-4 py-3 text-xs uppercase aria-[current=page]:bg-[#244536] aria-[current=page]:text-white">{productDisplayName(item.name)}</EventProductLink>)}</div></nav>}
         <EventProductLink href={product.quotePath} className="button-secondary mt-9 inline-flex min-h-12 items-center justify-between gap-7 px-6 py-4 text-xs uppercase tracking-[0.12em] sm:mt-12">Speak to Our Team<IoArrowForwardOutline aria-hidden="true" size={20} /></EventProductLink>
