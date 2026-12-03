@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleAiSummary from "@/components/article-ai-summary";
 import { notFound } from "next/navigation";
 import Image from "@/components/site-image";
 import { InnerPage } from "@/components/inner-page";
@@ -69,6 +70,7 @@ export default async function InfinityInsightDetail({ params }: { params: Promis
         <div className={styles.heroCopy}><p className={styles.eyebrow}>Organic furniture design · For architects &amp; designers</p><h1>What Coral<br />Reefs Can<br />Teach Us<br />About<br /><em>Furniture Design</em></h1><p className={styles.dek}>Long before anyone drew a curve, nature had already perfected one. Inside a new collection of handmade cane furniture by Vaidehi Craft and <StudioLink>The Company of Design</StudioLink>, and the design lessons it holds for anyone who shapes space.</p><p className={styles.byline}>Words by The Vaidehi Craft Journal · 6 December 2026 · 9 min read</p></div>
         <div className={styles.heroImage}><Image src={asset("shell")} alt={images.shell.alt} fill priority sizes="(max-width: 767px) 100vw, 50vw" className="object-cover" /></div>
       </header>
+      <ArticleAiSummary title={story.title} url={pageUrl(infinityInsightPath(slug))} />
       <div className={`${styles.container} ${styles.introduction}`}>
         <aside className={styles.contents}><p className={styles.eyebrow}>In this story</p><nav aria-label="Article contents">{chapters.map((title, i) => <a key={title} href={`#chapter-${i + 1}`}>{String(i + 1).padStart(2, "0")} · {title}</a>)}</nav><p className={styles.eyebrow}>In 30 seconds</p><ul><li>Nature has already solved the problem of form. The collection starts there.</li><li>Shells, urchins, tentacles and coral each taught <strong>one idea</strong>, translated into cane.</li><li>Nature’s repeating patterns can <strong>cut stress by as much as 60%</strong>.</li><li>Practical notes for specifiers in section 06.</li></ul></aside>
         <div className={`${styles.prose} ${styles.dropcap}`}><Paragraphs items={content.intro} /></div>
