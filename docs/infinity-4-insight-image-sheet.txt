@@ -1,0 +1,111 @@
+SUPPLIED SOURCE SHEET
+Original filenames and the sample /blog/ URL below are retained as supplied.
+Implemented route: /events/infinity-4/insights/what-coral-reefs-can-teach-us-about-furniture-design/
+Optimized image paths, dimensions and alt text: src/data/infinity-4-insight-images.json
+Implemented metadata: src/data/infinity-4-insight-seo.json
+
+VAIDEHI CRAFT JOURNAL · BLOG 1 · SEO, SHARE AND IMAGE SHEET
+For Shivantra (website upload)
+
+URL SLUG
+/blog/what-coral-reefs-can-teach-us-about-furniture-design/
+
+META TITLE (55 characters)
+What Coral Reefs Teach Furniture Design | Vaidehi Craft
+
+META DESCRIPTION (143 characters)
+How shells, sea urchins and coral shaped a new handmade cane collection by Vaidehi Craft and CO.DE, plus practical design notes for architects.
+
+OPEN GRAPH (link preview on WhatsApp, LinkedIn, Facebook, X)
+og:title        What Coral Reefs Can Teach Us About Furniture Design
+og:description  Long before anyone drew a curve, nature had already perfected one. Inside Vaidehi Craft's new handmade cane collection, made with The Company of Design.
+og:image        00-og-share-image-1200x630.jpg  (upload it, then use its full https:// URL)
+og:image:width  1200
+og:image:height 630
+og:image:alt    A spiral seashell beside the headline "What Coral Reefs Can Teach Us About Furniture Design"
+og:type         article
+twitter:card    summary_large_image
+
+HTML (replace OG_IMAGE_URL and PAGE_URL)
+<title>What Coral Reefs Teach Furniture Design | Vaidehi Craft</title>
+<meta name="description" content="How shells, sea urchins and coral shaped a new handmade cane collection by Vaidehi Craft and CO.DE, plus practical design notes for architects.">
+<link rel="canonical" href="https://vaidehicraft.com/blog/what-coral-reefs-can-teach-us-about-furniture-design/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://vaidehicraft.com/blog/what-coral-reefs-can-teach-us-about-furniture-design/">
+<meta property="og:title" content="What Coral Reefs Can Teach Us About Furniture Design">
+<meta property="og:description" content="Long before anyone drew a curve, nature had already perfected one. Inside Vaidehi Craft's new handmade cane collection, made with The Company of Design.">
+<meta property="og:image" content="OG_IMAGE_URL">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A spiral seashell beside the headline What Coral Reefs Can Teach Us About Furniture Design">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What Coral Reefs Can Teach Us About Furniture Design">
+<meta name="twitter:description" content="Long before anyone drew a curve, nature had already perfected one. Inside Vaidehi Craft's new handmade cane collection, made with The Company of Design.">
+<meta name="twitter:image" content="OG_IMAGE_URL">
+
+Note: WhatsApp caches previews. Test the link once in a private chat after the page is live; if the old preview shows, add ?v=1 to the URL when sharing.
+
+IMAGES (file · size · alt text · where it sits on the page)
+
+01-spiral-seashell-nature-reference.jpg
+  2048x2048  526 KB
+  Alt: A spiral seashell with ribbed, flaring chambers
+  Where: Hero; section 02 (01 of 04)
+
+02-sea-urchin-shells-pattern.jpg
+  2400x1357  1114 KB
+  Alt: Round sea urchin shells in soft pinks, greens and creams
+  Where: Pull-quote background
+
+03-octopus-tentacle-curve.jpg
+  2240x1792  481 KB
+  Alt: A curling octopus tentacle on a warm brown background
+  Where: Section 02 (03 of 04); invite card
+
+04-cane-weave-wave-detail.jpg
+  2400x1029  622 KB
+  Alt: Close-up of a handwoven cane weave rising in waves
+  Where: Full-width strip before section 07
+
+05-cane-weave-changing-density.jpg
+  1744x2336  661 KB
+  Alt: A band of cane weave across upright cane rods, changing in density
+  Where: Section 02 (02 of 04)
+
+06-code-sketch-branching-arches-spiral-vault.jpg
+  2400x1800  516 KB
+  Alt: Pencil sketch of branching arches meeting under a spiralling vault
+  Where: Section 01; section 02 (01 of 04)
+
+07-code-sketch-twisting-column-branching-top.jpg
+  1583x2400  210 KB
+  Alt: Pencil sketch of a twisting column with a branching top
+  Where: Section 02 (04 of 04); section 05
+
+08-code-sketch-spiralling-ribbed-column.jpg
+  1583x2400  286 KB
+  Alt: Pencil sketch of a spiralling ribbed column
+  Where: Section 02 (03 of 04)
+
+09-code-sketch-vase-column-round-lights.jpg
+  1583x2400  238 KB
+  Alt: Pencil sketch of a curving vase-like column with round lights
+  Where: Section 05
+
+10-code-sketch-hanging-cane-swings.jpg
+  2400x1555  240 KB
+  Alt: Five pencil sketches of hanging cane swings in shell-like and leaf-like shapes
+  Where: Before section 05
+
+11-illustration-sea-urchins.svg
+  vector
+  Alt: Line illustration of sea urchin shells
+  Where: Section 02 (02 of 04)
+
+12-illustration-coral-branch.svg
+  vector
+  Alt: Line illustration of a branching coral
+  Where: Section 02 (04 of 04)
+
+Credits line for the page footer:
+Sketches courtesy of The Company of Design (CO.DE) · Nature and cane images are AI-generated illustrations

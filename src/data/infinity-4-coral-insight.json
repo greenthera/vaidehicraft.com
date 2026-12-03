@@ -14,32 +14,32 @@
     {
       "title": "Growth that never breaks its line.",
       "text": "Each chamber of the shell is larger than the last, yet the curve never stops being one continuous line. In CO.DE's sketches, that becomes spiral vaults and curling forms that flow from one curve into the next, with no seam where one part meets another.",
-      "image": "spiral-shell-curved-study",
-      "sketch": "code-spiral-vault-sketch",
+      "image": "shell",
+      "sketch": "vault",
       "caption": "A spiral vault",
       "nature": "The spiral shell"
     },
     {
       "title": "One simple unit, repeated at every size.",
       "text": "Urchin shells pack together closely without ever feeling crowded, and each carries rows of the same small mark from its centre to its edge. In cane, that becomes weave woven at different densities, and openings that grow gradually in scale across a surface.",
-      "image": "sea-urchin-complete-curve",
-      "sketch": "cane-weave-density",
+      "image": "urchins",
+      "sketch": "density",
       "caption": "Weave in changing density",
       "nature": "Sea urchins"
     },
     {
       "title": "A form that tapers and curls with no joint anywhere.",
       "text": "A tentacle thickens, thins, twists and turns, and nowhere is there a break in the form. CO.DE turned this into one of its rules: continuous transitions, never an abrupt change of shape. In cane, columns twist and swell without a seam.",
-      "image": "tentacle-curved-study",
-      "sketch": "code-twisting-column-sketch",
+      "image": "tentacle",
+      "sketch": "spiralColumn",
       "caption": "A twisting column",
       "nature": "The tentacle"
     },
     {
       "title": "Structure that branches outward, as if still growing.",
       "text": "A coral's structure and its shape are the same thing: it grows by branching. In the collection, frame and form are one, and columns open into branches at the top, some holding light so the weave glows from within.",
-      "image": "coral-complete-curve",
-      "sketch": "code-branching-column-sketch",
+      "image": "coral",
+      "sketch": "branchColumn",
       "caption": "A branching column",
       "nature": "Coral"
     }

@@ -1,3 +1,4 @@
+import insightImages from "@/data/infinity-4-insight-images.json";
 export const infinityInsightsPath = "/events/infinity-4/insights";
 
 export type InfinityInsight = {
@@ -15,8 +16,8 @@ export const infinityInsights: InfinityInsight[] = [{
   author: "The Vaidehi Craft Journal",
   readingMinutes: 9,
   available: true,
-  image: "/images/events/infinity-4/insights/spiral-shell-design-inspiration.webp",
-  imageAlt: "Illustration of a spiral shell with warm ridges and repeating natural curves",
+  image: insightImages.shell.src,
+  imageAlt: insightImages.shell.alt,
 }];
 export const infinityInsightPath = (slug: string) => `${infinityInsightsPath}/${slug}/`;
 

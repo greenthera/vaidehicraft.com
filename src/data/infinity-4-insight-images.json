@@ -1,0 +1,80 @@
+{
+  "social": {
+    "src": "/images/events/infinity-4/insights/coral-reefs-furniture-design-social.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "A spiral seashell beside the headline What Coral Reefs Can Teach Us About Furniture Design"
+  },
+  "shell": {
+    "src": "/images/events/infinity-4/insights/spiral-seashell-reference.webp",
+    "width": 1920,
+    "height": 1920,
+    "alt": "A spiral seashell with ribbed, flaring chambers"
+  },
+  "urchinPhoto": {
+    "src": "/images/events/infinity-4/insights/sea-urchin-shell-pattern.webp",
+    "width": 1920,
+    "height": 1086,
+    "alt": "Round sea urchin shells in soft pinks, greens and creams"
+  },
+  "tentacle": {
+    "src": "/images/events/infinity-4/insights/octopus-tentacle-curve.webp",
+    "width": 1800,
+    "height": 1440,
+    "alt": "A curling octopus tentacle on a warm brown background"
+  },
+  "weave": {
+    "src": "/images/events/infinity-4/insights/handwoven-cane-wave-detail.webp",
+    "width": 1920,
+    "height": 823,
+    "alt": "Close-up of a handwoven cane weave rising in waves"
+  },
+  "density": {
+    "src": "/images/events/infinity-4/insights/cane-weave-density-detail.webp",
+    "width": 896,
+    "height": 1200,
+    "alt": "A band of cane weave across upright cane rods, changing in density"
+  },
+  "vault": {
+    "src": "/images/events/infinity-4/insights/code-branching-arches-spiral-vault.webp",
+    "width": 1800,
+    "height": 1350,
+    "alt": "Pencil sketch of branching arches meeting under a spiralling vault"
+  },
+  "branchColumn": {
+    "src": "/images/events/infinity-4/insights/code-twisting-branch-column.webp",
+    "width": 923,
+    "height": 1400,
+    "alt": "Pencil sketch of a twisting column with a branching top"
+  },
+  "spiralColumn": {
+    "src": "/images/events/infinity-4/insights/code-spiral-ribbed-column.webp",
+    "width": 923,
+    "height": 1400,
+    "alt": "Pencil sketch of a spiralling ribbed column"
+  },
+  "vaseColumn": {
+    "src": "/images/events/infinity-4/insights/code-vase-column-lights.webp",
+    "width": 923,
+    "height": 1400,
+    "alt": "Pencil sketch of a curving vase-like column with round lights"
+  },
+  "swings": {
+    "src": "/images/events/infinity-4/insights/code-hanging-cane-swing-sketches.webp",
+    "width": 2000,
+    "height": 1296,
+    "alt": "Five pencil sketches of hanging cane swings in shell-like and leaf-like shapes"
+  },
+  "urchins": {
+    "src": "/images/events/infinity-4/insights/sea-urchin-line-illustration.svg",
+    "width": 2000,
+    "height": 2000,
+    "alt": "Line illustration of sea urchin shells"
+  },
+  "coral": {
+    "src": "/images/events/infinity-4/insights/branching-coral-line-illustration.svg",
+    "width": 1500,
+    "height": 2000,
+    "alt": "Line illustration of a branching coral"
+  }
+}
