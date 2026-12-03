@@ -38,7 +38,7 @@ const articleEmphasis = [
   { text: "as much as 60 per cent", underline: false },
 ];
 function StudioLink({ children }: { children: React.ReactNode }) {
-  return <a href="https://www.thecompanyofdesign.com/" target="_blank" rel="noopener noreferrer" className="font-bold no-underline">{children}</a>;
+  return <a href="https://www.thecompanyofdesign.com/?utm_source=vaidehicraft.com&utm_medium=referral&utm_campaign=infinity-4" target="_blank" rel="noopener noreferrer" className="font-bold no-underline">{children}</a>;
 }
 function ArticleText({ text }: { text: string }) {
   const studioName = "The Company of Design (CO.DE)";
