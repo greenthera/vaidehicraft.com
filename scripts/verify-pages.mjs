@@ -57,10 +57,9 @@ for (const route of routes) {
     assert(!/<a\b[^>]*href="[^"]*\.pdf(?:[#?][^"]*)?"/i.test(html), 'Insights listing must not depend on PDF links');
     assert(!html.includes('Preview in journal'), 'Article sections must not appear as additional listing entries');
     assert(html.includes(`${insightsRoot}/what-coral-reefs-can-teach-us-about-furniture-design`), 'Published insight must link to the article');
-    assert(html.includes('role="search"') && html.includes('type="search"'), 'Insights search is missing');
-    assert(html.includes('aria-label="Filter insights by topic"'), 'Insights topic filters are missing');
-    assert(html.includes('aria-label="Insights pagination"'), 'Insights pagination is missing');
-    assert(html.includes('Shortest read') && html.includes('Insights per page'), 'Insights sorting or page-size controls are missing');
+    assert(html.includes('aria-label="Insights"'), 'Insights article grid is missing');
+    assert(!html.includes('aria-label="Insights pagination"'), 'Insights listing must display all articles without pagination');
+    assert(!html.includes('Explore the insights') && !html.includes('From ideas to objects'), 'Removed insights sections must not reappear');
   }
   if (route === eventRoot || route.startsWith(`${eventRoot}/`)) {
     assert.match(html, /name="robots" content="[^"]*noindex/, `Event page should remain outside search: ${route}`);
