@@ -27,8 +27,7 @@ export default function InfinityInsightsPage() {
 
         <EventInsightsCatalog articles={infinityInsights} />
 
-        <aside className="mt-6 flex flex-col justify-between gap-4 sm:mt-8 lg:flex-row lg:items-center"><div><p className="mb-2 text-xs uppercase tracking-[0.16em] text-[#815027]">From ideas to objects</p><p className="max-w-lg text-base leading-8 text-[#526356]">Explore the designs in the Infinity 4 collection.</p></div><Link href="/events/infinity-4/products/" prefetch={false} className="button-secondary inline-flex min-h-12 items-center justify-center self-start px-6 py-4 text-xs uppercase tracking-[0.12em]">View the collection</Link></aside>
-        <p className="mt-4 max-w-3xl text-xs leading-6 text-[#617066]">Nature imagery is illustrative.</p>
+
       </div>
     </div>
   </InnerPage>;
