@@ -37,3 +37,34 @@
 .natureChapter figcaption{padding-inline:16px;color:#696157}
 @media(max-width:1023px){.natureChapter{padding-left:6%}.natureChapter .natureLayout{gap:24px}}
 @media(max-width:767px){.natureChapter{padding-inline:5%}.natureChapter .natureLayout{grid-template-columns:minmax(0,1fr);gap:24px}.natureChapter .natureLayout>figure{max-width:560px;margin-inline:auto}.natureChapter figcaption{padding-inline:0}}
+
+/* Emphasis changes weight or decoration only, never text size or colour. */
+.textUnderline{text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-skip-ink:auto;color:inherit;font-size:inherit}
+.story strong{font-size:inherit;color:inherit;font-weight:700}
+.story .prose,.story .patternCopy,.story .calm,.story .science>p:last-child,.story .maker,.story .rules li,.story .notes li,.story .materials,.story .notesIntro,.story .narrow>p:not(.eyebrow):not(.pullquote){font-size:var(--description-size);line-height:var(--description-leading)}
+
+/* Keep all four supporting images equal in height while preserving their proportions. */
+.sketch img{height:190px;max-width:55%;object-fit:contain}
+@media(max-width:767px){.sketch img{height:150px}}
+
+/* These four supporting captions are semibold in the source PDF. */
+.story .sketch .eyebrow{font-weight:600}
+
+/* Weights checked against all four source PDF pages; normal prose stays regular. */
+.story .eyebrow,.byline,.masthead>span,.articleFooter{font-weight:600}
+.story .chapterNumber,.patternCopy>.eyebrow,.notes li>.eyebrow,.workshop .narrow>.eyebrow,.invite a{font-weight:700}
+.story figcaption,.ruleHeader>p{font-weight:500}
+
+/* Design notes: editorial introduction and illustration above an aligned six-note grid. */
+.notesChapter{color:#282622}
+.notesChapter h2,.notesChapter h3{color:var(--ink)}
+.notesHeader{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:48px;align-items:center;margin-bottom:42px}
+.notesHeader .notesIntro{max-width:none;margin-bottom:0!important}
+.notesHeader .notesIllustration{float:none;width:100%;max-width:180px;height:auto;margin:0;justify-self:end}
+.notesChapter .notes{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 42px;margin-block:24px 0}
+.notesChapter .notes li{min-width:0;padding-top:20px}
+.notesChapter .notes h3{margin-bottom:14px;text-wrap:balance}
+.notesChapter .notes li>p:last-child{margin-bottom:0}
+@media(max-width:1023px){.notesHeader{grid-template-columns:minmax(0,1fr) 130px;gap:28px;margin-bottom:32px}.notesChapter .notes{gap:28px}}
+@media(max-width:767px){.notesChapter .notes{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}}
+@media(max-width:639px){.notesHeader{grid-template-columns:minmax(0,1fr);gap:20px}.notesHeader .notesIllustration{width:100px;justify-self:start}.notesChapter .notes{grid-template-columns:minmax(0,1fr);gap:24px}}
