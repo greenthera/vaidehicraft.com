@@ -1,4 +1,4 @@
-:HL["/_next/static/css/26bde32915d0a094.css","style"]
+:HL["/_next/static/css/5c280b5e1a6b384f.css","style"]
 :HL["/_next/static/css/8ae18525bfc1d713.css","style"]
 :HL["/fonts/century-gothic-mobile-82fa7dd7b5.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2","fetchPriority":"low","media":"(max-width: 750px)"}]
 :HL["/fonts/century-gothic-bold-mobile-fd967193c9.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2","fetchPriority":"low","media":"(max-width: 750px)"}]
@@ -6,4 +6,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"bora-bora-double-seater-cane-swing","s":[]},"h":65632,"c":"$Q3"}]]
 1:[["children",{"s":"make-an-inquiry","h":131136,"c":"$Q2"}]]
-0:{"b":"xowVz19xfaZTOkxs3wKSf","t":{"t":{"s":"","h":131092,"c":"$Q1"}}}
+0:{"b":"Ym6HKqV807eKV-cPyS6lW","t":{"t":{"s":"","h":131092,"c":"$Q1"}}}
