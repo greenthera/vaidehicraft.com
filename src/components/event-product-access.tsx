@@ -9,11 +9,10 @@ import { eventProductPassword, hasEventAccess, openEventAccess, saveEventAccess 
 
 const gateCopy = {
   collection: { eyebrow: "Infinity 4 / Private collection", title: "A closer look.", accent: "Just for you.", intro: "Step inside the Vaidehi Craft collection. Enter your shared password to explore the designs and their details.", footnote: "One password for the collection", heading: "Enter the collection", label: "Collection password", button: "Unlock collection", noscript: "Please enable JavaScript to unlock this collection." },
-  invite: { eyebrow: "Infinity 4 / Private invitation", title: "You’re invited.", accent: "Just for you.", intro: "Your invitation to Vaidehi Craft at Infinity 4 is waiting. Enter your shared password to open it.", footnote: "One password for Infinity 4", heading: "Open your invitation", label: "Invitation password", button: "Open invitation", noscript: "Please enable JavaScript to open this invitation." },
 };
 
-export function EventPasswordGate({ variant = "collection" }: { variant?: keyof typeof gateCopy }) {
-  const text = gateCopy[variant];
+export function EventPasswordGate() {
+  const text = gateCopy.collection;
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const id = useId();

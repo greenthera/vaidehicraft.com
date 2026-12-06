@@ -76,7 +76,7 @@ for (const route of routes) {
       assert(html.includes('wa.me/919824177913'), `Missing event WhatsApp action: ${route}`);
     }
   }
-  const gated = route === '/events/infinity-4/invite' || route === eventRoot || route.startsWith(`${eventRoot}/`);
+  const gated = route === eventRoot || route.startsWith(`${eventRoot}/`);
   if (gated) assert(html.includes('data-event-access') && html.includes('name="collection-password"'), `Missing collection password gate: ${route}`);
   else assert(!html.includes('data-event-access'), `Collection password gate leaked to public page: ${route}`);
   for (const match of html.matchAll(/<a\b[^>]*aria-label="View [^"]+ details"[^>]*>/g)) {
@@ -128,10 +128,9 @@ for (const product of products.filter((item) => item.includeInSitemap)) assert(s
 assert(fs.readFileSync('out/robots.txt', 'utf8').includes(`${origin}${base}/sitemap.xml`));
 const robots = fs.readFileSync('out/robots.txt', 'utf8');
 assert(!robots.includes('/events/infinity-4/invite'), 'Invitation must not be blocked');
-for (const route of [insightsRoot, insightDetail]) assert(sitemapUrls.includes(`${origin}${base}${route}/`), `Missing from sitemap: ${route}`);
+for (const route of ['/events/infinity-4/invite', insightsRoot, insightDetail]) assert(sitemapUrls.includes(`${origin}${base}${route}/`), `Missing from sitemap: ${route}`);
 assert(!sitemap.includes(eventRoot), 'Password-protected products must not appear in sitemap');
-assert(!sitemap.includes('/events/infinity-4/invite'), 'Password-protected invitation must not appear in sitemap');
-assert.match(fs.readFileSync('out/events/infinity-4/invite/index.html', 'utf8'), /name="robots" content="[^"]*noindex/, 'Password-protected invitation must be noindex');
+assert.match(fs.readFileSync('out/events/infinity-4/invite/index.html', 'utf8'), /name="robots" content="index, follow"/, 'Invitation must be indexable');
 assert(robots.includes(`Disallow: ${base}/api/`), 'API must be excluded from crawling');
 assert(!/Disallow:.*(?:make-an-inquiry|request-quote|_next|images|media|fonts)/.test(robots), 'Noindex forms and public resources must stay crawlable');
 assert(!fs.existsSync('out/api/enquiries/index.html'));
