@@ -2,6 +2,7 @@ import { CookieSettings } from "@/components/cookie-consent";
 import Image from "@/components/site-image";
 import Link from "next/link";
 import { navigation } from "@/lib/navigation";
+import { NewBadge } from "@/components/new-badge";
 import logo from "../../public/images/vaidehi-craft-green-logo.avif";
 
 const heading = "mb-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#b9c4b9]";
@@ -36,8 +37,8 @@ export function SiteFooter() {
             <nav aria-label="Explore" className="flex flex-col">
               <h2 className={heading}>Explore</h2>
               <Link href="/contact" className={link}>Contact us</Link>
-              <Link href="/events/infinity-4/invite" className={link}>Infinity 4</Link>
-              <Link href="/events/infinity-4/insights" className={link}>Journal</Link>
+              <Link href="/events/infinity-4/invite" className={link}>Infinity 4<NewBadge /></Link>
+              <Link href="/events/infinity-4/insights" className={link}>Journal<NewBadge /></Link>
             </nav>
             <nav aria-label="Store locations" className="flex flex-col">
               <h2 className={heading}>Location</h2>
