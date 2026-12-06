@@ -36,6 +36,8 @@ export function SiteFooter() {
             <nav aria-label="Explore" className="flex flex-col">
               <h2 className={heading}>Explore</h2>
               <Link href="/contact" className={link}>Contact us</Link>
+              <Link href="/events/infinity-4/invite" className={link}>Infinity 4</Link>
+              <Link href="/events/infinity-4/insights" className={link}>Journal</Link>
             </nav>
             <nav aria-label="Store locations" className="flex flex-col">
               <h2 className={heading}>Location</h2>
