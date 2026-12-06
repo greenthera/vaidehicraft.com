@@ -4,6 +4,6 @@ export default function EventInviteLayout({ children }: { children: React.ReactN
   return <>
     {/* Hides the site-wide Infinity 4 announcement strip on the invitation itself (see globals.css). */}
     <span hidden data-hide-announcement />
-    <EventAccessLayout>{children}</EventAccessLayout>
+    <EventAccessLayout variant="invite">{children}</EventAccessLayout>
   </>;
 }
