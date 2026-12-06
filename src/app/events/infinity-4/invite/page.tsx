@@ -14,7 +14,7 @@ export const metadata = pageMetadata(
   "Discover Vaidehi Craft’s new cane furniture at Infinity 4, IIA-IIID Showcase, 26–28 December 2026. Visit stall F-06 in Sarsana, Surat.",
   "/events/infinity-4/invite",
   "/images/events/infinity-4/vaidehi-craft-infinity-4-invitation-og.jpg",
-  false,
+  true,
 );
 
 export default function InfinityInvitePage() {

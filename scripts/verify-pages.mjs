@@ -49,11 +49,11 @@ for (const route of routes) {
     for (let chapter = 1; chapter <= 7; chapter++) assert(html.includes(`id="chapter-${chapter}"`), `Missing article chapter ${chapter}`);
     assert(html.includes('Article') && html.includes('BreadcrumbList'), 'Missing article structured data');
     assert(!html.includes('Vaidehi to confirm'), 'Unfinished editorial placeholder must not be published');
-    assert.match(html, /name="robots" content="[^"]*noindex/, 'Event article must remain noindex');
+    assert.match(html, /name="robots" content="index, follow"/, 'Insight article must be indexable');
   }
   if (route === insightsRoot) {
     assert(html.includes('data-infinity-insights'), 'Missing insights listing');
-    assert.match(html, /name="robots" content="[^"]*noindex/, 'Insights preview should remain noindex');
+    assert.match(html, /name="robots" content="index, follow"/, 'Insights listing must be indexable');
     assert(!/<a\b[^>]*href="[^"]*\.pdf(?:[#?][^"]*)?"/i.test(html), 'Insights listing must not depend on PDF links');
     assert(!html.includes('Preview in journal'), 'Article sections must not appear as additional listing entries');
     assert(html.includes(`${insightsRoot}/what-coral-reefs-can-teach-us-about-furniture-design`), 'Published insight must link to the article');
@@ -127,11 +127,10 @@ for (const url of sitemapUrls) {
 for (const product of products.filter((item) => item.includeInSitemap)) assert(sitemap.includes(`${origin}${base}${product.path}`));
 assert(fs.readFileSync('out/robots.txt', 'utf8').includes(`${origin}${base}/sitemap.xml`));
 const robots = fs.readFileSync('out/robots.txt', 'utf8');
-assert(robots.includes(`Disallow: ${base}/events/infinity-4/invite`), 'Private invitation must be blocked');
-assert(!sitemap.includes('/events/infinity-4/invite'), 'Private invitation must not appear in sitemap');
-assert(!sitemap.includes(eventRoot), 'QR catalogue must not appear in sitemap');
-assert(!sitemap.includes(insightsRoot), 'Insights design preview must not appear in sitemap');
-assert.match(fs.readFileSync('out/events/infinity-4/invite/index.html', 'utf8'), /name="robots" content="[^"]*noindex/, 'Private invitation must remain noindex');
+assert(!robots.includes('/events/infinity-4/invite'), 'Invitation must not be blocked');
+for (const route of ['/events/infinity-4/invite', insightsRoot, insightDetail]) assert(sitemapUrls.includes(`${origin}${base}${route}/`), `Missing from sitemap: ${route}`);
+assert(!sitemap.includes(eventRoot), 'Password-protected products must not appear in sitemap');
+assert.match(fs.readFileSync('out/events/infinity-4/invite/index.html', 'utf8'), /name="robots" content="index, follow"/, 'Invitation must be indexable');
 assert(robots.includes(`Disallow: ${base}/api/`), 'API must be excluded from crawling');
 assert(!/Disallow:.*(?:make-an-inquiry|request-quote|_next|images|media|fonts)/.test(robots), 'Noindex forms and public resources must stay crawlable');
 assert(!fs.existsSync('out/api/enquiries/index.html'));

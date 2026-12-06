@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const story = infinityInsights.find(item => item.slug === slug && item.available);
   if (!story) notFound();
-  const metadata = pageMetadata(suppliedSeo.metaTitle, suppliedSeo.metaDescription, infinityInsightPath(slug), suppliedImages.social.src, false);
+  const metadata = pageMetadata(suppliedSeo.metaTitle, suppliedSeo.metaDescription, infinityInsightPath(slug), suppliedImages.social.src, true);
   const socialImage = { url: `${metadataOrigin}${suppliedImages.social.src}`, width: 1200, height: 630, alt: suppliedImages.social.alt };
   return {
     ...metadata,

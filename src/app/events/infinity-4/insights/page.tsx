@@ -9,7 +9,7 @@ export const metadata = pageMetadata(
   "Ideas behind the Infinity 4 collection. Explore nature-inspired design, cane craftsmanship and the dialogue between Vaidehi Craft and The Company of Design.",
   infinityInsightsPath,
   infinityInsights[0].image,
-  false,
+  true,
 );
 
 export default function InfinityInsightsPage() {
