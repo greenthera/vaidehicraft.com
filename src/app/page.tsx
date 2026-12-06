@@ -7,6 +7,7 @@ import { MobileIntentLink as Link } from "@/components/mobile-intent-link";
 import { SiteFooter } from "@/components/site-footer";
 import { StoreVideo } from "@/components/store-video";
 import { CollectionGallery } from "@/components/collection-gallery";
+import { HomeJournal } from "@/components/home-journal";
 import hero from "../../public/images/cane-hanging-chair-curtain-interior.avif";
 import spaces from "../../public/images/curated-cane-living-space.avif";
 import cane from "../../public/images/handwoven-cane-joinery-detail.avif";
@@ -37,6 +38,8 @@ export default function Home() {
       <div className="flex min-h-24 items-center justify-center bg-white px-[var(--home-gutter)] py-5">
         <Link href="/furniture/sofas" className="flex min-h-11 min-w-[142px] items-center justify-center border border-black px-5 text-sm transition-colors hover:border-[#244536] hover:bg-[#244536] hover:text-white">EXPLORE</Link>
       </div>
+
+      <HomeJournal />
 
       <section aria-labelledby="store-title" className="grid bg-white min-[900px]:grid-cols-2 min-[1100px]:min-h-[55.66723vw]">
         <div className="relative flex min-w-0 flex-col gap-3 max-[1099px]:gap-[var(--home-paragraph-gap)] px-[var(--home-gutter)] py-6 type-store-copy text-[#b4581a] min-[1100px]:gap-[1vw] min-[1100px]:px-0 min-[1100px]:pb-0 min-[1100px]:pt-[15.16713vw]">
