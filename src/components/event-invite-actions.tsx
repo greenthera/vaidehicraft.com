@@ -49,7 +49,8 @@ export function EventInviteActions() {
   }
 
   return <div className="mb-9 sm:mb-12">
-    <div className="flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
+    {/* 2 × 2 grid of equal-width buttons; one column on phones. */}
+    <div className="mx-auto grid max-w-[560px] grid-cols-1 gap-3 sm:grid-cols-2">
       <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venue)}`} target="_blank" rel="noopener noreferrer" aria-label="View event venue on Maps (opens in a new tab)" className={`button-primary ${buttonClass}`}>
         <IoLocationOutline aria-hidden="true" size={20} className="shrink-0" />View on Maps
       </a>
