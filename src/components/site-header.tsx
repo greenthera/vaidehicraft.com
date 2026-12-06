@@ -3,7 +3,7 @@
 import Image from "@/components/site-image";
 import { MobileIntentLink as Link } from "@/components/mobile-intent-link";
 import { usePathname, useRouter } from "next/navigation";
-import { startTransition, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Fragment, startTransition, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import logo from "../../public/images/vaidehi-craft-green-logo.avif";
 import { navigation } from "@/lib/navigation";
 
@@ -94,8 +94,11 @@ export function SiteHeader() {
         <div className="sticky top-0 z-10 flex shrink-0 items-center justify-between gap-4 border-b border-white/15 bg-[#183b2e] pb-5 pt-1"><Link href="/" aria-label="Vaidehi Craft home" onNavigate={(event) => { event.preventDefault(); void navigateFromMenu("/"); }}><Image src={logo} unoptimized alt="Vaidehi Craft" width={140} className="h-auto w-32 brightness-0 invert" /></Link><button type="button" aria-label="Close menu" onClick={() => { void closeMenu(); }} className="relative z-20 inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 button-inverse px-3 text-sm font-bold forced-colors:border-[ButtonText] forced-colors:bg-[ButtonFace] forced-colors:text-[ButtonText]"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="block shrink-0"><path d="m6 6 12 12M18 6 6 18" /></svg></button></div>
         <p className="mt-8 text-[10px] uppercase tracking-[0.26em] text-[#cfbc95]">The art of natural living</p>
         <nav aria-label="Main navigation" className="my-7 flex flex-col">{navigation.map((item) => {
-          const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
-          return <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} onNavigate={(event) => { event.preventDefault(); void navigateFromMenu(item.href); }} className="group flex min-h-14 items-center gap-5 border-b border-white/10 py-3 text-2xl transition-colors hover:text-[#d4bb88] aria-[current=page]:text-[#d4bb88] sm:min-h-16 sm:text-3xl"><span className="transition-transform duration-300 motion-safe:group-hover:translate-x-2">{item.label}</span></Link>;
+          const isActive = (href: string) => href === "/" ? pathname === "/" : pathname.startsWith(href);
+          return <Fragment key={item.href}>
+            <Link href={item.href} aria-current={isActive(item.href) ? "page" : undefined} onNavigate={(event) => { event.preventDefault(); void navigateFromMenu(item.href); }} className="group flex min-h-14 items-center gap-5 border-b border-white/10 py-3 text-2xl transition-colors hover:text-[#d4bb88] aria-[current=page]:text-[#d4bb88] sm:min-h-16 sm:text-3xl"><span className="transition-transform duration-300 motion-safe:group-hover:translate-x-2">{item.label}</span></Link>
+            {item.children?.map((child) => <Link key={child.href} href={child.href} aria-current={isActive(child.href) ? "page" : undefined} onNavigate={(event) => { event.preventDefault(); void navigateFromMenu(child.href); }} className="group flex min-h-12 items-center gap-3 border-b border-white/10 py-2 pl-6 text-lg transition-colors hover:text-[#d4bb88] aria-[current=page]:text-[#d4bb88] sm:min-h-14 sm:text-xl"><span aria-hidden="true" className="h-px w-4 bg-current opacity-60" /><span className="transition-transform duration-300 motion-safe:group-hover:translate-x-2">{child.label}</span></Link>)}
+          </Fragment>;
         })}</nav>
         <div className="mt-auto pt-3"><Link href="/make-an-inquiry" onNavigate={(event) => { event.preventDefault(); void navigateFromMenu("/make-an-inquiry"); }} className="flex min-h-12 w-full items-center justify-center button-inverse px-5 py-4 text-center text-xs font-bold uppercase tracking-[0.16em]">Make an inquiry</Link><div className="mt-7 flex items-center justify-between text-xs text-[#b6bfae]"><span>Handcrafted since 1998</span><Link href="/contact" onNavigate={(event) => { event.preventDefault(); void navigateFromMenu("/contact"); }} className="underline underline-offset-4">Get in touch</Link></div></div>
       </div>

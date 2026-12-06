@@ -30,7 +30,7 @@ export function SiteFooter() {
           </div>
           <nav aria-label="Collections" className="flex flex-col">
             <h2 className={heading}>Collections</h2>
-            {navigation.slice(1, 5).map((item) => <Link key={item.href} href={item.href} className={link}>{item.label}</Link>)}
+            {navigation.filter((item) => item.href.startsWith("/furniture/")).map((item) => <Link key={item.href} href={item.href} className={link}>{item.label}</Link>)}
           </nav>
           <div className="flex flex-col gap-7 min-[1000px]:contents">
             <nav aria-label="Explore" className="flex flex-col">
