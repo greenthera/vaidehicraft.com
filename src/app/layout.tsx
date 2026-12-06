@@ -5,6 +5,8 @@ import "vanilla-cookieconsent/dist/cookieconsent.css";
 import "./globals.css";
 import { CookieConsentBanner } from "@/components/cookie-consent";
 import { SiteHeader } from "@/components/site-header";
+import { AnnouncementBar } from "@/components/announcement-bar";
+import { announcementDismissedKey } from "@/lib/announcement";
 import { ImageReadiness } from "@/components/image-readiness";
 import { ScrollToTop } from "@/components/scroll-to-top";
 import { FloatingWhatsApp } from "@/components/floating-whatsapp";
@@ -36,8 +38,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   ] };
 
   return (
-    <html lang="en" className="antialiased">
+    <html lang="en" className="antialiased" suppressHydrationWarning>
       <head>
+        {/* Hide the announcement strip before paint once dismissed, or after Infinity 4 ends. */}
+        <script dangerouslySetInnerHTML={{ __html: `try{if(Date.now()>Date.parse("2026-12-29T00:00:00+05:30")||localStorage.getItem(${JSON.stringify(announcementDismissedKey)}))document.documentElement.setAttribute("data-banner-dismissed","")}catch(e){}` }} />
         <link rel="preload" as="font" fetchPriority="low" href={assetPath("/fonts/century-gothic-mobile-82fa7dd7b5.woff2")} type="font/woff2" crossOrigin="anonymous" media="(max-width: 750px)" />
         <link rel="preload" as="font" fetchPriority="low" href={assetPath("/fonts/century-gothic-bold-mobile-fd967193c9.woff2")} type="font/woff2" crossOrigin="anonymous" media="(max-width: 750px)" />
         <Script id="consent-defaults" strategy="beforeInteractive">{`
@@ -53,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <ScrollToTop />
         <a href="#main-content" className="sr-only z-[60] bg-white p-4 focus:not-sr-only focus:fixed">Skip to content</a>
+        <AnnouncementBar />
         <SiteHeader />
         {children}
         <ImageReadiness />

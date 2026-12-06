@@ -81,7 +81,7 @@ export function SiteHeader() {
   }
 
   return <>
-    <header className={`fixed inset-x-0 top-0 z-50 flex h-20 items-center justify-between px-5 transition-[background-color,box-shadow] duration-300 sm:h-24 sm:px-[7.5%] ${scrolled || pathname !== "/" ? "bg-[#f7f4ee] shadow-sm" : "bg-transparent"}`}>
+    <header className={`fixed inset-x-0 top-[var(--banner-h)] z-50 flex h-20 items-center justify-between px-5 transition-[background-color,box-shadow] duration-300 sm:h-24 sm:px-[7.5%] ${scrolled || pathname !== "/" ? "bg-[#f7f4ee] shadow-sm" : "bg-transparent"}`}>
       <Link href="/" aria-label="Vaidehi Craft home" className="w-32 shrink-0 sm:w-44"><Image src={logo} unoptimized alt="Vaidehi Craft" priority sizes="(max-width: 640px) 128px, 176px" className="h-auto w-full" /></Link>
       <div className="flex items-center gap-3 sm:gap-6">
         <button type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded={menuOpen} onClick={openMenu} className="flex h-11 min-w-24 cursor-pointer items-center justify-center button-outline px-6 text-xs font-bold tracking-[0.18em]">MENU</button>

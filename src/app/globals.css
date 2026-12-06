@@ -482,3 +482,10 @@ button.normal-case {
 .badge-new::after { content: ""; position: absolute; inset: 0; pointer-events: none; animation: badge-new-pulse 2s cubic-bezier(0, 0, 0.2, 1) infinite; }
 @keyframes badge-new-pulse { 0% { box-shadow: 0 0 0 0 rgba(212, 187, 136, 0.75); } 70%, 100% { box-shadow: 0 0 0 7px rgba(212, 187, 136, 0); } }
 @media (prefers-reduced-motion: reduce) { .badge-new::after { animation: none; } }
+
+/* Infinity 4 announcement strip: everything below the strip is offset by --banner-h. */
+:root { --banner-h: 52px; }
+@media (min-width: 640px) { :root { --banner-h: 40px; } }
+html[data-banner-dismissed] { --banner-h: 0px; }
+html[data-banner-dismissed] .announcement-bar { display: none; }
+body { padding-top: var(--banner-h); }
