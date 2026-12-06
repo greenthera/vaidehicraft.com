@@ -76,7 +76,7 @@ for (const route of routes) {
       assert(html.includes('wa.me/919824177913'), `Missing event WhatsApp action: ${route}`);
     }
   }
-  const gated = [eventRoot, insightsRoot].some(root => route === root || route.startsWith(`${root}/`));
+  const gated = route === eventRoot || route.startsWith(`${eventRoot}/`);
   if (gated) assert(html.includes('data-event-access') && html.includes('name="collection-password"'), `Missing collection password gate: ${route}`);
   else assert(!html.includes('data-event-access'), `Collection password gate leaked to public page: ${route}`);
   for (const match of html.matchAll(/<a\b[^>]*aria-label="View [^"]+ details"[^>]*>/g)) {

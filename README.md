@@ -100,6 +100,6 @@ GitHub Pages cannot run server endpoints, so its forms post directly from the br
 
 ## Event collection access
 
-The product listing at `/events/infinity-4/products/`, its product pages, and the insights at `/events/infinity-4/insights/` share one password screen; unlocking any of them unlocks all. The password is set in `src/lib/event-product-access.ts`. A correct password saves an access flag (not the password) in browser storage, and a small inline check in `src/components/event-access-layout.tsx` reads it before the page is painted, so returning visitors go straight to the collection with no password-screen flash.
+The product listing at `/events/infinity-4/products/` and its product pages share one password screen; the insights pages are public. The password is set in `src/lib/event-product-access.ts`. A correct password saves an access flag (not the password) in browser storage, and a small inline check in `src/components/event-access-layout.tsx` reads it before the page is painted, so returning visitors go straight to the collection with no password-screen flash.
 
 This is a convenience gate for the static site, not real security: the product content is still in the exported HTML, and anyone can read it with browser tools.
