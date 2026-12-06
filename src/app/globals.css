@@ -488,4 +488,7 @@ button.normal-case {
 @media (min-width: 640px) { :root { --banner-h: 40px; } }
 html[data-banner-dismissed] { --banner-h: 0px; }
 html[data-banner-dismissed] .announcement-bar { display: none; }
+/* The invitation page carries a hidden [data-hide-announcement] marker: no strip there, without counting as dismissed. */
+html:has([data-hide-announcement]) { --banner-h: 0px; }
+html:has([data-hide-announcement]) .announcement-bar { display: none; }
 body { padding-top: var(--banner-h); }
