@@ -1,7 +1,9 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { IoCalendarOutline, IoLocationOutline, IoShareSocialOutline } from "react-icons/io5";
+import { IoBookOutline, IoCalendarOutline, IoLocationOutline, IoShareSocialOutline } from "react-icons/io5";
+import Link from "next/link";
+import { infinityInsightsPath } from "@/lib/infinity-4-insights";
 import { assetPath } from "@/lib/site-path";
 
 const venue = "146/B, Althan - Sarsana Rd, near Khajod Chowkdi, Sarsana, Surat, Gujarat 395007";
@@ -57,6 +59,9 @@ export function EventInviteActions() {
       <button type="button" onClick={() => { void shareEvent(); }} disabled={busy} aria-busy={busy} className={`button-outline ${buttonClass} cursor-pointer disabled:cursor-wait`}>
         <IoShareSocialOutline aria-hidden="true" size={20} className="shrink-0" />Share Event
       </button>
+      <Link href={infinityInsightsPath} className={`button-secondary ${buttonClass}`}>
+        <IoBookOutline aria-hidden="true" size={20} className="shrink-0" />Read the Journal
+      </Link>
     </div>
     <p role="status" aria-live="polite" className={message ? "mt-3 text-sm text-[#244536]" : "sr-only"}>{message}</p>
     {manualUrl && <label className="mt-3 block text-sm">Event link<input readOnly value={manualUrl} onFocus={(event) => event.currentTarget.select()} className="mt-2 w-full border border-[#244536]/30 bg-white p-3 text-sm text-[#244536]" /></label>}
