@@ -13,7 +13,9 @@ assert.equal(new Set(eventSlugs).size, eventSlugs.length, 'Event selection must 
 assert(eventSlugs.length >= 15 && eventSlugs.length <= 20, 'Event selection must contain 15–20 products');
 for (const slug of eventSlugs) assert(products.some(product => product.slug === slug), `Unknown event product: ${slug}`);
 const insightDetail = `${insightsRoot}/what-coral-reefs-can-teach-us-about-furniture-design`;
-const routes = [insightDetail, insightsRoot, eventRoot, ...eventSlugs.map(slug => `${eventRoot}/${slug}`), '/events/infinity-4/invite', '/', '/contact', '/blog', '/privacy-policy', '/cookie-policy', '/thank-you', '/make-an-inquiry', ...['chairs','sofas','tables','swings'].map(c=>`/furniture/${c}`), ...products.flatMap(p=>[p.path,p.quotePath]), ...articles.map(a=>`/blog/${a.slug}`)];
+const livingRoomInsight = JSON.parse(fs.readFileSync('src/data/infinity-4-living-room-insight.json', 'utf8'));
+const livingRoomDetail = `${insightsRoot}/${livingRoomInsight.slug}`;
+const routes = [livingRoomDetail, insightDetail, insightsRoot, eventRoot, ...eventSlugs.map(slug => `${eventRoot}/${slug}`), '/events/infinity-4/invite', '/', '/contact', '/blog', '/privacy-policy', '/cookie-policy', '/thank-you', '/make-an-inquiry', ...['chairs','sofas','tables','swings'].map(c=>`/furniture/${c}`), ...products.flatMap(p=>[p.path,p.quotePath]), ...articles.map(a=>`/blog/${a.slug}`)];
 function checkSchemaPageUrls(value) {
   if (!value || typeof value !== 'object') return;
   for (const [key, child] of Object.entries(value)) {
@@ -51,6 +53,18 @@ for (const route of routes) {
     assert(!html.includes('Vaidehi to confirm'), 'Unfinished editorial placeholder must not be published');
     assert.match(html, /name="robots" content="index, follow"/, 'Insight article must be indexable');
   }
+  if (route === livingRoomDetail) {
+    assert(html.includes('data-infinity-insight-story'), 'Missing second insight detail');
+    assert(html.includes(livingRoomInsight.title), 'Second insight must have its own title');
+    for (let chapter = 1; chapter <= 7; chapter++) assert(html.includes(`id="chapter-${chapter}"`), `Missing second insight chapter ${chapter}`);
+    assert(html.includes('Article') && html.includes('BreadcrumbList'), 'Missing second insight structured data');
+    assert.match(html, /name="robots" content="[^"]*noindex/, 'Second insight draft must remain noindex');
+    assert(!fs.existsSync('out/images/events/infinity-4/Vaidehi-Craft_Blog-2_HD-Images'), 'Uncompressed second insight uploads must not ship');
+    const images = JSON.parse(fs.readFileSync('src/data/infinity-4-living-room-images.json', 'utf8'));
+    for (const image of Object.values(images)) assert(html.includes(`${base}${image.src}`), `Missing second insight artwork: ${image.src}`);
+    assert(livingRoomInsight.patterns.length === 4 && livingRoomInsight.notes.length === 6, 'Incomplete second insight sections');
+    for (const item of [...livingRoomInsight.patterns, ...livingRoomInsight.notes, ...livingRoomInsight.process]) assert(item.title && item.text, 'Empty second insight content');
+  }
   if (route === insightsRoot) {
     assert(html.includes('data-infinity-insights'), 'Missing insights listing');
     assert.match(html, /name="robots" content="index, follow"/, 'Insights listing must be indexable');
@@ -58,6 +72,8 @@ for (const route of routes) {
     assert(!html.includes('Preview in journal'), 'Article sections must not appear as additional listing entries');
     assert(html.includes(`${insightsRoot}/what-coral-reefs-can-teach-us-about-furniture-design`), 'Published insight must link to the article');
     assert(html.includes('aria-label="Insights"'), 'Insights article grid is missing');
+    assert(html.includes(`${livingRoomDetail}/`), 'Listing must link to the second insight');
+    assert(html.indexOf(`href="${base}${livingRoomDetail}/"`) < html.indexOf(`href="${base}${insightDetail}/"`), 'Newest insight must appear first');
     assert(!html.includes('aria-label="Insights pagination"'), 'Insights listing must display all articles without pagination');
     assert(!html.includes('Explore the insights') && !html.includes('From ideas to objects'), 'Removed insights sections must not reappear');
   }
@@ -129,6 +145,7 @@ assert(fs.readFileSync('out/robots.txt', 'utf8').includes(`${origin}${base}/site
 const robots = fs.readFileSync('out/robots.txt', 'utf8');
 assert(!robots.includes('/events/infinity-4/invite'), 'Invitation must not be blocked');
 for (const route of ['/events/infinity-4/invite', insightsRoot, insightDetail]) assert(sitemapUrls.includes(`${origin}${base}${route}/`), `Missing from sitemap: ${route}`);
+assert(!sitemap.includes(livingRoomDetail), 'Second insight draft must not appear in sitemap');
 assert(!sitemap.includes(eventRoot), 'Password-protected products must not appear in sitemap');
 assert.match(fs.readFileSync('out/events/infinity-4/invite/index.html', 'utf8'), /name="robots" content="index, follow"/, 'Invitation must be indexable');
 assert(robots.includes(`Disallow: ${base}/api/`), 'API must be excluded from crawling');

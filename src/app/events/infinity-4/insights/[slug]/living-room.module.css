@@ -1,0 +1,89 @@
+/* Layout adjustments for the second supplied journal PDF only. */
+.article { width: 100%; max-width: 100%; min-width: 0; overflow-x: clip; font-size: var(--description-size); line-height: var(--description-leading); }
+.article .hero { width: 100%; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+.article .heroCopy { padding-top: 54px; padding-bottom: 54px; }
+.article .heroImage { min-height: 560px; }
+.article .heroImage img { object-fit: cover; object-position: 70% center; }
+.article .introduction { padding-bottom: 40px; }
+.article .artChapter { padding-block: 70px 84px; }
+.article .artChapter > div { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+.article .quoteBanner { width: 100%; max-width: 100%; grid-template-columns: minmax(0, 1fr); aspect-ratio: 1080 / 420; height: auto; min-height: 240px; }
+.article .quoteBanner blockquote { background: transparent; color: #fff; padding: 30px; text-shadow: 0 2px 7px #000; font-style: normal; }
+.article .curvesIntro { padding-block: 64px 54px; }
+.article .curvesIntro > p:last-child { text-align: center; }
+.study { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.studyPhoto { position: relative; width: 100%; margin: 0; min-width: 0; aspect-ratio: 1.22; overflow: hidden; }
+.studyPhoto > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.article .studyPhoto > figcaption { position: absolute; bottom: 18px; left: 18px; margin: 0; max-width: calc(100% - 36px); padding: 5px 9px; background: #173b2e; color: #fff; font-size: 9px; font-weight: 600; letter-spacing: .12em; text-align: left; text-transform: uppercase; }
+.study:nth-child(even) .studyPhoto { order: 2; }
+.study:nth-child(even) > div { order: 1; }
+.study:nth-child(3) .studyPhoto > img { object-position: center 52%; }
+.study:nth-child(4) .studyPhoto > img { object-position: center 40%; }
+.article .study h3 { font-style: normal; }
+.materialChapter { position: relative; }
+.coralBackground { position: absolute; right: 0; top: 0; height: 100%; width: 30%; object-fit: contain; object-position: right center; opacity: .4; z-index: -1; pointer-events: none; }
+.article .science { border-top: 0; padding-top: 0; }
+.article .consoleChapter { padding-top: 12px; }
+.article .consoleChapter figure { width: 73%; max-width: 1100px; }
+.workshopPhotos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: stretch; }
+.workshopPhotos figure { margin: 0; }
+.workshopPhotos img { height: 100%; width: 100%; object-fit: cover; }
+.article .inviteImage { object-position: center 48%; }
+@media (min-width: 1600px) { .article .heroImage { min-height: 650px; } }
+@media (max-width: 1023px) {
+  .article .heroCopy { padding-top: 40px; padding-bottom: 40px; }
+  .article .heroImage { min-height: 520px; }
+  .article .artChapter { padding-block: 44px 54px; }
+  .article .curvesIntro { padding-block: 44px; }
+}
+@media (max-width: 767px) {
+  .article .hero { grid-template-columns: minmax(0, 1fr); }
+  .article .heroCopy { width: 100%; max-width: 100%; padding: 32px 5% 28px; }
+  .article .heroImage { min-height: 0; aspect-ratio: 1.4; }
+  .article .heroImage img { object-fit: cover; object-position: center; }
+  .article .introduction { padding-bottom: 0; }
+  .article .artChapter { padding-block: 34px; }
+  .article .artChapter > div { grid-template-columns: minmax(0, 1fr); }
+  .article .artChapter figure { width: 100%; max-width: 480px; }
+  .article .quoteBanner { aspect-ratio: auto; height: auto; min-height: 230px; padding-block: 32px; }
+  .article .quoteBanner blockquote { width: 100%; max-width: 100%; min-width: 0; margin: 0; justify-self: center; white-space: normal; overflow-wrap: break-word; font-size: 20px; padding: 24px 5%; }
+  .article .curvesIntro { padding-block: 34px; }
+  .study { grid-template-columns: minmax(0, 1fr); }
+  .study .studyPhoto, .study:nth-child(even) .studyPhoto { order: 1; }
+  .study > div, .study:nth-child(even) > div { order: 2; }
+  .article .studyPhoto > figcaption { left: 12px; bottom: 12px; font-size: 8px; }
+  .coralBackground { width: 55%; opacity: .25; }
+  .workshopPhotos { width: 70%; max-width: 350px; margin-inline: auto; order: 2; }
+  .article .consoleChapter figure { width: 90%; }
+}
+
+/* Use the first insight's heading sizes, colours and description tokens at every breakpoint. */
+.article :where(*) { min-width: 0; box-sizing: border-box; }
+.article .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+.article .heroCopy h1 { max-width: 100%; overflow-wrap: break-word; }
+.article .heroCopy h1 em { max-width: 100%; overflow-wrap: break-word; }
+.article .study h3 { max-width: 100%; }
+.article .workshopPhotos { min-width: 0; }
+.article .workshopPhotos > figure { min-width: 0; }
+.article .study figcaption { overflow-wrap: anywhere; }
+@media (max-width: 1023px) and (min-width: 768px) {
+  .article .artChapter > div { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; }
+  .article .study > div { padding-inline: 7%; }
+}
+@media (max-width: 767px) {
+  .article .hero { grid-template-columns: minmax(0, 1fr); }
+  .article .heroCopy h1 br { display: none; }
+  .article .study > div { padding-inline: 5%; }
+  .article .study > div > div { flex-wrap: wrap; gap: 12px 18px; }
+  .article .study > div > div img { max-width: 55%; }
+  .article .workshopPhotos { width: 80%; }
+  .article .science { grid-template-columns: minmax(90px, 30%) minmax(0, 1fr); gap: 0 20px; }
+}
+@media (max-width: 479px) {
+  .article .introduction aside { display: block; }
+  .article .introduction aside nav { margin-bottom: 24px; }
+  .article .science { display: block; }
+  .article .science > p:first-child { margin-bottom: 16px; }
+  .article .workshopPhotos { width: 90%; }
+  .article .invite { padding: 24px 6%; }
+}

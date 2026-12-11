@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: pageUrl("/blog", siteOrigin), changeFrequency: "monthly", priority: 0.5 },
     { url: pageUrl("/events/infinity-4/invite", siteOrigin), changeFrequency: "monthly", priority: 0.6 },
     { url: pageUrl(infinityInsightsPath, siteOrigin), changeFrequency: "monthly", priority: 0.5 },
-    ...infinityInsights.filter((story) => story.available).map((story) => ({ url: pageUrl(infinityInsightPath(story.slug), siteOrigin), images: [`${siteOrigin}${story.image}`], changeFrequency: "yearly" as const, priority: 0.5 })),
+    ...infinityInsights.filter((story) => story.available && story.indexable !== false).map((story) => ({ url: pageUrl(infinityInsightPath(story.slug), siteOrigin), images: [`${siteOrigin}${story.image}`], changeFrequency: "yearly" as const, priority: 0.5 })),
     ...journalArticles.map((article) => ({ url: pageUrl(articlePath(article.slug), siteOrigin), images: [`${siteOrigin}${article.image}`], changeFrequency: "yearly" as const, priority: 0.5 })),
     ...collections.map((collection) => ({ url: pageUrl(`/furniture/${collection.slug}`, siteOrigin), changeFrequency: "monthly" as const, priority: 0.8 })),
     ...products.map((product) => ({ url: pageUrl(product.quotePath, siteOrigin), changeFrequency: "yearly" as const, priority: 0.4 })),

@@ -1,5 +1,8 @@
 import Link from "next/link";
 import ArticleAiSummary from "@/components/article-ai-summary";
+import EventLivingRoomInsight from "@/components/event-living-room-insight";
+import livingRoom from "@/data/infinity-4-living-room-insight.json";
+import livingRoomImages from "@/data/infinity-4-living-room-images.json";
 import { notFound } from "next/navigation";
 import Image from "@/components/site-image";
 import { InnerPage } from "@/components/inner-page";
@@ -16,6 +19,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const story = infinityInsights.find(item => item.slug === slug && item.available);
   if (!story) notFound();
+  if (slug === livingRoom.slug) {
+    const metadata = pageMetadata(livingRoom.title, livingRoom.description, infinityInsightPath(slug), livingRoomImages.social.src, false);
+    const image = { url: `${metadataOrigin}${livingRoomImages.social.src}`, width: 1200, height: 630, alt: livingRoomImages.social.alt };
+    return {
+      ...metadata,
+      openGraph: { ...metadata.openGraph, type: "article" as const, title: livingRoom.title, description: livingRoom.description, publishedTime: livingRoom.publishedAt, authors: [story.author], images: [image] },
+      twitter: { ...metadata.twitter, card: "summary_large_image" as const, title: livingRoom.title, description: livingRoom.description, images: [image] },
+    };
+  }
   const metadata = pageMetadata(suppliedSeo.metaTitle, suppliedSeo.metaDescription, infinityInsightPath(slug), suppliedImages.social.src, true);
   const socialImage = { url: `${metadataOrigin}${suppliedImages.social.src}`, width: 1200, height: 630, alt: suppliedImages.social.alt };
   return {
@@ -60,6 +72,7 @@ export default async function InfinityInsightDetail({ params }: { params: Promis
   const { slug } = await params;
   const story = infinityInsights.find(item => item.slug === slug && item.available);
   if (!story) notFound();
+  if (slug === livingRoom.slug) return <EventLivingRoomInsight />;
   const schema = { "@context": "https://schema.org", "@type": "Article", headline: story.title, description: suppliedSeo.metaDescription, image: `${metadataOrigin}${story.image}`, mainEntityOfPage: pageUrl(infinityInsightPath(slug)), author: { "@type": "Organization", name: story.author }, publisher: { "@type": "Organization", name: "Vaidehi Craft", url: pageUrl("/") }, inLanguage: "en-IN" };
   return <InnerPage fullHeight={false}>
     <article data-infinity-insight-story className={styles.story}>

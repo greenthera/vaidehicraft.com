@@ -1,0 +1,128 @@
+{
+  "hero": {
+    "src": "/images/events/infinity-4/insights/living-room/sculptural-cane-room-partition.webp",
+    "width": 1920,
+    "height": 823,
+    "alt": "Sculptural cane room partition with patterned panels in a sunlit interior"
+  },
+  "swing": {
+    "src": "/images/events/infinity-4/insights/living-room/hanging-cane-swing-living-room.webp",
+    "width": 1600,
+    "height": 1200,
+    "alt": "Handwoven hanging cane swing with cream cushions in a living room"
+  },
+  "swingFull": {
+    "src": "/images/events/infinity-4/insights/living-room/hanging-cane-swing-full-view.webp",
+    "width": 1120,
+    "height": 1400,
+    "alt": "Full view of a hanging cane swing beside a sunlit window"
+  },
+  "quoteWeave": {
+    "src": "/images/events/infinity-4/insights/living-room/curved-handwoven-cane-texture.webp",
+    "width": 1920,
+    "height": 823,
+    "alt": "Undulating natural, rust and dark cane weave"
+  },
+  "bench": {
+    "src": "/images/events/infinity-4/insights/living-room/curved-cane-bench-concept.webp",
+    "width": 1600,
+    "height": 1280,
+    "alt": "Curved cane bench with branching backrest and round upholstered seats"
+  },
+  "benchSketch": {
+    "src": "/images/events/infinity-4/insights/living-room/curved-cane-bench-design-sketch.webp",
+    "width": 900,
+    "height": 672,
+    "alt": "Pencil sketch of a curved cane bench with a branching backrest"
+  },
+  "lounger": {
+    "src": "/images/events/infinity-4/insights/living-room/cane-lounger-and-footrest-concept.webp",
+    "width": 1600,
+    "height": 1063,
+    "alt": "Sculptural green cane lounger and matching upholstered footrest"
+  },
+  "loungerSketch": {
+    "src": "/images/events/infinity-4/insights/living-room/cane-lounger-footrest-sketch.webp",
+    "width": 900,
+    "height": 672,
+    "alt": "Pencil sketch of a sculptural lounger and footrest"
+  },
+  "spiral": {
+    "src": "/images/events/infinity-4/insights/living-room/spiral-cane-column-lamp.webp",
+    "width": 1306,
+    "height": 1800,
+    "alt": "Illuminated cane column with continuous twisting spiral forms"
+  },
+  "spiralSketch": {
+    "src": "/images/events/infinity-4/insights/living-room/twisting-cane-column-sketch.webp",
+    "width": 598,
+    "height": 900,
+    "alt": "Pencil study of a twisting cane column"
+  },
+  "branch": {
+    "src": "/images/events/infinity-4/insights/living-room/branching-cane-column-lamp.webp",
+    "width": 1306,
+    "height": 1800,
+    "alt": "Sculptural branching cane lamp with glowing woven forms"
+  },
+  "branchSketch": {
+    "src": "/images/events/infinity-4/insights/living-room/branching-cane-column-sketch.webp",
+    "width": 459,
+    "height": 900,
+    "alt": "Pencil study of a branching cane column"
+  },
+  "coralBackground": {
+    "src": "/images/events/infinity-4/insights/living-room/coral-line-gold-decoration.webp",
+    "width": 675,
+    "height": 900,
+    "alt": ""
+  },
+  "divider": {
+    "src": "/images/events/infinity-4/insights/living-room/cane-story-section-divider.webp",
+    "width": 600,
+    "height": 78,
+    "alt": ""
+  },
+  "console": {
+    "src": "/images/events/infinity-4/insights/living-room/woven-cane-console-tiled-top.webp",
+    "width": 1800,
+    "height": 1018,
+    "alt": "Console table with a tiled wooden top and a wave-shaped woven cane base"
+  },
+  "bending": {
+    "src": "/images/events/infinity-4/insights/living-room/surat-artisan-bending-cane.webp",
+    "width": 678,
+    "height": 1200,
+    "alt": "Artisan bending cane by hand in the Surat workshop"
+  },
+  "weaving": {
+    "src": "/images/events/infinity-4/insights/living-room/surat-artisan-weaving-cane.webp",
+    "width": 678,
+    "height": 1200,
+    "alt": "Close view of an artisan weaving cane strands by hand"
+  },
+  "coralNotes": {
+    "src": "/images/events/infinity-4/insights/living-room/coral-line-green-decoration.webp",
+    "width": 450,
+    "height": 600,
+    "alt": ""
+  },
+  "texture": {
+    "src": "/images/events/infinity-4/insights/living-room/woven-cane-natural-colour-texture.webp",
+    "width": 1920,
+    "height": 823,
+    "alt": "Detailed natural, rust and dark handwoven cane texture"
+  },
+  "invite": {
+    "src": "/images/events/infinity-4/insights/living-room/sculptural-spiral-cane-light.webp",
+    "width": 725,
+    "height": 1400,
+    "alt": "Illuminated sculptural cane column lamp"
+  },
+  "social": {
+    "src": "/images/events/infinity-4/insights/living-room/living-room-cane-collection-social.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "Vaidehi Craft sculptural cane room partition from the Infinity 4 collection"
+  }
+}
