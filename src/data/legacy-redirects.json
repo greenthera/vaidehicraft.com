@@ -1555,6 +1555,11 @@
     "permanent": true
   },
   {
+    "source": "/new-brass",
+    "destination": "/",
+    "permanent": true
+  },
+  {
     "source": "/blank-14",
     "destination": "/furniture/tables",
     "permanent": true
