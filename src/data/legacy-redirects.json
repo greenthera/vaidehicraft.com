@@ -1495,6 +1495,11 @@
     "permanent": true
   },
   {
+    "source": "/swing-2-1/malta",
+    "destination": "/furniture/swings/malta-cane-swing",
+    "permanent": true
+  },
+  {
     "source": "/swing-2-1/malta-outdoor",
     "destination": "/furniture/swings/malta-outdoor-cane-swing",
     "permanent": true
