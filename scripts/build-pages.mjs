@@ -43,7 +43,8 @@ try {
   const redirects = JSON.parse(await fs.readFile(path.join(root, 'src/data/legacy-redirects.json'), 'utf8'));
   for (const { source, destination } of redirects) {
     if (!/^\/[a-zA-Z0-9/_-]+$/.test(source)) throw new Error(`Unsupported redirect: ${source}`);
-    const target = `${basePath}${destination}/`;
+    // Trim a trailing slash first so a home-page destination ("/") becomes "/", not "//".
+    const target = `${basePath}${destination.replace(/\/+$/, "")}/`;
     const dir = path.join(output, source.slice(1));
     await fs.mkdir(dir, { recursive: true });
     await fs.writeFile(path.join(dir, 'index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="${origin}${target}"><meta http-equiv="refresh" content="0;url=${target}"><title>Page moved | Vaidehi Craft</title></head><body><a href="${target}">Continue to Vaidehi Craft</a></body></html>`);

@@ -1535,6 +1535,26 @@
     "permanent": true
   },
   {
+    "source": "/blank",
+    "destination": "/",
+    "permanent": true
+  },
+  {
+    "source": "/blank-4",
+    "destination": "/",
+    "permanent": true
+  },
+  {
+    "source": "/blank-12",
+    "destination": "/",
+    "permanent": true
+  },
+  {
+    "source": "/blank-41",
+    "destination": "/",
+    "permanent": true
+  },
+  {
     "source": "/blank-14",
     "destination": "/furniture/tables",
     "permanent": true

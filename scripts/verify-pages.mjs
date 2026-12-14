@@ -117,7 +117,7 @@ for (const route of routes) {
 const home = fs.readFileSync('out/index.html', 'utf8');
 for (const redirect of JSON.parse(fs.readFileSync('src/data/legacy-redirects.json', 'utf8'))) {
   const html = fs.readFileSync(path.join('out', redirect.source, 'index.html'), 'utf8');
-  assert(html.includes(`content="0;url=${base}${redirect.destination}/"`), `Incorrect static redirect: ${redirect.source}`);
+  assert(html.includes(`content="0;url=${base}${redirect.destination.replace(/\/+$/, "")}/"`), `Incorrect static redirect: ${redirect.source}`);
   assert(fs.existsSync(path.join('out', redirect.destination, 'index.html')), `Missing redirect destination: ${redirect.destination}`);
 }
 assert(home.includes(`href="${origin}${base}/"`), 'Home canonical is wrong');
