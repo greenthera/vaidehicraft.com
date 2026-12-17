@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import Image from "@/components/site-image";
+import ArticleAiSummary from "@/components/article-ai-summary";
 import { InnerPage } from "@/components/inner-page";
 import content from "@/data/infinity-4-living-room-insight.json";
 import suppliedImages from "@/data/infinity-4-living-room-images.json";
@@ -63,6 +64,7 @@ export default function EventLivingRoomInsight() {
         <div className={`${styles.heroCopy} ${layout.heroCopy}`}><p className={styles.eyebrow}>Living with design · For homeowners</p><h1>The One Piece{" "}<br />That Makes a{" "}<br /><em>Living Room{" "}<br />Feel Complete</em></h1><p className={styles.dek}>{content.description}</p><p className={styles.byline}>Words by The Vaidehi Craft Journal · <time dateTime={content.publishedAt}>11 December 2026</time> · 9 min read</p></div>
         <div className={`${styles.heroImage} ${layout.heroImage}`}><Image src={images.hero.src} alt={images.hero.alt} fill priority sizes="(max-width: 767px) 100vw, 55vw" /></div>
       </header>
+      <ArticleAiSummary title={content.title} url={url} />
       <div className={`${styles.container} ${styles.introduction} ${layout.introduction}`}>
         <aside className={styles.contents}><p className={styles.eyebrow}>In this story</p><nav aria-label="Article contents">{content.chapters.map((title, i) => <a key={title} href={`#chapter-${i + 1}`}>{String(i + 1).padStart(2, "0")} · {title}</a>)}</nav><p className={styles.eyebrow}>In 30 seconds</p><ul>{content.summary.map(text => <li key={text}><Text text={text} /></li>)}</ul></aside>
         <div className={`${styles.prose} ${styles.dropcap}`}><Paragraphs items={content.intro} /></div>
