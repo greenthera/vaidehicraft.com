@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const story = infinityInsights.find(item => item.slug === slug && item.available);
   if (!story) notFound();
   if (slug === livingRoom.slug) {
-    const metadata = pageMetadata(livingRoom.title, livingRoom.description, infinityInsightPath(slug), livingRoomImages.social.src, false);
+    const metadata = pageMetadata(livingRoom.title, livingRoom.description, infinityInsightPath(slug), livingRoomImages.social.src, story.indexable !== false);
     const image = { url: `${metadataOrigin}${livingRoomImages.social.src}`, width: 1200, height: 630, alt: livingRoomImages.social.alt };
     return {
       ...metadata,

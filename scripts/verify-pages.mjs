@@ -58,7 +58,7 @@ for (const route of routes) {
     assert(html.includes(livingRoomInsight.title), 'Second insight must have its own title');
     for (let chapter = 1; chapter <= 7; chapter++) assert(html.includes(`id="chapter-${chapter}"`), `Missing second insight chapter ${chapter}`);
     assert(html.includes('Article') && html.includes('BreadcrumbList'), 'Missing second insight structured data');
-    assert.match(html, /name="robots" content="[^"]*noindex/, 'Second insight draft must remain noindex');
+    assert.match(html, /name="robots" content="index, follow"/, 'Second insight must be indexable');
     assert(!fs.existsSync('out/images/events/infinity-4/Vaidehi-Craft_Blog-2_HD-Images'), 'Uncompressed second insight uploads must not ship');
     const images = JSON.parse(fs.readFileSync('src/data/infinity-4-living-room-images.json', 'utf8'));
     for (const image of Object.values(images)) assert(html.includes(`${base}${image.src}`), `Missing second insight artwork: ${image.src}`);
@@ -145,7 +145,7 @@ assert(fs.readFileSync('out/robots.txt', 'utf8').includes(`${origin}${base}/site
 const robots = fs.readFileSync('out/robots.txt', 'utf8');
 assert(!robots.includes('/events/infinity-4/invite'), 'Invitation must not be blocked');
 for (const route of ['/events/infinity-4/invite', insightsRoot, insightDetail]) assert(sitemapUrls.includes(`${origin}${base}${route}/`), `Missing from sitemap: ${route}`);
-assert(!sitemap.includes(livingRoomDetail), 'Second insight draft must not appear in sitemap');
+assert(sitemapUrls.includes(`${origin}${base}${livingRoomDetail}/`), 'Second insight must appear in sitemap');
 assert(!sitemap.includes(eventRoot), 'Password-protected products must not appear in sitemap');
 assert.match(fs.readFileSync('out/events/infinity-4/invite/index.html', 'utf8'), /name="robots" content="index, follow"/, 'Invitation must be indexable');
 assert(robots.includes(`Disallow: ${base}/api/`), 'API must be excluded from crawling');

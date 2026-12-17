@@ -19,7 +19,6 @@ export const infinityInsights: InfinityInsight[] = [{
   publishedAt: livingRoom.publishedAt,
   readingMinutes: livingRoom.readingMinutes,
   available: true,
-  indexable: false,
   image: livingRoomImages.hero.src,
   imageAlt: livingRoomImages.hero.alt,
 }, {
