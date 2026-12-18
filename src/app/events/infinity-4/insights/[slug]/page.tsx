@@ -1,3 +1,6 @@
+import EventCaneBendingInsight from "@/components/event-cane-bending-insight";
+import bending from "@/data/infinity-4-bending-insight.json";
+import bendingImages from "@/data/infinity-4-bending-images.json";
 import Link from "next/link";
 import ArticleAiSummary from "@/components/article-ai-summary";
 import EventLivingRoomInsight from "@/components/event-living-room-insight";
@@ -19,6 +22,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const story = infinityInsights.find(item => item.slug === slug && item.available);
   if (!story) notFound();
+  if (slug === bending.slug) {
+    const metadata = pageMetadata(bending.metaTitle, bending.description, infinityInsightPath(slug), bendingImages.social.src, true);
+    const image = { url: `${metadataOrigin}${bendingImages.social.src}`, width: 1200, height: 630, alt: bendingImages.social.alt };
+    return { ...metadata, title: bending.metaTitle, description: bending.description,
+      openGraph: { ...metadata.openGraph, type: "article" as const, title: bending.metaTitle, description: bending.description, publishedTime: bending.publishedAt, authors: [story.author], images: [image] },
+      twitter: { ...metadata.twitter, card: "summary_large_image" as const, title: bending.metaTitle, description: bending.description, images: [image] },
+    };
+  }
   if (slug === livingRoom.slug) {
     const metadata = pageMetadata(livingRoom.title, livingRoom.description, infinityInsightPath(slug), livingRoomImages.social.src, story.indexable !== false);
     const image = { url: `${metadataOrigin}${livingRoomImages.social.src}`, width: 1200, height: 630, alt: livingRoomImages.social.alt };
@@ -72,6 +83,7 @@ export default async function InfinityInsightDetail({ params }: { params: Promis
   const { slug } = await params;
   const story = infinityInsights.find(item => item.slug === slug && item.available);
   if (!story) notFound();
+  if (slug === bending.slug) return <EventCaneBendingInsight />;
   if (slug === livingRoom.slug) return <EventLivingRoomInsight />;
   const schema = { "@context": "https://schema.org", "@type": "Article", headline: story.title, description: suppliedSeo.metaDescription, image: `${metadataOrigin}${story.image}`, mainEntityOfPage: pageUrl(infinityInsightPath(slug)), author: { "@type": "Organization", name: story.author }, publisher: { "@type": "Organization", name: "Vaidehi Craft", url: pageUrl("/") }, inLanguage: "en-IN" };
   return <InnerPage fullHeight={false}>

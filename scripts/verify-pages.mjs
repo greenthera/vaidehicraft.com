@@ -15,7 +15,9 @@ for (const slug of eventSlugs) assert(products.some(product => product.slug === 
 const insightDetail = `${insightsRoot}/what-coral-reefs-can-teach-us-about-furniture-design`;
 const livingRoomInsight = JSON.parse(fs.readFileSync('src/data/infinity-4-living-room-insight.json', 'utf8'));
 const livingRoomDetail = `${insightsRoot}/${livingRoomInsight.slug}`;
-const routes = [livingRoomDetail, insightDetail, insightsRoot, eventRoot, ...eventSlugs.map(slug => `${eventRoot}/${slug}`), '/events/infinity-4/invite', '/', '/contact', '/blog', '/privacy-policy', '/cookie-policy', '/thank-you', '/make-an-inquiry', ...['chairs','sofas','tables','swings'].map(c=>`/furniture/${c}`), ...products.flatMap(p=>[p.path,p.quotePath]), ...articles.map(a=>`/blog/${a.slug}`)];
+const bendingInsight = JSON.parse(fs.readFileSync("src/data/infinity-4-bending-insight.json", "utf8"));
+const bendingDetail = `${insightsRoot}/${bendingInsight.slug}`;
+const routes = [bendingDetail, livingRoomDetail, insightDetail, insightsRoot, eventRoot, ...eventSlugs.map(slug => `${eventRoot}/${slug}`), '/events/infinity-4/invite', '/', '/contact', '/blog', '/privacy-policy', '/cookie-policy', '/thank-you', '/make-an-inquiry', ...['chairs','sofas','tables','swings'].map(c=>`/furniture/${c}`), ...products.flatMap(p=>[p.path,p.quotePath]), ...articles.map(a=>`/blog/${a.slug}`)];
 function checkSchemaPageUrls(value) {
   if (!value || typeof value !== 'object') return;
   for (const [key, child] of Object.entries(value)) {
@@ -64,6 +66,16 @@ for (const route of routes) {
     for (const image of Object.values(images)) assert(html.includes(`${base}${image.src}`), `Missing second insight artwork: ${image.src}`);
     assert(livingRoomInsight.patterns.length === 4 && livingRoomInsight.notes.length === 6, 'Incomplete second insight sections');
     for (const item of [...livingRoomInsight.patterns, ...livingRoomInsight.notes, ...livingRoomInsight.process]) assert(item.title && item.text, 'Empty second insight content');
+  }
+  if (route === bendingDetail) {
+    assert(html.includes('data-cane-bending-story'), 'Missing third insight');
+    for (let chapter = 1; chapter <= 7; chapter++) assert(html.includes(`id="chapter-${chapter}"`), `Missing third insight chapter ${chapter}`);
+    assert(html.includes('Article') && html.includes('BreadcrumbList'), 'Missing third article schema');
+    assert.match(html, /name="robots" content="index, follow"/, 'Third insight must be indexable');
+    assert(html.includes(`<title>${bendingInsight.metaTitle}</title>`), 'Third insight metadata must use supplied title exactly');
+    assert(html.includes(`name="description" content="${bendingInsight.description.replaceAll("'", '&#x27;')}"`) || html.includes(`name="description" content="${bendingInsight.description}"`), 'Third insight must preserve the supplied description');
+    for (const image of Object.values(JSON.parse(fs.readFileSync('src/data/infinity-4-bending-images.json', 'utf8')))) assert(html.includes(`${base}${image.src}`), `Missing third insight image ${image.src}`);
+    assert(html.includes('Google AI Mode') && html.includes('Perplexity'), 'Missing AI summary links');
   }
   if (route === insightsRoot) {
     assert(html.includes('data-infinity-insights'), 'Missing insights listing');
@@ -115,6 +127,8 @@ for (const route of routes) {
   }
 }
 const home = fs.readFileSync('out/index.html', 'utf8');
+assert(home.includes(`${bendingDetail}/`) && home.includes(`${livingRoomDetail}/`), 'Home must link to the two latest insights');
+assert(!home.includes(`${insightDetail}/`), 'Home journal must only show two latest insights');
 for (const redirect of JSON.parse(fs.readFileSync('src/data/legacy-redirects.json', 'utf8'))) {
   const html = fs.readFileSync(path.join('out', redirect.source, 'index.html'), 'utf8');
   assert(html.includes(`content="0;url=${base}${redirect.destination.replace(/\/+$/, "")}/"`), `Incorrect static redirect: ${redirect.source}`);
@@ -128,6 +142,7 @@ if (!base && !new URL(origin).hostname.endsWith('.github.io')) {
 } else assert(!fs.existsSync('out/CNAME'), 'Subpath previews must not configure a custom domain');
 assert(fs.existsSync('out/404.html'));
 const sitemap = fs.readFileSync('out/sitemap.xml', 'utf8');
+assert(sitemap.includes(`${origin}${base}${bendingDetail}/`), 'Third insight missing from sitemap');
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, 'Duplicate sitemap URLs');
 assert(sitemapUrls.includes(`${origin}${base}/make-an-inquiry/`), 'Main inquiry page must appear in sitemap');

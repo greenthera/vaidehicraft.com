@@ -1,0 +1,104 @@
+{
+  "invite_side-table": {
+    "src": "/images/events/infinity-4/insights/cane-bending/green-glass-cane-side-table.webp",
+    "width": 1127,
+    "height": 1396,
+    "alt": "Green glass cane side table"
+  },
+  "hero_heat-torch": {
+    "src": "/images/events/infinity-4/insights/cane-bending/surat-workshop-cane-heating.webp",
+    "width": 941,
+    "height": 1672,
+    "alt": "Surat workshop cane heating"
+  },
+  "pattern02_centre-table": {
+    "src": "/images/events/infinity-4/insights/cane-bending/sculptural-cane-centre-table.webp",
+    "width": 1536,
+    "height": 1024,
+    "alt": "Sculptural cane centre table"
+  },
+  "notes_armchair-sketch": {
+    "src": "/images/events/infinity-4/insights/cane-bending/sculptural-cane-armchair-sketch.webp",
+    "width": 600,
+    "height": 551,
+    "alt": "Sculptural cane armchair sketch"
+  },
+  "sketch02_centre-table": {
+    "src": "/images/events/infinity-4/insights/cane-bending/cane-centre-table-design.webp",
+    "width": 750,
+    "height": 700,
+    "alt": "Cane centre table design"
+  },
+  "banner_cane-strands": {
+    "src": "/images/events/infinity-4/insights/cane-bending/woven-cane-strands-close-up.webp",
+    "width": 1600,
+    "height": 622,
+    "alt": "Woven cane strands close up"
+  },
+  "sketch01_mirror": {
+    "src": "/images/events/infinity-4/insights/cane-bending/cane-mirror-design-sketch.webp",
+    "width": 600,
+    "height": 878,
+    "alt": "Cane mirror design sketch"
+  },
+  "texture_bead-weave": {
+    "src": "/images/events/infinity-4/insights/cane-bending/cane-bead-weave-texture.webp",
+    "width": 1600,
+    "height": 473,
+    "alt": "Cane bead weave texture"
+  },
+  "pattern03_bench": {
+    "src": "/images/events/infinity-4/insights/cane-bending/curved-cane-reed-back-bench.webp",
+    "width": 1536,
+    "height": 1024,
+    "alt": "Curved cane reed back bench"
+  },
+  "divider": {
+    "src": "/images/events/infinity-4/insights/cane-bending/journal-ornament-divider.webp",
+    "width": 600,
+    "height": 78,
+    "alt": "Journal ornament divider"
+  },
+  "maker02_weaving-by-hand": {
+    "src": "/images/events/infinity-4/insights/cane-bending/artisan-weaving-cane-by-hand.webp",
+    "width": 941,
+    "height": 1672,
+    "alt": "Artisan weaving cane by hand"
+  },
+  "maker01_binding-joint": {
+    "src": "/images/events/infinity-4/insights/cane-bending/artisan-binding-cane-joint.webp",
+    "width": 1036,
+    "height": 1519,
+    "alt": "Artisan binding cane joint"
+  },
+  "pattern01_mirror": {
+    "src": "/images/events/infinity-4/insights/cane-bending/sculptural-cane-mirror.webp",
+    "width": 1024,
+    "height": 1536,
+    "alt": "Sculptural cane mirror"
+  },
+  "sketch03_bench-detail": {
+    "src": "/images/events/infinity-4/insights/cane-bending/cane-bench-reed-back-detail.webp",
+    "width": 450,
+    "height": 440,
+    "alt": "Cane bench reed back detail"
+  },
+  "ch01_stripping-skin": {
+    "src": "/images/events/infinity-4/insights/cane-bending/artisan-stripping-rattan-skin.webp",
+    "width": 941,
+    "height": 1176,
+    "alt": "Artisan stripping rattan skin"
+  },
+  "wide_lamp-pillars-sketch": {
+    "src": "/images/events/infinity-4/insights/cane-bending/four-cane-lamp-pillar-sketches.webp",
+    "width": 1800,
+    "height": 792,
+    "alt": "Four cane lamp pillar sketches"
+  },
+  "social": {
+    "src": "/images/events/infinity-4/insights/cane-bending/cane-bending-workshop-social.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "Heating cane over a flame in the Vaidehi Craft workshop, Surat"
+  }
+}

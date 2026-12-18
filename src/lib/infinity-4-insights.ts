@@ -1,3 +1,5 @@
+import bending from "@/data/infinity-4-bending-insight.json";
+import bendingImages from "@/data/infinity-4-bending-images.json";
 import insightImages from "@/data/infinity-4-insight-images.json";
 import livingRoom from "@/data/infinity-4-living-room-insight.json";
 import livingRoomImages from "@/data/infinity-4-living-room-images.json";
@@ -10,6 +12,19 @@ export type InfinityInsight = {
 
 // Article assets and content are stored locally, independent of the source PDF.
 export const infinityInsights: InfinityInsight[] = [{
+  slug: bending.slug,
+  title: bending.title,
+  description: bending.description,
+  category: "Inside the workshop",
+  topics: ["Materials", "Craft", "Design"],
+  author: "The Vaidehi Craft Journal",
+  publishedAt: bending.publishedAt,
+  readingMinutes: bending.readingMinutes,
+  available: true,
+  indexable: true,
+  image: bendingImages["hero_heat-torch"].src,
+  imageAlt: bendingImages["hero_heat-torch"].alt,
+}, {
   slug: livingRoom.slug,
   title: livingRoom.title,
   description: livingRoom.description,

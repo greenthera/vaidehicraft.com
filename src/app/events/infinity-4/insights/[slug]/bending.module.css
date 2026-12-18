@@ -1,0 +1,93 @@
+/* Third journal: layout follows the supplied workshop article. Typography inherits the journal. */
+.article{width:100%;max-width:100%;min-width:0;overflow-x:clip;font-size:var(--description-size);line-height:var(--description-leading)}
+.article :where(*){box-sizing:border-box;min-width:0}
+.article .hero{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.article .hero h1{overflow-wrap:break-word}
+.article .hero .heroCopy{padding-block:48px}
+.article .hero img{object-fit:cover;object-position:center;mask-image:none}
+.article .hero .heroImage{min-height:620px}
+.palm{padding-left:9%;padding-right:0}
+.palm>div{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:start;gap:32px}
+.palm figure{margin:0;padding:0;width:100%}
+.palm figure img{mix-blend-mode:normal;max-height:500px;object-fit:cover}
+.palm figcaption{padding-inline:12px}
+.article .banner{width:100%;grid-template-columns:minmax(0,1fr);height:auto;aspect-ratio:1600/622;min-height:220px}
+.article .banner blockquote{position:relative;width:85%;max-width:900px;margin:auto;background:transparent;color:white;text-shadow:0 2px 8px #0008;padding:28px;text-align:center}
+.study{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.productImage{position:relative;width:100%;aspect-ratio:1.22;margin:0;overflow:hidden}
+.productImage img{display:block;width:100%;height:100%;object-fit:cover}
+.productImage figcaption{position:absolute;left:18px;bottom:18px;margin:0;padding:5px 9px;background:#173b2e;color:#fff;text-transform:uppercase;font-size:9px;letter-spacing:.12em;text-align:left}
+.study:nth-child(even) .productImage{order:2}
+.article .study h3{font-style:normal}
+.article .study .sketch img{mix-blend-mode:multiply}
+.workshopPhotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.workshopPhotos figure{margin:0}
+.workshopPhotos img{width:100%;height:100%;object-fit:cover}
+.article .science{border-top:0;padding-top:0}
+.article .inviteImage{object-fit:cover;object-position:center}
+@media(max-width:1023px){.palm{padding-left:6%}.article .hero .heroImage{min-height:540px}}
+@media(max-width:767px){
+.article .hero{grid-template-columns:minmax(0,1fr)}
+.article .hero .heroCopy{padding:32px 5% 28px}
+.article .hero h1 br{display:none}
+.article .hero .heroImage{min-height:0;aspect-ratio:1.15}
+.palm{padding-inline:5%}.palm>div{grid-template-columns:minmax(0,1fr);gap:24px}.palm figure{max-width:500px;margin:auto}.palm figure img{height:auto;max-height:none}.palm figcaption{padding:0}
+.article .banner{aspect-ratio:auto;min-height:230px;padding-block:24px}.article .banner blockquote{width:100%;padding:24px 5%;font-size:20px;white-space:normal;overflow-wrap:break-word}
+.study{grid-template-columns:minmax(0,1fr)}.study .productImage,.study:nth-child(even) .productImage{order:1}.study>div{order:2}.productImage figcaption{left:12px;bottom:12px;font-size:8px}
+.workshopPhotos{max-width:420px;width:100%;margin:auto;order:2}
+.article .science{padding-top:20px;border-top:1px solid #b7b58c}
+}
+
+/* Keep the introduction centered and the sketch on the article paper. */
+.article .bendIntro > p{text-align:center}
+.article .armchairSketch{mix-blend-mode:multiply}
+
+/* Match the other journal articles without squeezing copy or overflowing grids. */
+.article figure{max-width:100%}
+.article figcaption{overflow-wrap:anywhere}
+.article .heroCopy{width:100%;max-width:100%}
+.article .heroCopy h1,.article .heroCopy h1 em{max-width:100%}
+.article .heroCopy .dek{font-size:var(--description-size);line-height:var(--description-leading)}
+.article .sketch{flex-wrap:wrap;gap:12px 18px}
+.article .productImage figcaption{max-width:calc(100% - 36px)}
+.article .workshopPhotos{align-items:stretch}
+.article .workshopPhotos figure{min-width:0;aspect-ratio:2/3}
+.article .workshopPhotos img{height:100%;width:100%;object-fit:cover}
+@media(min-width:768px) and (max-width:1023px){
+  .article .hero .heroCopy{padding:36px 8% 36px 12%}
+  .palm>div{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
+  .article .study .patternCopy{padding-inline:7%}
+  .article .maker{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:28px}
+  .article .materials{gap:28px}
+}
+@media(max-width:767px){
+  .article .introduction{padding-bottom:0}
+  .article .heroCopy h1{font-size:40px;line-height:1.15}
+  .article .heroCopy h1 em{margin-top:10px}
+  .article .study .patternCopy{padding-inline:5%}
+  .article .study .patternCopy h3{max-width:100%}
+  .article .sketch img{max-width:55%;height:150px}
+  .article .productImage{aspect-ratio:auto}
+  .article .productImage img{width:100%;height:auto;object-fit:contain}
+  .article .calm,.article .maker{grid-template-columns:minmax(0,1fr);gap:24px}
+  .article .science{grid-template-columns:minmax(90px,30%) minmax(0,1fr);gap:0 20px}
+  .article .notesHeader{grid-template-columns:minmax(0,1fr);gap:20px;margin-bottom:28px}
+  .article .armchairSketch{width:130px;max-width:45%;justify-self:start}
+  .article .materials{grid-template-columns:minmax(0,1fr);gap:24px}
+  .article .invite{padding:28px 6%}
+  .article .invite>div{max-width:100%;width:100%}
+}
+@media(max-width:479px){
+  .article .heroCopy h1{font-size:36px}
+  .article .contents{display:block}
+  .article .contents nav{margin-bottom:24px}
+  .article .science{display:block}
+  .article .science>p:first-child{margin-bottom:16px}
+  .article .rules,.article .notes{grid-template-columns:minmax(0,1fr);gap:24px}
+  .article .sketch{align-items:center}
+  .article .productImage figcaption{left:12px;right:auto;max-width:calc(100% - 24px)}
+}
+
+@media(max-width:767px){
+  .article .productImage figcaption{width:fit-content;max-width:calc(100% - 24px);right:auto}
+}
