@@ -41,6 +41,14 @@
 <priority>0.5</priority>
 </url>
 <url>
+<loc>https://vaidehicraft.com/events/infinity-4/insights/how-far-can-cane-really-bend/</loc>
+<image:image>
+<image:loc>https://vaidehicraft.com/images/events/infinity-4/insights/cane-bending/surat-workshop-cane-heating.webp</image:loc>
+</image:image>
+<changefreq>yearly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
 <loc>https://vaidehicraft.com/events/infinity-4/insights/the-one-piece-that-makes-a-living-room-feel-complete/</loc>
 <image:image>
 <image:loc>https://vaidehicraft.com/images/events/infinity-4/insights/living-room/sculptural-cane-room-partition.webp</image:loc>
