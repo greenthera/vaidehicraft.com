@@ -1,5 +1,4 @@
-import products from "@/data/product-index.json";
-import { productCategories } from "@/lib/product-categories";
+import { enquiryProducts as products, enquiryCategories as productCategories } from "@/lib/enquiry-catalog";
 import { basePath } from "@/lib/site-path";
 
 // Shared by the Vercel route and the GitHub Pages form, so both validate alike and write identical rows.

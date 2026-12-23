@@ -114,3 +114,41 @@ TypeScript, scoped ESLint, static build and 253 page checks pass. A text compari
 final result: blocked
 
 Visual comparison is pending: no in-app browser tool is exposed in this session. Chrome was not opened, respecting the user's existing instruction. No device screenshots or visual fidelity pass are claimed.
+
+## LIANA collection page (23 December 2026)
+
+Source: `public/LIANA_Infinity-4_Website-Pages_Draft.pdf`. The twelve-page file has a cover/contents page first; physical page two is the requested main Products page. Only `/events/infinity-4/products` is recreated. Existing detail routes and access behaviour are unchanged.
+
+Recreated the split hero, introduction, collection philosophy, three-step process, ten-design filtered grid, three featured pieces and personalisation CTA. Colours are sampled from PDF vector fills. Eight missing photographs were extracted and converted to named WebP files; two matching existing assets were reused. All ten future detail destinations are retained intentionally, as approved by the user, and are not implemented in this phase.
+
+Validation: TypeScript and scoped ESLint passed; production static export passed; all 253 route/asset/SEO checks passed. Collection checks cover all ten unique links, six filters, artwork references and metadata. Existing noindex, sitemap exclusion and password gate remain in place.
+
+Visual result: unverified. No Chrome/browser testing was performed, respecting the user's instruction. Responsive layouts are implemented in scoped CSS, but device rendering and filter interaction still need visual review. No deployment performed.
+
+## LIANA product details follow-up
+
+The user authorised the next phase: all ten Discover destinations are now statically generated from PDF physical pages 3–12. Each page uses the source title, subtitle, narrative, confirmed material information, customisation note, intended settings and three related products. Existing eighteen event detail routes are retained. PDF draft size blanks and unprovided catalogue photographs are not rendered; the gallery uses the available real product photograph with the existing image viewer.
+
+Added responsive split hero, details band, gallery and related products, with product-specific WhatsApp messages and the existing inquiry destination. Individual metadata and social imagery are provided; the existing password gate, noindex and sitemap exclusion remain unchanged. Removed the temporary verification exemption for future LIANA links; every linked destination must now exist.
+
+Validation: source comparison confirms all ten subtitles, narrative paragraphs and intended-setting descriptions match the PDF. TypeScript, scoped ESLint, static export and all 263 page checks pass. Browser visual and interaction testing remains unverified; Chrome was not opened. No deployment performed.
+
+## LIANA gallery and hero proportions
+
+Added thumbnail view controls below each LIANA gallery. Selection fades the newly loaded image over the previously loaded view, preserving stage dimensions, with reduced-motion support. Existing zoom/pinch viewer and native sharing remain available. Galleries reuse existing matching product photographs and drawings; Orbi's second view is explicitly labelled as a detail crop of the real photograph. No placeholder or stock images were introduced.
+
+Replaced the desktop hero's tall portrait aspect ratio with a content-driven row and 480px minimum image height. Copy has vertical breathing room so the image stays slightly taller than the text; mobile hero images have a bounded responsive height. Changes are scoped to the ten LIANA detail pages.
+
+Browser visual and interaction verification remains pending under the user's no-Chrome instruction. Automated results are recorded in the task response.
+
+## LIANA orientation-based image fitting
+
+Gallery photographs now use cover for landscape views and contain for portrait views, including both crossfade layers. Hero photographs use cover for portrait images and contain for landscape images. Image orientation is passed from source dimensions rather than waiting for client-side detection. The hero frame restores the PDF's 278:400 portrait proportion with a 430px width cap and content-aware minimum height; mobile retains the bounded responsive height. Existing zoom viewer behaviour is unchanged.
+
+All gallery dimensions were checked against the source assets. Browser visual verification remains pending; Chrome was not opened.
+
+## LIANA product-specific inquiry flow
+
+LIANA detail actions now open `/make-an-inquiry/<product-slug>/`, with the correct name, image and category preselected. Ten inquiry routes are statically generated through the existing product inquiry template. Shared client/API validation accepts the ten LIANA designs and their Lighting, Seating, Décor, Swings and Tables categories. Existing catalogue forms keep their current choices. Google Form field mapping, consent requirement, thank-you navigation and WhatsApp handoff are retained; new-category WhatsApp messages have readable labels. The collection-level action opens the general inquiry page.
+
+LIANA inquiry pages remain noindex and outside the sitemap, consistent with the unpublished event collection. Existing public inquiry indexing is unchanged. TypeScript, scoped lint, static export and 273 page checks pass. Offline validation covered all 10 LIANA and 106 existing product payloads and WhatsApp messages, plus rejection of a mismatched category. No external form submissions were made. Browser interaction and visual review remain pending; Chrome was not opened.

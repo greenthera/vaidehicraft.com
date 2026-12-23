@@ -1,0 +1,98 @@
+{
+  "perla": [
+    {
+      "src": "/images/events/infinity-4/insights/look-three-times/liana-perla-cane-design-sketch.webp",
+      "alt": "Perla twisting cane lamp design sketch",
+      "label": "Design sketch",
+      "width": 1350,
+      "height": 1800
+    }
+  ],
+  "sylvana": [
+    {
+      "src": "/images/events/infinity-4/insights/look-three-times/liana-sylvana-woven-light-detail.webp",
+      "alt": "Close-up of the woven petals and globe light on Sylvana",
+      "label": "Woven detail",
+      "width": 1800,
+      "height": 1476
+    },
+    {
+      "src": "/images/events/infinity-4/insights/look-three-times/liana-sylvana-full-design-sketch.webp",
+      "alt": "Sylvana full design sketch",
+      "label": "Design sketch",
+      "width": 1350,
+      "height": 1800
+    }
+  ],
+  "orbi": [],
+  "spira": [
+    {
+      "src": "/images/events/infinity-4/insights/look-three-times/liana-spira-cane-floor-lamp.webp",
+      "alt": "Spira cane floor lamp in its interior setting",
+      "label": "In the room",
+      "width": 1800,
+      "height": 1629
+    }
+  ],
+  "dew-pod": [
+    {
+      "src": "/images/events/infinity-4/insights/look-three-times/liana-dew-pod-cane-swing.webp",
+      "alt": "Dew-Pod woven swing and upholstered cushions",
+      "label": "Closer view",
+      "width": 1024,
+      "height": 1081
+    }
+  ],
+  "moraine": [
+    {
+      "src": "/images/events/infinity-4/insights/look-three-times/liana-moraine-lounge-chair-and-footrest.webp",
+      "alt": "Moraine lounge chair and footrest in a sunlit interior",
+      "label": "In the room",
+      "width": 1800,
+      "height": 736
+    }
+  ],
+  "fuego": [
+    {
+      "src": "/images/events/infinity-4/insights/cane-bending/cane-bench-reed-back-detail.webp",
+      "alt": "Detail of the Fuego bench reed back",
+      "label": "Reed detail",
+      "width": 450,
+      "height": 440
+    },
+    {
+      "src": "/images/events/infinity-4/insights/living-room/curved-cane-bench-design-sketch.webp",
+      "alt": "Fuego curved bench design sketch",
+      "label": "Design sketch",
+      "width": 900,
+      "height": 672
+    }
+  ],
+  "mirador": [
+    {
+      "src": "/images/events/infinity-4/insights/look-three-times/liana-mirador-cane-partition.webp",
+      "alt": "Mirador arched panels and patterned inlays",
+      "label": "Panel detail",
+      "width": 1800,
+      "height": 791
+    }
+  ],
+  "caldo": [
+    {
+      "src": "/images/events/infinity-4/insights/cane-bending/cane-mirror-design-sketch.webp",
+      "alt": "Caldo mirror design sketch",
+      "label": "Design sketch",
+      "width": 600,
+      "height": 878
+    }
+  ],
+  "prairie": [
+    {
+      "src": "/images/events/infinity-4/insights/look-three-times/liana-prairie-console-table-detail.webp",
+      "alt": "Prairie patterned wooden top and cane weave detail",
+      "label": "Table detail",
+      "width": 1670,
+      "height": 495
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { LianaProductDetail, lianaProducts, findLianaDetail } from "@/components/liana-product-detail";
 import { IoArrowBackOutline, IoArrowForwardOutline, IoChevronDownOutline } from "react-icons/io5";
 import { Breadcrumbs, InnerPage } from "@/components/inner-page";
 import { EventProductShowcase } from "@/components/event-product-showcase";
@@ -12,11 +13,19 @@ import { categoryLabel } from "@/lib/product-categories";
 import { pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
-export function generateStaticParams() { return infinityProducts.map((product) => ({ slug: product.slug })); }
+export function generateStaticParams() { return [...infinityProducts, ...lianaProducts].map((product) => ({ slug: product.slug })); }
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
+  const liana = findLianaDetail(slug);
+  if (liana) {
+    const item = lianaProducts.find(product => product.slug === slug)!;
+    const images = (await import("@/data/liana-collection-images.json")).default;
+    const image = images[item.image as keyof typeof images].src;
+    const metadata = pageMetadata(liana.metaTitle, liana.metaDescription, infinityProductPath(slug), image, false);
+    return { ...metadata, title: liana.metaTitle, openGraph: { ...metadata.openGraph, title: liana.metaTitle }, twitter: { ...metadata.twitter, title: liana.metaTitle } };
+  }
   const product = findInfinityProduct(slug);
   if (!product) notFound();
   return pageMetadata(`${productDisplayName(product.name)} at Infinity 4`, product.description, infinityProductPath(product.slug), product.images[0], false);
@@ -24,6 +33,7 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function InfinityProductPage({ params }: Props) {
   const { slug } = await params;
+  if (findLianaDetail(slug)) return <LianaProductDetail slug={slug} />;
   const product = findInfinityProduct(slug);
   if (!product) notFound();
   const name = productDisplayName(product.name);

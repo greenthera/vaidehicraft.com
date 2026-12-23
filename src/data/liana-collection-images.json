@@ -1,0 +1,62 @@
+{
+  "perla": {
+    "src": "/images/events/infinity-4/liana/perla-liana-cane-design.webp",
+    "width": 942,
+    "height": 1670,
+    "alt": "Perla cane floor lamp with a twisting stem and glowing glass globes"
+  },
+  "sylvana": {
+    "src": "/images/events/infinity-4/liana/sylvana-liana-cane-design.webp",
+    "width": 898,
+    "height": 1752,
+    "alt": "Sylvana cane floor lamp with freely branching stems and woven light buds"
+  },
+  "orbi": {
+    "src": "/images/events/infinity-4/liana/orbi-liana-cane-design.webp",
+    "width": 1024,
+    "height": 1536,
+    "alt": "Orbi floor lamp with beaded cane pods stacked into an illuminated spiral"
+  },
+  "spira": {
+    "src": "/images/events/infinity-4/liana/spira-liana-cane-design.webp",
+    "width": 1024,
+    "height": 1536,
+    "alt": "Spira floor lamp with ribbed cane coiled into a rising helix"
+  },
+  "dew-pod": {
+    "src": "/images/events/infinity-4/liana/dew-pod-liana-cane-design.webp",
+    "width": 1024,
+    "height": 1536,
+    "alt": "Dew-Pod dewdrop-shaped cane swing with a soft upholstered seat"
+  },
+  "moraine": {
+    "src": "/images/events/infinity-4/liana/moraine-liana-cane-design.webp",
+    "width": 1536,
+    "height": 1024,
+    "alt": "Moraine sculptural cane lounge chair and matching ottoman"
+  },
+  "fuego": {
+    "src": "/images/events/infinity-4/insights/cane-bending/curved-cane-reed-back-bench.webp",
+    "width": 1536,
+    "height": 1024,
+    "alt": "Fuego woven cane bench with a flame-like reed back"
+  },
+  "mirador": {
+    "src": "/images/events/infinity-4/liana/mirador-liana-cane-design.webp",
+    "width": 1639,
+    "height": 959,
+    "alt": "Mirador partition with arched cane panels and patterned inlays"
+  },
+  "caldo": {
+    "src": "/images/events/infinity-4/insights/cane-bending/sculptural-cane-mirror.webp",
+    "width": 1024,
+    "height": 1536,
+    "alt": "Caldo mirror with a thick dark woven cane frame and globe light"
+  },
+  "prairie": {
+    "src": "/images/events/infinity-4/liana/prairie-liana-cane-design.webp",
+    "width": 1536,
+    "height": 1024,
+    "alt": "Prairie console table with a rippling cane base and two-tone wooden top"
+  }
+}

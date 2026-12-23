@@ -9,7 +9,7 @@ export const whatsappUrl = whatsappLink(businessPhone);
 export const enquiryWhatsAppStorageKey = "vaidehi-craft:enquiry-whatsapp";
 
 export function whatsappEnquiryLink(name: string, products: readonly { name: string; category: string }[], selectedCategories: readonly string[] = []) {
-  const categories: Record<string, string> = { chairs: "Chairs", sofas: "Sofas", tables: "Tables", swings: "Swings" };
+  const categories: Record<string, string> = { chairs: "Chairs", sofas: "Sofas", tables: "Tables", swings: "Swings", lighting: "Lighting", seating: "Seating", decor: "Décor" };
   const groups = new Map<string, string[]>();
   for (const product of products) {
     const items = groups.get(product.category) || [];

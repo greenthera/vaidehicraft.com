@@ -1,0 +1,99 @@
+/* Colours sampled from the LIANA collection PDF; typography uses the site font. */
+.page{--paper:#f7f4ee;--ink:#244536;--orange:#c06144;--gold:#a8885a;--copy:#5b5446;--line:#d9d3c4;background:var(--paper);color:var(--ink);font-size:var(--description-size);line-height:1.65;overflow-wrap:break-word}
+.page :where(*){box-sizing:border-box;min-width:0}
+.page h1,.page h2,.page h3{font-weight:400;letter-spacing:-.035em;line-height:1.2}
+.page h2{font-size:32px;margin:0 0 22px}
+.page h3{font-size:22px;margin:0 0 12px}
+.page p{margin:0 0 20px}
+.container{width:86%;max-width:1440px;margin-inline:auto}
+.page .eyebrow{font-size:10px;line-height:1.7;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+.hero{display:grid;grid-template-columns:minmax(0,57fr) minmax(0,43fr);background:var(--ink);color:var(--paper);min-height:clamp(540px,56.25vw,810px)}
+.heroCopy{padding:70px 12.3%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.heroCopy h1{font-size:clamp(78px,8.125vw,117px);letter-spacing:.035em;line-height:1.1;margin:0 0 16px}
+.heroCopy h2{font-size:30px;letter-spacing:-.035em;margin-bottom:30px}
+.heroDescription{max-width:360px;margin-bottom:28px}
+.heroDescription p{margin:0;line-height:1.75}
+.heroImage{position:relative;overflow:hidden;min-height:100%}
+.heroImage img{object-fit:cover;object-position:center}
+.primaryButton,.outlineButton{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:14px 24px;text-transform:uppercase;letter-spacing:.13em;font-size:11px;line-height:1.5;text-align:center;text-decoration:none;transition:background-color .18s,color .18s}
+.primaryButton{background:var(--orange);color:white;border:1px solid var(--orange)}
+.primaryButton:hover{background:#a64e34;border-color:#a64e34}
+.outlineButton{color:var(--ink);border:1px solid var(--ink);background:transparent}
+.outlineButton:hover{background:var(--ink);color:var(--paper)}
+.page a:focus-visible,.page button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.introduction{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:8%;align-items:center;padding-block:56px}
+.page .count{font-size:90px;line-height:1;letter-spacing:-.04em;margin-bottom:12px}
+.page .countLabel{font-size:18px;margin:0 0 4px}
+.page .muted{color:#7d7565;font-size:13px;margin:0}
+.introduction>p{max-width:760px;font-size:18px;margin:0}
+.philosophy{background:#efe9de;padding-block:58px}
+.philosophyInner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8%;align-items:start}
+.philosophyInner>div>p:not(.eyebrow){color:var(--copy)}
+.page .kicker{font-size:9px;color:#7d7565;margin-top:-6px}
+.philosophy figure{margin:0}
+.philosophyImage{position:relative;aspect-ratio:382.5/390;overflow:hidden}
+.philosophyImage img{object-fit:cover;object-position:center}
+.philosophy figcaption{color:#7d7565;font-size:11px;line-height:1.7;margin-top:10px}
+.process{padding-top:60px;padding-bottom:56px}
+.process ol{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.process li{border-top:1px solid #8c9e8f;padding-top:20px}
+.process li>span{display:block;font-size:32px;line-height:1.3;margin-bottom:18px}
+.process h3{font-size:19px}
+.process li>p{font-size:14px;color:var(--copy);margin:0}
+.collection{padding-block:24px 0;scroll-margin-top:calc(110px + var(--banner-h,0px))}
+.collectionDescription{max-width:850px;color:var(--copy)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 30px}
+.filters button{font:inherit;font-size:10px;text-transform:uppercase;letter-spacing:.11em;min-height:36px;cursor:pointer;padding:10px 16px;border:1px solid var(--line);color:var(--ink);background:transparent;transition:background-color .18s,color .18s}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.filters button:hover{border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:42px 28px;align-items:start}
+.cardImage{display:block;position:relative;aspect-ratio:257.25/315;overflow:hidden;margin-bottom:14px;background:#e9e3d8}
+.cardImage img{object-fit:cover;object-position:center}
+.card .eyebrow{font-size:9px;letter-spacing:.17em;margin-bottom:8px}
+.card h3{font-size:24px;margin-bottom:12px}
+.card h3 a{text-decoration:none}
+.page .cardDescription{font-size:14px;line-height:1.65;color:var(--copy);margin-bottom:12px;max-width:330px}
+.textLink{display:inline-block;min-height:28px;padding-block:3px;color:var(--orange);border-bottom:1px solid currentColor;font-size:10px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.textLink:hover{color:var(--ink)}
+.features{padding-block:100px}
+.feature{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:6%;margin-bottom:64px}
+.feature:last-child{margin-bottom:0}
+.featureImage{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:#e9e3d8}
+.featureImage img{object-fit:cover;object-position:center}
+.feature>div>p:not(.eyebrow){color:var(--copy)}
+.feature ul{list-style:disc;padding-left:18px;margin:16px 0 26px;font-size:14px;line-height:1.75}
+.reversed{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.reversed>.featureImage{order:2}
+.personal{padding-block:68px;background:var(--ink);color:var(--paper);text-align:center}
+.personal h2{font-size:36px}
+.personal .container>p:not(.eyebrow){max-width:650px;margin:0 auto 26px;color:#dfd8c8}
+@media(min-width:1700px){.heroCopy{padding-left:max(12.3%,calc((100vw - 1440px)/2))}}
+@media(max-width:1023px){
+.heroCopy{padding-block:42px}.heroCopy h1{font-size:78px}.heroCopy h2{font-size:26px}.heroDescription{font-size:14px}
+.introduction{gap:5%;padding-block:42px}.introduction>p{font-size:16px}.page .count{font-size:76px}
+.philosophyInner{gap:6%}.page h2{font-size:28px}.process ol{gap:24px}.grid{gap:36px 22px}.features{padding-block:70px}.feature{gap:5%;margin-bottom:48px}
+}
+@media(max-width:899px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){
+.page{font-size:14px}.hero{grid-template-columns:minmax(0,1fr);min-height:0}.heroCopy{padding:40px 7%}.heroCopy h1{font-size:72px}.heroCopy h2{font-size:26px;margin-bottom:24px}.heroDescription{max-width:420px;margin-bottom:24px}.heroImage{min-height:0;height:auto;aspect-ratio:4/3}.heroImage img{object-position:center 48%}
+.introduction{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);padding-block:36px;gap:20px}.page .count{font-size:64px}.page .countLabel{font-size:15px}.page .muted{font-size:12px}.introduction>p{font-size:14px}
+.philosophy{padding-block:36px}.philosophyInner{grid-template-columns:minmax(0,1fr);gap:24px}.philosophyImage{aspect-ratio:4/3}.philosophyImage img{object-position:center 40%}
+.process{padding-top:36px;padding-bottom:28px}.process ol{grid-template-columns:minmax(0,1fr);gap:26px}.process li>span{font-size:28px;margin-bottom:12px}.process h3{font-size:19px}.process li{padding-top:16px}.collection{padding-top:20px}.filters{gap:6px;margin-block:20px 26px}.filters button{min-height:44px;padding:10px 13px}
+.features{padding-block:52px}.feature,.reversed{grid-template-columns:minmax(0,1fr);gap:26px;margin-bottom:46px}.reversed>.featureImage{order:0}.featureImage{aspect-ratio:1.15}.feature ul{margin-bottom:20px}.page h2{font-size:27px}.personal{padding-block:42px}.personal h2{font-size:30px}.primaryButton,.outlineButton{min-height:44px;font-size:11px}
+}
+@media(max-width:599px){
+.grid{grid-template-columns:minmax(0,1fr);gap:34px}.cardImage{aspect-ratio:4/5}.card .eyebrow{font-size:9px}.card h3{font-size:24px}.page .cardDescription{max-width:none}.textLink{min-height:36px;padding-block:7px;font-size:11px}
+.introduction{grid-template-columns:minmax(0,1fr);gap:24px}.introduction>p{max-width:100%}.heroImage{aspect-ratio:1}.heroCopy h1{font-size:64px}.philosophyImage{aspect-ratio:1}
+}
+@media(prefers-reduced-motion:reduce){.page a,.page button{transition:none}}
+
+/* Site-wide type consistency: same body size, label sizes and label colours as the rest of vaidehicraft.com. */
+.page{font-size:var(--description-size);line-height:var(--description-leading)}
+.page .eyebrow{font-size:10px;letter-spacing:.2em;color:#815027}
+.hero .eyebrow,.personal .eyebrow{color:#dfc69b}
+.page .kicker{font-size:10px;color:#617066}
+.page .card .eyebrow{font-size:10px}
+.heroDescription,.process li>p,.page .cardDescription,.feature ul{font-size:var(--description-size);line-height:var(--description-leading)}
+.philosophy figcaption{font-size:12px}
+.filters button,.textLink{font-size:11px}
+@media(min-width:640px){.page .eyebrow{font-size:12px}.page .card .eyebrow{font-size:11px}}

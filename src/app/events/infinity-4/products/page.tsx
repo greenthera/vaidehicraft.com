@@ -1,62 +1,74 @@
-import { IoArrowDownOutline, IoArrowForwardOutline } from "react-icons/io5";
 import { InnerPage } from "@/components/inner-page";
 import Image from "@/components/site-image";
-import { EventCollectionStory } from "@/components/event-collection-story";
-import { EventProductCatalog } from "@/components/event-product-catalog";
 import { EventProductLink } from "@/components/event-product-link";
-import { infinityProducts, infinityProductPath, infinityProductsPath } from "@/lib/infinity-4";
-import { infinityEditorial } from "@/lib/infinity-4-editorial";
-import { productDisplayName } from "@/lib/product-display-name";
-import { pageMetadata } from "@/lib/seo";
+import { LianaCollectionGrid } from "@/components/liana-collection-grid";
+import collection from "@/data/liana-collection.json";
+import images from "@/data/liana-collection-images.json";
+import { infinityProductsPath } from "@/lib/infinity-4";
+import { metadataOrigin, pageMetadata, pageUrl, serializeJsonLd } from "@/lib/seo";
+import styles from "./collection.module.css";
 
-export const metadata = pageMetadata("Infinity 4 Furniture Collection", "Explore 18 handcrafted Vaidehi Craft designs at Infinity 4. Browse chairs, sofas, swings and tables, view details and speak with our team.", infinityProductsPath, infinityProducts[0].images[0], false);
+type Picture = { src: string; width: number; height: number; alt: string };
+const pictures: Record<string, Picture> = images;
+const baseMetadata = pageMetadata("LIANA Collection", collection.metaDescription, infinityProductsPath, images.spira.src, false);
+export const metadata = {
+  ...baseMetadata, title: collection.metaTitle, description: collection.metaDescription,
+  openGraph: { ...baseMetadata.openGraph, title: collection.metaTitle, description: collection.metaDescription },
+  twitter: { ...baseMetadata.twitter, title: collection.metaTitle, description: collection.metaDescription },
+};
 
 export default function InfinityProductsPage() {
-  const featured = infinityProducts.find((product) => product.slug === "emperor-rocking-cane-chair") || infinityProducts[0];
-  const second = infinityProducts.find((product) => product.slug === "arches-cane-sofa") || infinityProducts[1];
-  const features = infinityEditorial.map(story => {
-    const product = infinityProducts.find(item => item.slug === story.slug);
-    if (!product) throw new Error(`Editorial product is missing from the collection: ${story.slug}`);
-    return { ...story, name: productDisplayName(product.name) };
-  });
-  return <InnerPage>
-    <div className="bg-white text-[#244536]">
-      <section aria-labelledby="event-collection-title" className="border-b border-[#bca98b]">
-        <div className="mx-auto max-w-[1600px] px-5 pt-5 sm:px-[7.5%] sm:pt-7">
-          <div className="flex flex-wrap justify-between gap-x-6 gap-y-2 border-b border-[#bca98b]/70 pb-5 text-[9px] uppercase tracking-[0.18em] text-[#526356] sm:text-xs"><span>Vaidehi Craft / The Infinity Edit</span><span>Chairs / Sofas / Swings / Tables</span></div>
-          <div className="grid gap-10 py-9 sm:gap-12 sm:py-14 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-10 lg:py-16 xl:gap-16">
-            <div className="relative min-w-0">
-              <p className="mb-6 inline-flex items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-[#815027] sm:mb-8 sm:text-xs"><span aria-hidden="true" className="h-px w-8 bg-[#a57443]" />Infinity 4 · The collection</p>
-              <h1 id="event-collection-title" className="text-[42px] leading-[1.04] tracking-[-0.055em] min-[390px]:text-[50px] sm:text-[68px] lg:text-[64px] xl:text-[82px]">Objects of<br /><span className="font-bold">distinction.</span></h1>
-              <p className="mt-6 max-w-sm text-sm leading-7 text-[#526356] sm:mt-8 sm:text-base sm:leading-8">Not just a piece of furniture.<br />A presence. A conversation. A part of you.</p>
-              <a href="#event-designs" className="button-secondary mt-7 inline-flex min-h-14 items-center justify-between gap-9 px-6 py-4 text-xs uppercase tracking-[0.12em] sm:mt-9">Enter the collection <IoArrowDownOutline size={20} aria-hidden="true" /></a>
-              <div className="mt-7 flex items-center gap-3 text-[10px] uppercase tracking-[0.14em] text-[#815027] sm:mt-10 sm:text-xs"><span className="text-3xl tracking-tight text-[#244536] sm:text-4xl">{infinityProducts.length}</span><span>Distinctive designs.<br />One considered collection.</span></div>
-            </div>
-            <div className="grid grid-cols-[1.15fr_0.85fr] items-end gap-4 sm:gap-6">
-              <EventProductLink href={infinityProductPath(featured.slug)} className="group min-w-0 border border-[#ac9877] bg-[#eae3d6] p-1.5 sm:p-2.5" aria-label={`Discover ${productDisplayName(featured.name)}`}>
-                <div className="relative aspect-[2/3] bg-[#d9d3c8]"><Image src={featured.images[0]} alt={featured.name} fill priority sizes="(max-width: 639px) 49vw, (max-width: 1023px) 46vw, 27vw" className="object-contain" /></div>
-                <div className="flex items-center justify-between gap-2 px-1 pb-2 pt-4 text-[10px] leading-5 sm:text-xs"><span>{productDisplayName(featured.name)}</span><IoArrowForwardOutline aria-hidden="true" size={18} className="shrink-0 transition-transform motion-safe:group-hover:translate-x-1" /></div>
-              </EventProductLink>
-              <div className="min-w-0 pb-7 sm:pb-12 lg:pb-16">
-                <p className="mb-4 border-t border-[#ac9877] pt-3 text-[9px] uppercase leading-5 tracking-[0.2em] text-[#815027] sm:mb-6 sm:text-[10px]">Form.<br />Texture.<br />Character.</p>
-                <EventProductLink href={infinityProductPath(second.slug)} className="group block border border-[#ac9877] bg-[#eae3d6] p-1.5 sm:p-2" aria-label={`Discover ${productDisplayName(second.name)}`}>
-                  <div className="relative aspect-[2/3] bg-[#d9d3c8]"><Image src={second.images[0]} alt={second.name} fill loading="eager" fetchPriority="low" sizes="(max-width: 639px) 36vw, (max-width: 1023px) 33vw, 20vw" className="object-contain" /></div>
-                  <p className="px-1 pb-1 pt-3 text-[10px] leading-5 sm:text-xs">{productDisplayName(second.name)}</p>
-                </EventProductLink>
-              </div>
-            </div>
-          </div>
+  const products = collection.products.map(product => ({ ...product, image: pictures[product.image] }));
+  const schema = {
+    "@context": "https://schema.org", "@type": "CollectionPage", name: collection.title,
+    description: collection.metaDescription, url: pageUrl(infinityProductsPath),
+    image: `${metadataOrigin}${images.spira.src}`, publisher: { "@type": "Organization", name: "Vaidehi Craft" },
+  };
+  return <InnerPage fullHeight={false}>
+    <div className={styles.page} data-liana-collection>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} />
+      <section className={styles.hero} aria-labelledby="event-collection-title">
+        <div className={styles.heroCopy}>
+          <p className={styles.eyebrow}>{collection.heroEyebrow}</p>
+          <h1 id="event-collection-title">{collection.title}</h1>
+          <h2>{collection.subtitle}</h2>
+          <div className={styles.heroDescription}>{collection.heroLines.map(line => <p key={line}>{line}</p>)}</div>
+          <a href="#event-designs" className={styles.primaryButton}>Enter the collection</a>
         </div>
-        <div className="bg-[#244536] text-[#f6f2e9]"><div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-[7.5%]"><p className="text-[10px] uppercase tracking-[0.17em] sm:text-xs">Form / Texture / Comfort</p><p className="text-[10px] uppercase tracking-[0.12em] text-[#e2cba4] sm:text-xs">Discover the details behind each design</p></div></div>
+        <div className={styles.heroImage}><Image src={images.spira.src} alt={images.spira.alt} fill priority sizes="(max-width: 767px) 100vw, 43vw" /></div>
       </section>
-      <EventCollectionStory />
-      <div className="mx-auto max-w-[1600px] px-5 py-14 sm:px-[7.5%] sm:py-20 lg:py-24">
-        <EventProductCatalog features={features} products={infinityProducts.map((product) => ({ slug: product.slug, name: productDisplayName(product.name), category: product.category, description: product.description, images: product.images, href: infinityProductPath(product.slug) }))} />
-        <aside className="mt-16 grid gap-8 border border-[#bca98b] bg-[#244536] p-7 text-[#f6f2e9] sm:mt-24 sm:p-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:p-16">
-          <div><p className="mb-5 text-[10px] uppercase tracking-[0.22em] text-[#dfc69b] sm:text-xs">Made personal</p><h2 className="text-4xl leading-tight tracking-tight sm:text-5xl lg:text-6xl">Your space.<br /><span className="font-bold">Your signature.</span></h2></div>
-          <div><p className="max-w-sm text-sm leading-7 text-[#e0ddce] sm:text-base sm:leading-8">A particular finish, a different dimension, a room you’re bringing together. Let’s find the piece that belongs.</p><EventProductLink href="/make-an-inquiry" className="button-secondary mt-7 inline-flex min-h-14 items-center justify-between gap-7 px-6 py-4 text-xs uppercase tracking-wider">Speak to our team <IoArrowForwardOutline size={20} aria-hidden="true" /></EventProductLink></div>
-        </aside>
+      <section className={`${styles.container} ${styles.introduction}`} aria-label="Introducing LIANA">
+        <div><p className={styles.count}>10</p><p className={styles.countLabel}>Distinctive designs.</p><p className={styles.muted}>One material, pushed further.</p></div>
+        <p>{collection.introduction}</p>
+      </section>
+      <section className={styles.philosophy} aria-labelledby="collection-thinking-title">
+        <div className={`${styles.container} ${styles.philosophyInner}`}>
+          <div>
+            <p className={styles.eyebrow}>{collection.philosophyEyebrow}</p>
+            <p className={`${styles.eyebrow} ${styles.kicker}`}>{collection.philosophyKicker}</p>
+            <h2 id="collection-thinking-title">{collection.subtitle}</h2>
+            {collection.philosophy.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+          </div>
+          <figure><div className={styles.philosophyImage}><Image src={images.sylvana.src} alt={images.sylvana.alt} fill sizes="(max-width: 767px) 86vw, 40vw" /></div><figcaption>{collection.philosophyCaption}</figcaption></figure>
+        </div>
+      </section>
+      <section className={`${styles.container} ${styles.process}`} aria-label="How each piece came to be">
+        <p className={styles.eyebrow}>How each piece came to be</p>
+        <ol>{collection.process.map((step, i) => <li key={step.title}><span>{String(i + 1).padStart(2, "0")}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
+      </section>
+      <LianaCollectionGrid products={products} title={collection.collectionTitle} description={collection.collectionDescription} />
+      <div className={`${styles.container} ${styles.features}`}>
+        {collection.features.map((feature, i) => {
+          const product = products.find(item => item.image.src === pictures[feature.product].src)!;
+          return <section key={feature.product} className={`${styles.feature} ${i % 2 ? styles.reversed : ""}`} aria-labelledby={`feature-${feature.product}`}>
+            <EventProductLink href={`/events/infinity-4/products/${product.slug}`} className={styles.featureImage} aria-label={`Discover ${product.name}`}><Image src={product.image.src} alt={product.image.alt} fill sizes="(max-width: 767px) 86vw, 44vw" /></EventProductLink>
+            <div><p className={styles.eyebrow}>Infinity edit / {String(product.number).padStart(2, "0")} · {product.name}</p><h2 id={`feature-${feature.product}`}>{feature.title}</h2><p>{feature.text}</p><ul>{feature.points.map(point => <li key={point}>{point}</li>)}</ul><EventProductLink href={`/events/infinity-4/products/${product.slug}`} className={styles.outlineButton}>Discover the piece</EventProductLink></div>
+          </section>;
+        })}
       </div>
+      <section className={styles.personal} aria-labelledby="made-personal-title"><div className={styles.container}>
+        <p className={styles.eyebrow}>Made personal</p><h2 id="made-personal-title">{collection.personalTitle}</h2><p>{collection.personalDescription}</p><EventProductLink href="/make-an-inquiry" className={styles.primaryButton}>Speak to our team</EventProductLink>
+      </div></section>
     </div>
   </InnerPage>;
 }

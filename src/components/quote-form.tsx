@@ -6,12 +6,17 @@ import { enquiryWhatsAppStorageKey, whatsappEnquiryLink } from "@/lib/whatsapp";
 import { assetPath } from "@/lib/site-path";
 import { renderSendingEnquiryTab } from "@/lib/sending-enquiry-tab";
 import { useState } from "react";
-import products from "@/data/product-index.json";
+import regularProducts from "@/data/product-index.json";
+import { enquiryProducts, enquiryCategories } from "@/lib/enquiry-catalog";
+import { findLianaInquiryProduct } from "@/lib/liana-inquiries";
 import { buildEnquiry, formResponseUrl, enquiryConsentText } from "@/lib/enquiry";
-import { productCategories as categories } from "@/lib/product-categories";
+import { productCategories as regularCategories } from "@/lib/product-categories";
 
 export function QuoteForm({ productSlug, appearance = "classic" }: { productSlug?: string; appearance?: "classic" | "inquiry" }) {
   const inquiry = appearance === "inquiry";
+  const lianaProduct = productSlug ? findLianaInquiryProduct(productSlug) : undefined;
+  const products = lianaProduct ? enquiryProducts : regularProducts;
+  const categories = lianaProduct ? enquiryCategories.filter(category => category.value === lianaProduct.category) : regularCategories;
   const [sending, setSending] = useState(false);
   const [consentAccepted, setConsentAccepted] = useState(false);
   const [error, setError] = useState("");

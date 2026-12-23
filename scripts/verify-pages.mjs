@@ -8,6 +8,9 @@ const products = JSON.parse(fs.readFileSync('src/data/products.json', 'utf8'));
 const articles = JSON.parse(fs.readFileSync('src/data/journal.json', 'utf8'));
 const eventSlugs = JSON.parse(fs.readFileSync('src/data/infinity-4-products.json', 'utf8'));
 const eventRoot = '/events/infinity-4/products';
+const lianaCollection = JSON.parse(fs.readFileSync('src/data/liana-collection.json', 'utf8'));
+const lianaLinks = new Set(lianaCollection.products.map(product => `${base}${eventRoot}/${product.slug}/`));
+const lianaDetails = JSON.parse(fs.readFileSync('src/data/liana-product-details.json', 'utf8'));
 const insightsRoot = '/events/infinity-4/insights';
 assert.equal(new Set(eventSlugs).size, eventSlugs.length, 'Event selection must have unique products');
 assert(eventSlugs.length >= 15 && eventSlugs.length <= 20, 'Event selection must contain 15–20 products');
@@ -19,7 +22,7 @@ const bendingInsight = JSON.parse(fs.readFileSync("src/data/infinity-4-bending-i
 const bendingDetail = `${insightsRoot}/${bendingInsight.slug}`;
 const threeLooksInsight = JSON.parse(fs.readFileSync("src/data/infinity-4-three-looks-insight.json", "utf8"));
 const threeLooksDetail = `${insightsRoot}/${threeLooksInsight.slug}`;
-const routes = [threeLooksDetail, bendingDetail, livingRoomDetail, insightDetail, insightsRoot, eventRoot, ...eventSlugs.map(slug => `${eventRoot}/${slug}`), '/events/infinity-4/invite', '/', '/contact', '/blog', '/privacy-policy', '/cookie-policy', '/thank-you', '/make-an-inquiry', ...['chairs','sofas','tables','swings'].map(c=>`/furniture/${c}`), ...products.flatMap(p=>[p.path,p.quotePath]), ...articles.map(a=>`/blog/${a.slug}`)];
+const routes = [threeLooksDetail, bendingDetail, livingRoomDetail, insightDetail, insightsRoot, eventRoot, ...lianaDetails.flatMap(product => [`${eventRoot}/${product.slug}`, `/make-an-inquiry/${product.slug}`]), ...eventSlugs.map(slug => `${eventRoot}/${slug}`), '/events/infinity-4/invite', '/', '/contact', '/blog', '/privacy-policy', '/cookie-policy', '/thank-you', '/make-an-inquiry', ...['chairs','sofas','tables','swings'].map(c=>`/furniture/${c}`), ...products.flatMap(p=>[p.path,p.quotePath]), ...articles.map(a=>`/blog/${a.slug}`)];
 function checkSchemaPageUrls(value) {
   if (!value || typeof value !== 'object') return;
   for (const [key, child] of Object.entries(value)) {
@@ -48,7 +51,8 @@ for (const route of routes) {
     assert.match(html, /<title>Make an inquiry/, `Incorrect inquiry title: ${route}`);
     assert.match(html, /<h1\b[^>]*>Make an inquiry<\/h1>/, `Incorrect inquiry heading: ${route}`);
     assert(html.includes('aria-current="page">Make an inquiry'), `Incorrect inquiry breadcrumb: ${route}`);
-    assert.match(html, /name="robots" content="index, follow"/, `Inquiry page must be indexable: ${route}`);
+    const lianaInquiry = lianaDetails.some(product => route === `/make-an-inquiry/${product.slug}`);
+    assert.match(html, lianaInquiry ? /name="robots" content="[^"]*noindex/ : /name="robots" content="index, follow"/, `Incorrect inquiry indexing directive: ${route}`);
   }
   if (route === insightDetail) {
     assert(html.includes('data-infinity-insight-story'), 'Missing insight detail');
@@ -112,10 +116,32 @@ for (const route of routes) {
       const href = link[1].split(/[?#]/)[0];
       if (href.startsWith(`${base}${eventRoot}/`)) assert(fs.existsSync(path.join('out', href.slice(base.length), 'index.html')), `Missing event link destination: ${href}`);
     }
+    if (route === eventRoot) {
+      assert(html.includes('data-liana-collection'), 'Missing LIANA collection page');
+      // The existing alternate password screen has its own heading, hidden once access is restored.
+      assert.equal((html.match(/<h1\b[^>]*id="event-collection-title"/g) || []).length, 1, 'LIANA content must have one collection H1');
+      assert.equal(lianaCollection.products.length, 10, 'LIANA collection must contain ten designs');
+      assert.equal(lianaLinks.size, 10, 'LIANA product slugs must be unique');
+      assert(html.includes(`<title>${lianaCollection.metaTitle}</title>`), 'LIANA metadata must use the PDF title');
+      assert(html.includes('CollectionPage'), 'Missing collection structured data');
+      for (const product of lianaCollection.products) assert(html.includes(`href="${base}${eventRoot}/${product.slug}/"`), `Missing LIANA link: ${product.slug}`);
+      for (const filter of ['All designs', 'Lighting', 'Seating', 'Swings', 'Décor', 'Tables']) assert(html.includes(`>${filter}</button>`), `Missing LIANA filter: ${filter}`);
+      for (const image of Object.values(JSON.parse(fs.readFileSync('src/data/liana-collection-images.json', 'utf8')))) assert(html.includes(`${base}${image.src}`), `Missing LIANA image: ${image.src}`);
+    }
     if (route !== eventRoot) {
       const slug = route.split('/').pop();
+      const detail = lianaDetails.find(product => product.slug === slug);
       const selected = products.find(product => product.slug === slug);
-      assert(html.includes(`href="${base}${selected.quotePath}/"`), `Missing product inquiry: ${route}`);
+      const inquiryPath = detail ? `/make-an-inquiry/${slug}` : selected.quotePath;
+      assert(html.includes(`href="${base}${inquiryPath}/"`), `Missing product inquiry: ${route}`);
+      if (detail) {
+        assert(html.includes(`data-liana-product="${slug}"`), `Missing LIANA detail content: ${route}`);
+        assert(html.includes(`<title>${detail.metaTitle}</title>`), `Wrong LIANA product metadata: ${route}`);
+        assert(!html.includes('Standard size: L __') && !html.includes('Catalogue shoot image'), `Draft placeholders must not appear: ${route}`);
+        assert(html.includes('data-liana-gallery') && html.includes('Gallery views of '), `Missing LIANA thumbnail gallery: ${route}`);
+        assert((html.match(/aria-pressed="(?:true|false)"/g) || []).length >= 2, `LIANA gallery must offer selectable views: ${route}`);
+        for (const text of ['liana-details-title', 'liana-gallery-title', 'liana-related-title']) assert(html.includes(`id="${text}"`), `Missing LIANA section ${text}: ${route}`);
+      }
       assert(html.includes('wa.me/919824177913'), `Missing event WhatsApp action: ${route}`);
     }
   }

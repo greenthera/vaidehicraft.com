@@ -1,0 +1,44 @@
+.back{padding-block:24px 0;font-size:12px}
+.back a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:6%;align-items:stretch;padding-block:20px 52px}
+.heroImage{position:relative;width:100%;aspect-ratio:278/400;min-height:480px;background:#eae4d9;overflow:hidden}
+.heroImage img{object-fit:cover;object-position:center}
+.heroImage[data-orientation=landscape] img{object-fit:contain}
+.copy{align-self:center;padding-block:28px}
+.copy h1{font-size:56px;line-height:1.1;margin:0 0 22px}
+.copy>p:not(.subtitle):not(:first-child){color:#5b5446;font-size:14px}
+.detail .subtitle{font-size:19px;line-height:1.5;margin-bottom:22px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.specifications{background:#efe9de;padding-block:52px}
+.specGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px;margin:28px 0}
+.specGrid>div{border-top:1px solid #8c9e8f;padding-top:16px}
+.specGrid span{display:block;font-size:28px;line-height:1.3;margin-bottom:14px}
+.specGrid dt{font-size:21px;margin-bottom:12px}
+.specGrid dd{font-size:14px;line-height:1.7;color:#5b5446;margin:0}
+.gallery{padding-block:52px}
+.related{padding-block:12px 64px}
+.relatedHeading{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:28px}
+.relatedHeading h2{margin-bottom:0}
+@media(max-width:1023px){.copy h1{font-size:46px}.hero{gap:5%}.specGrid{gap:24px}.detail .subtitle{font-size:17px}}
+@media(max-width:767px){.hero{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:12px 36px}.heroImage{height:auto;min-height:0}.copy{padding-block:0}.copy h1{font-size:42px}.detail .subtitle{font-size:18px}.specifications{padding-block:36px}.specGrid{grid-template-columns:minmax(0,1fr);gap:24px}.specGrid span{font-size:25px;margin-bottom:10px}.specGrid dt{font-size:20px}.gallery{padding-block:36px}.related{padding-bottom:40px}.relatedHeading{align-items:start;flex-wrap:wrap}.actions>a{flex-grow:1}.back{padding-top:16px}}
+
+.galleryToolbar{position:relative;min-height:64px;display:flex;align-items:center;padding-right:76px;margin-bottom:16px;border-bottom:1px solid #d9d3c4}
+.galleryToolbar p{font-size:12px;color:#5b5446;margin:0}
+.galleryStage{position:relative;display:block;width:100%;height:clamp(340px,44vw,620px);overflow:hidden;background:#eae4d9;border:1px solid #d9d3c4;cursor:zoom-in;padding:0}
+.galleryPhoto{background:#eae4d9;object-fit:contain;object-position:center;transition:opacity 240ms ease}
+.galleryPhoto[data-orientation=landscape]{object-fit:cover}
+.enlargeIcon{position:absolute;right:16px;bottom:16px;display:flex;align-items:center;justify-content:center;width:40px;height:40px;background:#f7f4ee;color:#244536;border:1px solid #d9d3c4}
+.galleryNavigation{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:16px}
+.thumbnails{display:flex;flex-wrap:wrap;gap:12px}
+.thumbnail{width:86px;padding:4px;border:1px solid #d9d3c4;background:transparent;color:#5b5446;cursor:pointer}
+.thumbnail[aria-pressed=true]{border-color:#244536;background:#efe9de;color:#244536;box-shadow:inset 0 0 0 1px #244536}
+.thumbnailImage{position:relative;display:block;height:76px;overflow:hidden;background:#eae4d9}
+.thumbnailImage img{object-fit:contain}
+.thumbnail>span:last-child{display:block;padding-top:6px;font-size:9px;line-height:1.4;letter-spacing:.02em}
+.detail .galleryCount{font-size:12px;color:#5b5446;margin:0;white-space:nowrap}
+@media(max-width:767px){.galleryStage{height:clamp(310px,95vw,480px)}.galleryNavigation{align-items:flex-start;gap:12px}.thumbnails{gap:8px}.thumbnail{width:72px}.thumbnailImage{height:64px}.galleryToolbar p{font-size:11px}.enlargeIcon{right:10px;bottom:10px}}
+@media(prefers-reduced-motion:reduce){.galleryPhoto{transition:none}}
+
+/* Site-wide type consistency for product detail pages. */
+.copy>p:not(.subtitle):not(:first-child),.specGrid dd{font-size:var(--description-size);line-height:var(--description-leading)}
+.thumbnail>span:last-child{font-size:11px}

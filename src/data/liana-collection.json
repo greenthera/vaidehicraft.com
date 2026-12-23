@@ -1,0 +1,163 @@
+{
+  "metaTitle": "LIANA by Vaidehi Craft × The Company of Design | Infinity 4",
+  "metaDescription": "LIANA reimagines what cane can become: ten sculptural pieces by Vaidehi Craft and The Company of Design. See them at Infinity 4, Stall F-06, 26–28 Dec.",
+  "heroEyebrow": "Infinity 4 · The collection",
+  "title": "LIANA",
+  "subtitle": "Bending the familiar.",
+  "heroLines": [
+    "Ten pieces. One material.",
+    "Shapes cane has never taken before.",
+    "A collaboration between Vaidehi Craft and The Company of Design."
+  ],
+  "introduction": "Named after the woody climbing vines that twist, intertwine and adapt to whatever they grow around, LIANA explores what cane can become when its natural flexibility and strength are taken beyond the conventional.",
+  "philosophyEyebrow": "The thinking behind the collection",
+  "philosophyKicker": "Nature / Craft / Experiment",
+  "philosophy": [
+    "LIANA is a creative collaboration between Vaidehi Craft and The Company of Design. Together, the two set out to push traditional cane craftsmanship further through material experimentation, asking the artisans to shape forms they had never made before.",
+    "The collection looks at the way living things grow, bend and find their own structure, taking cues from the nature-led architecture of Antoni Gaudí. It does not copy nature. It interprets its underlying patterns, branching systems and recurring geometries, fractals included, and turns them into furniture that is both functional and sculptural.",
+    "The name carries two meanings: the physical bending of cane, and the rethinking of what craft is expected to look like."
+  ],
+  "philosophyCaption": "Sylvana, floor lamp. Cane that branches the way woodland plants grow.",
+  "process": [
+    {
+      "title": "Begin with how nature grows",
+      "text": "Coral, glaciers, volcanoes, vines and grasslands. Each piece starts from a living form and the pattern hidden inside it."
+    },
+    {
+      "title": "Push the cane further",
+      "text": "Heating, bending, testing and starting again, until the cane holds a shape it has never held before."
+    },
+    {
+      "title": "Make it to be lived with",
+      "text": "Every sculptural form still has a job to do: to light a room, hold a body, frame a view or welcome someone home."
+    }
+  ],
+  "collectionTitle": "Ten pieces. Each one a first.",
+  "collectionDescription": "Every piece in LIANA is handcrafted to order at our workshop. Sizes, finishes and fabrics can be tailored to your space; speak to our team for dimensions and details.",
+  "products": [
+    {
+      "slug": "perla-cane-floor-lamp",
+      "name": "Perla",
+      "piece": "Floor lamp",
+      "category": "lighting",
+      "image": "perla",
+      "description": "A twisting cane stem with globes of light set along its curves.",
+      "number": 1
+    },
+    {
+      "slug": "sylvana-cane-floor-lamp",
+      "name": "Sylvana",
+      "piece": "Floor lamp",
+      "category": "lighting",
+      "image": "sylvana",
+      "description": "Freely branching cane stems that end in buds of light.",
+      "number": 2
+    },
+    {
+      "slug": "orbi-cane-floor-lamp",
+      "name": "Orbi",
+      "piece": "Floor lamp",
+      "category": "lighting",
+      "image": "orbi",
+      "description": "Beaded cane pods stacked into a glowing spiral.",
+      "number": 3
+    },
+    {
+      "slug": "spira-cane-floor-lamp",
+      "name": "Spira",
+      "piece": "Floor lamp",
+      "category": "lighting",
+      "image": "spira",
+      "description": "Ribbed cane coiled into a rising, glowing helix.",
+      "number": 4
+    },
+    {
+      "slug": "dew-pod-cane-swing",
+      "name": "Dew-Pod",
+      "piece": "Swing",
+      "category": "swings",
+      "image": "dew-pod",
+      "description": "A dewdrop-shaped cane cocoon with a soft seat inside.",
+      "number": 5
+    },
+    {
+      "slug": "moraine-cane-lounge-chair",
+      "name": "Moraine",
+      "piece": "Lounge chair",
+      "category": "seating",
+      "image": "moraine",
+      "description": "A flowing cane lounge chair and ottoman, shaped like a landscape.",
+      "number": 6
+    },
+    {
+      "slug": "fuego-cane-bench",
+      "name": "Fuego",
+      "piece": "Bench",
+      "category": "seating",
+      "image": "fuego",
+      "description": "A woven bench with red cane rising behind it like flames.",
+      "number": 7
+    },
+    {
+      "slug": "mirador-cane-partition",
+      "name": "Mirador",
+      "piece": "Partition",
+      "category": "decor",
+      "image": "mirador",
+      "description": "Arched cane panels that divide a room and frame the view.",
+      "number": 8
+    },
+    {
+      "slug": "caldo-cane-mirror",
+      "name": "Caldo",
+      "piece": "Mirror",
+      "category": "decor",
+      "image": "caldo",
+      "description": "An organic mirror framed in thick, dark cane weave.",
+      "number": 9
+    },
+    {
+      "slug": "prairie-cane-console-table",
+      "name": "Prairie",
+      "piece": "Console table",
+      "category": "tables",
+      "image": "prairie",
+      "description": "A rippling cane base with a moss-green and brown wood top.",
+      "number": 10
+    }
+  ],
+  "features": [
+    {
+      "product": "perla",
+      "title": "Light, held like a pearl.",
+      "text": "Perla takes its name from the Spanish word for pearl. A single cane stem twists upward with the slow, unhurried movement of a growing plant, and along its folds sit glowing globes, tucked in like pearls resting inside a shell.",
+      "points": [
+        "A single twisting cane stem",
+        "Glass globes set along its folds",
+        "A sculpture by day, a glow by night"
+      ]
+    },
+    {
+      "product": "moraine",
+      "title": "A landscape you can sink into.",
+      "text": "Moraine is named after the ridges of earth and stone that glaciers leave behind as they move. Its rounded, flowing volumes read like a landscape shaped over time, and the dense cane weave gives them a texture you want to touch.",
+      "points": [
+        "Rounded, flowing volumes",
+        "Dense, hand-woven cane texture",
+        "Lounge chair with matching ottoman"
+      ]
+    },
+    {
+      "product": "mirador",
+      "title": "Privacy, with a view.",
+      "text": "Mirador comes from the Spanish word for viewpoint. Rather than treating a partition as a wall, it treats it as a lens: arched cane panels offer privacy while leaving deliberate openings to catch glimpses of movement on the other side.",
+      "points": [
+        "Arched cane panels",
+        "Deliberate openings to see through",
+        "Framed and detailed on both sides"
+      ]
+    }
+  ],
+  "personalTitle": "Your space. Your signature.",
+  "personalDescription": "If you can imagine it, we can bend it. Every LIANA piece can be adapted in size, colour and finish for homes, hotels and studios."
+}
