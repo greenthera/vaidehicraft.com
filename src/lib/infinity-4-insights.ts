@@ -1,3 +1,5 @@
+import threeLooks from "@/data/infinity-4-three-looks-insight.json";
+import threeLooksImages from "@/data/infinity-4-three-looks-images.json";
 import bending from "@/data/infinity-4-bending-insight.json";
 import bendingImages from "@/data/infinity-4-bending-images.json";
 import insightImages from "@/data/infinity-4-insight-images.json";
@@ -12,6 +14,19 @@ export type InfinityInsight = {
 
 // Article assets and content are stored locally, independent of the source PDF.
 export const infinityInsights: InfinityInsight[] = [{
+  slug: threeLooks.slug,
+  title: threeLooks.title,
+  description: threeLooks.description,
+  category: "Living with design",
+  topics: ["Design", "Home", "Craft"],
+  author: "The Vaidehi Craft Journal",
+  publishedAt: threeLooks.publishedAt,
+  readingMinutes: threeLooks.readingMinutes,
+  available: true,
+  indexable: true,
+  image: threeLooksImages.hero.src,
+  imageAlt: threeLooksImages.hero.alt,
+}, {
   slug: bending.slug,
   title: bending.title,
   description: bending.description,

@@ -102,3 +102,15 @@ Expanded hero and CTA artwork; inset the chapter-one sketch and right-side curve
 ## Cached artwork follow-up
 
 User screenshots still show the earlier truncated illustration crops and an opaque science background with an embedded separator. The corrected source assets have complete curves and a transparent, line-free overlay. Renamed these assets and updated article references so browser and image-optimizer caches cannot reuse the old files. Confirmed overlay alpha and absence of any long horizontal line directly from the asset. Browser comparison remains pending.
+
+## Fourth Infinity 4 insight: LIANA / Look Three Times (23 December 2026)
+
+Source: `public/Blog-4_Look-Three-Times_LIANA.pdf`, inspected as a rendered PDF and extracted text. Implementation: `/events/infinity-4/insights/why-the-best-furniture-and-architecture-make-you-look-three-times/`.
+
+The implementation retains the source's seven chapters, three alternating Sylvana studies, five details, six home-care notes, workshop photographs, original captions and bold emphasis. Supplied photography and sketches are renamed and encoded as WebP; the complete Spira lamp is preserved in the 1200 × 630 social image. Existing journal styles and mobile/tablet breakpoints are reused. The homepage retains only the latest two articles; the fourth article is indexable and included in the sitemap.
+
+TypeScript, scoped ESLint, static build and 253 page checks pass. A text comparison confirms every extracted narrative paragraph is present. These checks do not verify rendered layout, overflow or interactive behaviour in a browser.
+
+final result: blocked
+
+Visual comparison is pending: no in-app browser tool is exposed in this session. Chrome was not opened, respecting the user's existing instruction. No device screenshots or visual fidelity pass are claimed.

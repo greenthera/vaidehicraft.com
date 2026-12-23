@@ -17,7 +17,9 @@ const livingRoomInsight = JSON.parse(fs.readFileSync('src/data/infinity-4-living
 const livingRoomDetail = `${insightsRoot}/${livingRoomInsight.slug}`;
 const bendingInsight = JSON.parse(fs.readFileSync("src/data/infinity-4-bending-insight.json", "utf8"));
 const bendingDetail = `${insightsRoot}/${bendingInsight.slug}`;
-const routes = [bendingDetail, livingRoomDetail, insightDetail, insightsRoot, eventRoot, ...eventSlugs.map(slug => `${eventRoot}/${slug}`), '/events/infinity-4/invite', '/', '/contact', '/blog', '/privacy-policy', '/cookie-policy', '/thank-you', '/make-an-inquiry', ...['chairs','sofas','tables','swings'].map(c=>`/furniture/${c}`), ...products.flatMap(p=>[p.path,p.quotePath]), ...articles.map(a=>`/blog/${a.slug}`)];
+const threeLooksInsight = JSON.parse(fs.readFileSync("src/data/infinity-4-three-looks-insight.json", "utf8"));
+const threeLooksDetail = `${insightsRoot}/${threeLooksInsight.slug}`;
+const routes = [threeLooksDetail, bendingDetail, livingRoomDetail, insightDetail, insightsRoot, eventRoot, ...eventSlugs.map(slug => `${eventRoot}/${slug}`), '/events/infinity-4/invite', '/', '/contact', '/blog', '/privacy-policy', '/cookie-policy', '/thank-you', '/make-an-inquiry', ...['chairs','sofas','tables','swings'].map(c=>`/furniture/${c}`), ...products.flatMap(p=>[p.path,p.quotePath]), ...articles.map(a=>`/blog/${a.slug}`)];
 function checkSchemaPageUrls(value) {
   if (!value || typeof value !== 'object') return;
   for (const [key, child] of Object.entries(value)) {
@@ -77,6 +79,18 @@ for (const route of routes) {
     for (const image of Object.values(JSON.parse(fs.readFileSync('src/data/infinity-4-bending-images.json', 'utf8')))) assert(html.includes(`${base}${image.src}`), `Missing third insight image ${image.src}`);
     assert(html.includes('Google AI Mode') && html.includes('Perplexity'), 'Missing AI summary links');
   }
+  if (route === threeLooksDetail) {
+    assert(html.includes('data-three-looks-story'), 'Missing fourth insight');
+    assert.equal((html.match(/<h1\b/g) || []).length, 1, 'Fourth insight must have one H1');
+    for (let chapter = 1; chapter <= 7; chapter++) assert(html.includes(`id="chapter-${chapter}"`), `Missing fourth insight chapter ${chapter}`);
+    assert(html.includes('Article') && html.includes('BreadcrumbList'), 'Missing fourth insight structured data');
+    assert.match(html, /name="robots" content="index, follow"/, 'Fourth insight must be indexable');
+    assert(html.includes(`<title>${threeLooksInsight.metaTitle}</title>`), 'Fourth insight title must match the supplied metadata exactly');
+    assert(html.includes(threeLooksInsight.description.replaceAll("'", '&#x27;')) || html.includes(threeLooksInsight.description), 'Fourth insight description must match the supplied metadata');
+    for (const image of Object.values(JSON.parse(fs.readFileSync('src/data/infinity-4-three-looks-images.json', 'utf8')))) assert(html.includes(`${base}${image.src}`), `Missing fourth insight artwork ${image.src}`);
+    for (const name of ['ChatGPT', 'Perplexity', 'Claude', 'Google AI Mode', 'Grok']) assert(html.includes(name), `Missing fourth insight AI summary: ${name}`);
+    assert(threeLooksInsight.studies.length === 3 && threeLooksInsight.details.length === 5 && threeLooksInsight.notes.length === 6, 'Incomplete fourth insight sections');
+  }
   if (route === insightsRoot) {
     assert(html.includes('data-infinity-insights'), 'Missing insights listing');
     assert.match(html, /name="robots" content="index, follow"/, 'Insights listing must be indexable');
@@ -84,6 +98,7 @@ for (const route of routes) {
     assert(!html.includes('Preview in journal'), 'Article sections must not appear as additional listing entries');
     assert(html.includes(`${insightsRoot}/what-coral-reefs-can-teach-us-about-furniture-design`), 'Published insight must link to the article');
     assert(html.includes('aria-label="Insights"'), 'Insights article grid is missing');
+    assert(html.indexOf(`href="${base}${threeLooksDetail}/"`) < html.indexOf(`href="${base}${bendingDetail}/"`), 'Fourth insight must appear first in the listing');
     assert(html.includes(`${livingRoomDetail}/`), 'Listing must link to the second insight');
     assert(html.indexOf(`href="${base}${livingRoomDetail}/"`) < html.indexOf(`href="${base}${insightDetail}/"`), 'Newest insight must appear first');
     assert(!html.includes('aria-label="Insights pagination"'), 'Insights listing must display all articles without pagination');
@@ -127,7 +142,8 @@ for (const route of routes) {
   }
 }
 const home = fs.readFileSync('out/index.html', 'utf8');
-assert(home.includes(`${bendingDetail}/`) && home.includes(`${livingRoomDetail}/`), 'Home must link to the two latest insights');
+assert(home.includes(`${threeLooksDetail}/`) && home.includes(`${bendingDetail}/`), 'Home must link to the two latest insights');
+assert(!home.includes(`${livingRoomDetail}/`), 'Home must no longer show the older second insight');
 assert(!home.includes(`${insightDetail}/`), 'Home journal must only show two latest insights');
 for (const redirect of JSON.parse(fs.readFileSync('src/data/legacy-redirects.json', 'utf8'))) {
   const html = fs.readFileSync(path.join('out', redirect.source, 'index.html'), 'utf8');
@@ -143,6 +159,7 @@ if (!base && !new URL(origin).hostname.endsWith('.github.io')) {
 assert(fs.existsSync('out/404.html'));
 const sitemap = fs.readFileSync('out/sitemap.xml', 'utf8');
 assert(sitemap.includes(`${origin}${base}${bendingDetail}/`), 'Third insight missing from sitemap');
+assert(sitemap.includes(`${origin}${base}${threeLooksDetail}/`), 'Fourth insight missing from sitemap');
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, 'Duplicate sitemap URLs');
 assert(sitemapUrls.includes(`${origin}${base}/make-an-inquiry/`), 'Main inquiry page must appear in sitemap');

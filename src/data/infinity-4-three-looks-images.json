@@ -1,0 +1,104 @@
+{
+  "hero": {
+    "src": "/images/events/infinity-4/insights/look-three-times/liana-spira-cane-floor-lamp.webp",
+    "width": 1800,
+    "height": 1629,
+    "alt": "Spira floor lamp from the LIANA collection, with a twisting cane helix illuminated from within"
+  },
+  "chapterOne": {
+    "src": "/images/events/infinity-4/insights/look-three-times/liana-dew-pod-cane-swing.webp",
+    "width": 1024,
+    "height": 1081,
+    "alt": "Dew-Pod hanging swing with a dewdrop-shaped cane frame and round cushions"
+  },
+  "banner": {
+    "src": "/images/events/infinity-4/insights/look-three-times/liana-fuego-curved-cane-bench.webp",
+    "width": 1536,
+    "height": 597,
+    "alt": "Fuego curved cane bench with woven seats and a tall reed-like back"
+  },
+  "firstLook": {
+    "src": "/images/events/infinity-4/insights/look-three-times/liana-sylvana-floor-lamp-silhouette.webp",
+    "width": 1800,
+    "height": 1476,
+    "alt": "Sylvana cane lamp seen from across the room, its branching silhouette rising from the floor"
+  },
+  "firstSketch": {
+    "src": "/images/events/infinity-4/insights/look-three-times/liana-sylvana-full-design-sketch.webp",
+    "width": 1350,
+    "height": 1800,
+    "alt": "Full design sketch of the Sylvana branching cane floor lamp"
+  },
+  "secondLook": {
+    "src": "/images/events/infinity-4/insights/look-three-times/liana-sylvana-branching-cane-lamp.webp",
+    "width": 1237,
+    "height": 1014,
+    "alt": "A closer view of Sylvana showing twisting cane stems and glowing woven petals"
+  },
+  "secondSketch": {
+    "src": "/images/events/infinity-4/insights/look-three-times/liana-sylvana-dimension-sketch.webp",
+    "width": 1800,
+    "height": 1350,
+    "alt": "Sylvana design drawing with dimensions and branching cane stems"
+  },
+  "thirdLook": {
+    "src": "/images/events/infinity-4/insights/look-three-times/liana-sylvana-woven-light-detail.webp",
+    "width": 1800,
+    "height": 1476,
+    "alt": "Close-up of Sylvana showing cane petals, hand-wrapped joints and a glowing globe"
+  },
+  "thirdSketch": {
+    "src": "/images/events/infinity-4/insights/look-three-times/liana-sylvana-woven-bud-sketch.webp",
+    "width": 1800,
+    "height": 1350,
+    "alt": "Detail sketch of the woven petals and binding around a Sylvana light bud"
+  },
+  "wide": {
+    "src": "/images/events/infinity-4/insights/look-three-times/liana-mirador-cane-partition.webp",
+    "width": 1800,
+    "height": 791,
+    "alt": "Mirador partition with arched cane panels and blue patterned inserts"
+  },
+  "weaving": {
+    "src": "/images/events/infinity-4/insights/look-three-times/surat-artisan-handweaving-cane.webp",
+    "width": 941,
+    "height": 1411,
+    "alt": "An artisan weaving cane strands by hand in the Vaidehi Craft workshop"
+  },
+  "binding": {
+    "src": "/images/events/infinity-4/insights/look-three-times/surat-artisan-binding-cane-frame.webp",
+    "width": 1012,
+    "height": 1519,
+    "alt": "An artisan binding a cane frame joint by hand in Surat"
+  },
+  "notes": {
+    "src": "/images/events/infinity-4/insights/look-three-times/liana-perla-cane-design-sketch.webp",
+    "width": 1350,
+    "height": 1800,
+    "alt": "Perla sculptural cane design sketch from the LIANA collection"
+  },
+  "texture": {
+    "src": "/images/events/infinity-4/insights/look-three-times/liana-prairie-console-table-detail.webp",
+    "width": 1670,
+    "height": 495,
+    "alt": "Prairie console table with a patterned wooden top and handwoven cane base"
+  },
+  "invite": {
+    "src": "/images/events/infinity-4/insights/look-three-times/liana-moraine-lounge-chair-and-footrest.webp",
+    "width": 1800,
+    "height": 736,
+    "alt": "Moraine sculptural cane lounge chair and matching footrest in a sunlit interior"
+  },
+  "social": {
+    "src": "/images/events/infinity-4/insights/look-three-times/liana-spira-floor-lamp-social.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "Spira floor lamp from the LIANA collection, with a twisting cane helix illuminated from within"
+  },
+  "divider": {
+    "src": "/images/events/infinity-4/insights/look-three-times/liana-journal-divider.webp",
+    "width": 552,
+    "height": 63,
+    "alt": ""
+  }
+}
