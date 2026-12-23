@@ -6,7 +6,8 @@ import galleryImages from "@/data/liana-product-galleries.json";
 import collection from "@/data/liana-collection.json";
 import images from "@/data/liana-collection-images.json";
 import details from "@/data/liana-product-details.json";
-import { breadcrumbSchema, serializeJsonLd } from "@/lib/seo";
+import { breadcrumbSchema, serializeJsonLd, metaDescription } from "@/lib/seo";
+import { InsightsShare } from "@/components/insights-share";
 import shared from "@/app/events/infinity-4/products/collection.module.css";
 import styles from "@/app/events/infinity-4/products/detail.module.css";
 
@@ -59,6 +60,7 @@ export function LianaProductDetail({ slug }: { slug: string }) {
           <p className={shared.eyebrow}>Infinity edit / {String(item.number).padStart(2, "0")} · {item.piece}</p><h3><EventProductLink href={`${root}/${item.slug}`}>{item.name}</EventProductLink></h3><p className={shared.cardDescription}>{item.description}</p><EventProductLink href={`${root}/${item.slug}`} className={shared.textLink}>Discover the piece</EventProductLink>
         </article>)}</div>
       </section>
+      <InsightsShare key={slug} name={detail.metaTitle} description={metaDescription(detail.metaDescription)} callToAction="View the design" copiedLabel="Design link copied" copyPrompt="Select and copy the design link" linkLabel="Design link" />
     </article>
   </InnerPage>;
 }

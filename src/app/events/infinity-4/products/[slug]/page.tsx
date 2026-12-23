@@ -6,11 +6,12 @@ import { EventProductShowcase } from "@/components/event-product-showcase";
 import { EventProductImages } from "@/components/event-product-images";
 import { EventProductLink } from "@/components/event-product-link";
 import { EventDesignSelection } from "@/components/event-design-selection";
+import { InsightsShare } from "@/components/insights-share";
 import { infinityProducts, infinityProductsPath, infinityProductPath, findInfinityProduct } from "@/lib/infinity-4";
 import { products } from "@/lib/catalog";
 import { productDisplayName } from "@/lib/product-display-name";
 import { categoryLabel } from "@/lib/product-categories";
-import { pageMetadata } from "@/lib/seo";
+import { metaDescription, pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return [...infinityProducts, ...lianaProducts].map((product) => ({ slug: product.slug })); }
@@ -79,5 +80,6 @@ export default async function InfinityProductPage({ params }: Props) {
         <EventDesignSelection products={suggestions.map(item => ({ slug: item.slug, name: productDisplayName(item.name), images: item.images, href: infinityProductPath(item.slug), categoryLabel: categoryLabel(item.category) }))} />
       </section>}
     </div>
+    <InsightsShare key={product.slug} name={`${name} at Infinity 4 | Vaidehi Craft`} description={metaDescription(product.description)} callToAction="View the design" copiedLabel="Design link copied" copyPrompt="Select and copy the design link" linkLabel="Design link" />
   </InnerPage>;
 }
