@@ -38,7 +38,7 @@ export default function InfinityProductsPage() {
         <div className={styles.heroImage}><Image src={images.spira.src} alt={images.spira.alt} fill priority sizes="(max-width: 767px) 100vw, 43vw" /></div>
       </section>
       <section className={`${styles.container} ${styles.introduction}`} aria-label="Introducing LIANA">
-        <div><p className={styles.count}>10</p><p className={styles.countLabel}>Distinctive designs.</p><p className={styles.muted}>One material, pushed further.</p></div>
+        <div><p className={styles.count}>{collection.products.length}</p><p className={styles.countLabel}>Distinctive designs.</p><p className={styles.muted}>One material, pushed further.</p></div>
         <p>{collection.introduction}</p>
       </section>
       <section className={styles.philosophy} aria-labelledby="collection-thinking-title">
