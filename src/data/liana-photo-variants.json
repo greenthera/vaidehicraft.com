@@ -1,5 +1,5 @@
 {
-  "version": "06302e84e591",
+  "version": "a647230f019e",
   "widths": [
     320,
     640,
@@ -57,7 +57,12 @@
     "sylvana-cane-floor-lamp-branching-light-detail": 2000,
     "sylvana-cane-floor-lamp-full-view": 1600,
     "sylvana-cane-floor-lamp-globe-and-petal-detail": 1600,
-    "sylvana-cane-floor-lamp-woven-base-detail": 1600
+    "sylvana-cane-floor-lamp-woven-base-detail": 1600,
+    "trigo-table-full-view": 1600,
+    "trigo-table-textured-glass-detail": 1600,
+    "trigo-table-top-and-woven-base-detail": 1600,
+    "trigo-table-top-view": 1999,
+    "trigo-table-wooden-hub-detail": 1600
   },
   "omitted": {}
 }

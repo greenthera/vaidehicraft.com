@@ -307,5 +307,35 @@
       "alt": "Feugo table, woven top view",
       "label": "Woven top view"
     }
+  ],
+  "trigo": [
+    {
+      "src": "/images/events/infinity-4/liana/photography/trigo-table-top-view.webp",
+      "width": 1999,
+      "height": 1333,
+      "alt": "Trigo table, top view",
+      "label": "Top view"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/trigo-table-top-and-woven-base-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Trigo table, top and woven base detail",
+      "label": "Top and woven base detail"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/trigo-table-wooden-hub-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Trigo table, wooden hub detail",
+      "label": "Wooden hub detail"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/trigo-table-textured-glass-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Trigo table, textured glass detail",
+      "label": "Textured glass detail"
+    }
   ]
 }

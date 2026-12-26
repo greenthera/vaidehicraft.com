@@ -1,11 +1,11 @@
 {
   "metaTitle": "LIANA by Vaidehi Craft × The Company of Design | Infinity 4",
-  "metaDescription": "LIANA reimagines what cane can become: eleven sculptural pieces by Vaidehi Craft and The Company of Design. See them at Infinity 4, Stall F-06, 26–28 Dec.",
+  "metaDescription": "LIANA reimagines what cane can become: twelve sculptural pieces by Vaidehi Craft and The Company of Design. See them at Infinity 4, Stall F-06, 26–28 Dec.",
   "heroEyebrow": "Infinity 4 · The collection",
   "title": "LIANA",
   "subtitle": "Bending the familiar.",
   "heroLines": [
-    "Eleven pieces. One material.",
+    "Twelve pieces. One material.",
     "Shapes cane has never taken before.",
     "A collaboration between Vaidehi Craft and The Company of Design."
   ],
@@ -32,7 +32,7 @@
       "text": "Every sculptural form still has a job to do: to light a room, hold a body, frame a view or welcome someone home."
     }
   ],
-  "collectionTitle": "Eleven pieces. Each one a first.",
+  "collectionTitle": "Twelve pieces. Each one a first.",
   "collectionDescription": "Every piece in LIANA is handcrafted to order at our workshop. Sizes, finishes and fabrics can be tailored to your space; speak to our team for dimensions and details.",
   "products": [
     {
@@ -133,6 +133,15 @@
       "image": "feugo",
       "description": "A round woven cane top resting on a tiered, sculpted wood base.",
       "number": 11
+    },
+    {
+      "slug": "trigo-table",
+      "name": "Trigo",
+      "piece": "Table",
+      "category": "tables",
+      "image": "trigo",
+      "description": "A soft triangular amber glass top balanced on a woven cane cone.",
+      "number": 12
     }
   ],
   "features": [
