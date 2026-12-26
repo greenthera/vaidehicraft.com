@@ -54,8 +54,8 @@
 .card h3{font-size:24px;margin-bottom:12px}
 .card h3 a{text-decoration:none}
 .page .cardDescription{font-size:14px;line-height:1.65;color:var(--copy);margin-bottom:12px;max-width:330px}
-.textLink{display:inline-block;min-height:28px;padding-block:3px;color:var(--orange);border-bottom:1px solid currentColor;font-size:10px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
-.textLink:hover{color:var(--ink)}
+.textLink{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:10px 18px;background:var(--orange);color:white;border:1px solid var(--orange);font-size:10px;line-height:1.5;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background-color .18s,border-color .18s}
+.textLink:hover{background:#a64e34;border-color:#a64e34;color:white}
 .features{padding-block:100px}
 .feature{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:6%;margin-bottom:64px}
 .feature:last-child{margin-bottom:0}
@@ -83,7 +83,7 @@
 .features{padding-block:52px}.feature,.reversed{grid-template-columns:minmax(0,1fr);gap:26px;margin-bottom:46px}.reversed>.featureImage{order:0}.featureImage{aspect-ratio:1.15}.feature ul{margin-bottom:20px}.page h2{font-size:27px}.personal{padding-block:42px}.personal h2{font-size:30px}.primaryButton,.outlineButton{min-height:44px;font-size:11px}
 }
 @media(max-width:599px){
-.grid{grid-template-columns:minmax(0,1fr);gap:34px}.cardImage{aspect-ratio:4/5}.card .eyebrow{font-size:9px}.card h3{font-size:24px}.page .cardDescription{max-width:none}.textLink{min-height:36px;padding-block:7px;font-size:11px}
+.grid{grid-template-columns:minmax(0,1fr);gap:34px}.cardImage{aspect-ratio:4/5}.card .eyebrow{font-size:9px}.card h3{font-size:24px}.page .cardDescription{max-width:none}.textLink{min-height:44px;padding:12px 20px;font-size:11px}
 .introduction{grid-template-columns:minmax(0,1fr);gap:24px}.introduction>p{max-width:100%}.heroImage{aspect-ratio:1}.heroCopy h1{font-size:64px}.philosophyImage{aspect-ratio:1}
 }
 @media(prefers-reduced-motion:reduce){.page a,.page button{transition:none}}
