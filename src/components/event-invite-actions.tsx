@@ -64,7 +64,7 @@ export function EventInviteActions() {
       <Link href={infinityInsightsPath} className={`button-secondary-outline ${buttonClass}`}>
         <IoBookOutline aria-hidden="true" size={20} className="shrink-0" />Read the Journal
       </Link>
-      <Link href="/events/infinity-4/products" className={`button-secondary ${buttonClass} w-full sm:col-span-2 sm:w-[calc(50%_-_6px)] sm:justify-self-center`}>
+      <Link href="/events/infinity-4/products" className={`button-secondary button-attention relative ${buttonClass} w-full sm:col-span-2 sm:w-[calc(50%_-_6px)] sm:justify-self-center`}>
         <PiCouchDuotone aria-hidden="true" size={24} className="shrink-0" />Explore Collection
       </Link>
     </div>
