@@ -6,7 +6,7 @@ import galleryImages from "@/data/liana-product-galleries.json";
 import collection from "@/data/liana-collection.json";
 import images from "@/data/liana-event-images.json";
 import details from "@/data/liana-product-details.json";
-import { breadcrumbSchema, serializeJsonLd, metaDescription } from "@/lib/seo";
+import { breadcrumbSchema, serializeJsonLd, metaDescription, metadataOrigin, pageUrl } from "@/lib/seo";
 import { lianaFullName } from "@/lib/liana-inquiries";
 import { InsightsShare } from "@/components/insights-share";
 import shared from "@/app/events/infinity-4/products/collection.module.css";
@@ -28,12 +28,19 @@ export function LianaProductDetail({ slug }: { slug: string }) {
   ];
   // A labelled crop of the real photograph provides a detail view where no additional photograph exists.
   if (galleryViews.length === 1) galleryViews.push({ src: image.src, alt: `${image.alt}, detail crop`, width: image.width, height: image.height, label: "Detail crop", zoom: 1.65 });
-  const schema = breadcrumbSchema([{ name: "LIANA collection", href: root }, { name: product.name, href: `${root}/${slug}` }]);
+  const breadcrumbs = breadcrumbSchema([{ name: "LIANA collection", href: root }, { name: product.name, href: `${root}/${slug}` }]);
+  // Same Product shape as the furniture pages (name, description, brand, url, images), plus the piece type and material.
+  const productSchema = metadataOrigin ? {
+    "@context": "https://schema.org", "@type": "Product", name: lianaFullName(product), description: detail.metaDescription,
+    brand: { "@type": "Brand", name: "Vaidehi Craft" }, category: product.piece, material: detail.material,
+    url: pageUrl(`${root}/${slug}`), image: [...new Set(galleryViews.map(view => `${metadataOrigin}${view.src}`))],
+  } : undefined;
+  const schema = [breadcrumbs, productSchema].filter(Boolean);
   const sections = [{ title: "Material", text: detail.material }, { title: "Dimensions", text: detail.dimensions }, { title: "Ideal for", text: detail.ideal }];
   const related = detail.related.map(key => collection.products.find(item => item.image === key)!);
   return <InnerPage fullHeight={false}>
     <article className={`${shared.page} ${styles.detail}`} data-liana-product={slug}>
-      {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} />}
+      {schema.map((item, index) => <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(item) }} />)}
       <div className={`${shared.container} ${styles.back}`}><EventProductLink href={root}>← The collection</EventProductLink></div>
       <section className={`${shared.container} ${styles.hero}`} aria-labelledby="liana-product-title">
         <div className={styles.heroImage} data-orientation={image.width > image.height ? "landscape" : "portrait"}><Image src={image.src} alt={image.alt} fill priority sizes="(max-width: 767px) 86vw, 42vw" /></div>

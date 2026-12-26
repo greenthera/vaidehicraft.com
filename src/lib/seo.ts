@@ -5,6 +5,9 @@ import { resolveSiteConfiguration } from "@/lib/site-origin";
 type PageCopy = { title: string; description: string; ogTitle?: string; ogDescription?: string; twitterTitle?: string; twitterDescription?: string };
 const pageCopy: Record<string, PageCopy> = referenceMetadata;
 export const socialImage = "/images/vaidehi-craft-cane-furniture-social.jpg";
+/** 1200×630 JPG link preview for a LIANA piece, made at build time by scripts/build-liana-share-images.mjs. */
+export const lianaShareImage = (key: string) => `/images/events/infinity-4/liana/share/${key}.jpg`;
+const isSizedShareImage = (image: string) => image === socialImage || image.startsWith("/images/events/infinity-4/liana/share/");
 
 export { resolveSiteOrigin } from "@/lib/site-origin";
 const siteConfiguration = resolveSiteConfiguration(process.env);
@@ -29,7 +32,7 @@ export function pageMetadata(title: string, description: string, path: string, i
   const summary = reference?.description ?? metaDescription(description);
   const pageTitle = reference?.title ?? `${title} | Vaidehi Craft`;
   const imageUrl = `${metadataOrigin}${image}`;
-  const shareImage = { url: imageUrl, alt: title || pageTitle, ...(image === socialImage ? { width: 1200, height: 630 } : {}) };
+  const shareImage = { url: imageUrl, alt: title || pageTitle, ...(isSizedShareImage(image) ? { width: 1200, height: 630 } : {}) };
   return {
     title: pageTitle, description: summary,
     ...(siteOrigin ? { alternates: { canonical: pageUrl(canonicalPath, siteOrigin) } } : {}),

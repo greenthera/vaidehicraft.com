@@ -5,12 +5,13 @@ import { LianaCollectionGrid } from "@/components/liana-collection-grid";
 import collection from "@/data/liana-collection.json";
 import images from "@/data/liana-event-images.json";
 import { infinityProductsPath } from "@/lib/infinity-4";
-import { metadataOrigin, pageMetadata, pageUrl, serializeJsonLd } from "@/lib/seo";
+import { breadcrumbSchema, lianaShareImage, metadataOrigin, pageMetadata, pageUrl, serializeJsonLd } from "@/lib/seo";
+import { lianaFullName } from "@/lib/liana-inquiries";
 import styles from "./collection.module.css";
 
 type Picture = { src: string; width: number; height: number; alt: string };
 const pictures: Record<string, Picture> = images;
-const baseMetadata = pageMetadata("LIANA Collection", collection.metaDescription, infinityProductsPath, images.spira.src, false);
+const baseMetadata = pageMetadata("LIANA Collection", collection.metaDescription, infinityProductsPath, lianaShareImage("spira"), false);
 export const metadata = {
   ...baseMetadata, title: collection.metaTitle, description: collection.metaDescription,
   openGraph: { ...baseMetadata.openGraph, title: collection.metaTitle, description: collection.metaDescription },
@@ -23,10 +24,14 @@ export default function InfinityProductsPage() {
     "@context": "https://schema.org", "@type": "CollectionPage", name: collection.title,
     description: collection.metaDescription, url: pageUrl(infinityProductsPath),
     image: `${metadataOrigin}${images.spira.src}`, publisher: { "@type": "Organization", name: "Vaidehi Craft" },
+    // Lists every LIANA piece so search engines can see the whole collection from this page.
+    mainEntity: { "@type": "ItemList", numberOfItems: collection.products.length, itemListElement: collection.products.map((product, index) => ({ "@type": "ListItem", position: index + 1, name: lianaFullName(product), url: pageUrl(`${infinityProductsPath}/${product.slug}`) })) },
   };
+  const breadcrumbs = breadcrumbSchema([{ name: "LIANA collection", href: infinityProductsPath }]);
   return <InnerPage fullHeight={false}>
     <div className={styles.page} data-liana-collection>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} />
+      {breadcrumbs && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbs) }} />}
       <section className={styles.hero} aria-labelledby="event-collection-title">
         <div className={styles.heroCopy}>
           <p className={styles.eyebrow}>{collection.heroEyebrow}</p>

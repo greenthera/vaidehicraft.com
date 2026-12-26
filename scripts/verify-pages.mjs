@@ -143,6 +143,14 @@ for (const route of routes) {
         }
 
         assert(html.includes(`<title>${detail.metaTitle}</title>`), `Wrong LIANA product metadata: ${route}`);
+        const productLd = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(match => JSON.parse(match[1])).find(item => item['@type'] === 'Product');
+        assert(productLd && productLd.name && productLd.description === detail.metaDescription && productLd.brand?.name === 'Vaidehi Craft' && productLd.url === `${origin}${base}${route}/` && productLd.image?.length, `LIANA page must have complete Product structured data: ${route}`);
+        // Link previews use the small 1200×630 JPG made for this piece, not the full-size WebP photo.
+        const shareImage = `/images/events/infinity-4/liana/share/${imageKey}.jpg`;
+        assert(html.includes(`property="og:image" content="${origin}${base}${shareImage}"`), `LIANA page must use its share image: ${route}`);
+        assert(html.includes('property="og:image:width" content="1200"') && html.includes('property="og:image:height" content="630"'), `LIANA share image size missing: ${route}`);
+        const shareFile = path.join('out', shareImage);
+        assert(fs.existsSync(shareFile) && fs.statSync(shareFile).size <= 200 * 1024, `LIANA share image missing or over 200 KB: ${shareImage}`);
         assert(!html.includes('Standard size: L __') && !html.includes('Catalogue shoot image'), `Draft placeholders must not appear: ${route}`);
         assert(html.includes('data-liana-gallery') && html.includes('Gallery views of '), `Missing LIANA thumbnail gallery: ${route}`);
         assert((html.match(/aria-pressed="(?:true|false)"/g) || []).length >= 2, `LIANA gallery must offer selectable views: ${route}`);

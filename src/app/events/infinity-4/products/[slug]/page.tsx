@@ -11,7 +11,7 @@ import { infinityProducts, infinityProductsPath, infinityProductPath, findInfini
 import { products } from "@/lib/catalog";
 import { productDisplayName } from "@/lib/product-display-name";
 import { categoryLabel } from "@/lib/product-categories";
-import { metaDescription, pageMetadata } from "@/lib/seo";
+import { lianaShareImage, metaDescription, pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return [...infinityProducts, ...lianaProducts].map((product) => ({ slug: product.slug })); }
@@ -22,9 +22,7 @@ export async function generateMetadata({ params }: Props) {
   const liana = findLianaDetail(slug);
   if (liana) {
     const item = lianaProducts.find(product => product.slug === slug)!;
-    const images = (await import("@/data/liana-event-images.json")).default;
-    const image = images[item.image as keyof typeof images].src;
-    const metadata = pageMetadata(liana.metaTitle, liana.metaDescription, infinityProductPath(slug), image, false);
+    const metadata = pageMetadata(liana.metaTitle, liana.metaDescription, infinityProductPath(slug), lianaShareImage(item.image), false);
     return { ...metadata, title: liana.metaTitle, openGraph: { ...metadata.openGraph, title: liana.metaTitle }, twitter: { ...metadata.twitter, title: liana.metaTitle } };
   }
   const product = findInfinityProduct(slug);

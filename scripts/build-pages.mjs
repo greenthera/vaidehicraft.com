@@ -6,6 +6,8 @@ import { spawnSync } from 'node:child_process';
 const root = process.cwd();
 const images = spawnSync(process.execPath, [path.join(root, "scripts/build-responsive-products.mjs")], { cwd: root, stdio: "inherit" });
 if (images.status !== 0) throw new Error("Responsive image generation failed. Nothing was published.");
+const shares = spawnSync(process.execPath, [path.join(root, "scripts/build-liana-share-images.mjs")], { cwd: root, stdio: "inherit" });
+if (shares.status !== 0) throw new Error("LIANA share image generation failed. Nothing was published.");
 const stage = path.join(root, '.pages-build');
 const output = path.join(root, 'out');
 const basePath = process.env.PAGES_BASE_PATH ?? '';
