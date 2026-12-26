@@ -30,7 +30,7 @@ export default function InfinityProductsPage() {
       <section className={styles.hero} aria-labelledby="event-collection-title">
         <div className={styles.heroCopy}>
           <p className={styles.eyebrow}>{collection.heroEyebrow}</p>
-          <h1 id="event-collection-title">{collection.title}</h1>
+          <h1 id="event-collection-title">{collection.title} <span className={styles.collectionWord}>Collection</span></h1>
           <h2>{collection.subtitle}</h2>
           <div className={styles.heroDescription}>{collection.heroLines.map(line => <p key={line}>{line}</p>)}</div>
           <a href="#event-designs" className={styles.primaryButton}>Enter the collection</a>

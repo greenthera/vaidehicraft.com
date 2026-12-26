@@ -8,6 +8,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { StoreVideo } from "@/components/store-video";
 import { CollectionGallery } from "@/components/collection-gallery";
 import { HomeJournal } from "@/components/home-journal";
+import { HomeLianaCollection } from "@/components/home-liana-collection";
 import hero from "../../public/images/cane-hanging-chair-curtain-interior.avif";
 import spaces from "../../public/images/curated-cane-living-space.avif";
 import cane from "../../public/images/handwoven-cane-joinery-detail.avif";
@@ -26,6 +27,7 @@ export default function Home() {
         <picture><source media="(max-width: 750px)" srcSet={mobileSrcSet} sizes="100vw" type="image/avif" /><Image src={hero} alt="Cane hanging chair in a sunlit space draped with flowing white curtains" fill loading="eager" fetchPriority="high" sizes="100vw" className="object-cover object-[0%_82%] max-[750px]:object-center" /></picture>
         <h1 id="home-title" className="absolute inset-x-0 bottom-10 px-[var(--home-gutter)] text-center type-hero text-white max-[750px]:bottom-8">Where every piece is a masterpiece</h1>
       </section>
+      <HomeLianaCollection />
       <div aria-hidden="true" className="h-[5.45214vw] max-[750px]:h-6 bg-[#ede7df]" />
       <CollectionGallery />
       <div aria-hidden="true" className="h-[clamp(24px,5.09506vw,96px)] bg-[#ede7df]" />

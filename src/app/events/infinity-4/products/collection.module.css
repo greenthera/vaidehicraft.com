@@ -10,6 +10,7 @@
 .hero{display:grid;grid-template-columns:minmax(0,57fr) minmax(0,43fr);background:var(--ink);color:var(--paper);min-height:clamp(540px,56.25vw,810px)}
 .heroCopy{padding:70px 12.3%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .heroCopy h1{font-size:clamp(78px,8.125vw,117px);letter-spacing:.035em;line-height:1.1;margin:0 0 16px}
+.collectionWord{display:block;font-size:.5em;line-height:1.4;letter-spacing:.08em}
 .heroCopy h2{font-size:30px;letter-spacing:-.035em;margin-bottom:30px}
 .heroDescription{max-width:360px;margin-bottom:28px}
 .heroDescription p{margin:0;line-height:1.75}

@@ -7,6 +7,7 @@ import logo from "../../public/images/vaidehi-craft-green-logo.avif";
 
 const heading = "mb-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#b9c4b9]";
 const link = "inline-flex min-h-11 items-center text-[15px] hover:text-white hover:underline min-[1000px]:min-h-9";
+const infinityNavigation = navigation.find((item) => item.href === "/events/infinity-4/invite");
 const locations = [{ label: "Surat", href: "/contact#surat" }, { label: "Pune", href: "/contact#pune" }];
 
 export function SiteFooter() {
@@ -38,7 +39,7 @@ export function SiteFooter() {
               <h2 className={heading}>Explore</h2>
               <Link href="/contact" className={link}>Contact us</Link>
               <Link href="/events/infinity-4/invite" className={link}>Infinity 4<NewBadge /></Link>
-              <Link href="/events/infinity-4/insights" className={link}>Journal<NewBadge /></Link>
+              {infinityNavigation?.children?.map((item) => <Link key={item.href} href={item.href} className={link}>{`Infinity 4 ${item.label}`}<NewBadge /></Link>)}
             </nav>
             <nav aria-label="Store locations" className="flex flex-col">
               <h2 className={heading}>Location</h2>
