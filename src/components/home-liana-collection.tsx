@@ -2,7 +2,7 @@ import { PiCouchDuotone } from "react-icons/pi";
 import Image from "@/components/site-image";
 import { MobileIntentLink as Link } from "@/components/mobile-intent-link";
 import collection from "@/data/liana-collection.json";
-import images from "@/data/liana-collection-images.json";
+import images from "@/data/liana-event-images.json";
 
 const featured = [
   { name: "Perla", type: "Floor lamp", image: images.perla },
