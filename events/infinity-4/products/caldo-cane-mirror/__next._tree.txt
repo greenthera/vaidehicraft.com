@@ -1,6 +1,6 @@
-:HL["/_next/static/css/d6925180e9aaf0d2.css","style"]
+:HL["/_next/static/css/a4df94c79610f21c.css","style"]
 :HL["/_next/static/css/8ae18525bfc1d713.css","style"]
-:HL["/_next/static/css/3436d5547656cc79.css","style"]
+:HL["/_next/static/css/e98f61b8f49da5f3.css","style"]
 :HL["/fonts/century-gothic-mobile-82fa7dd7b5.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2","fetchPriority":"low","media":"(max-width: 750px)"}]
 :HL["/fonts/century-gothic-bold-mobile-fd967193c9.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2","fetchPriority":"low","media":"(max-width: 750px)"}]
 :HL["/images/events/infinity-4/liana/photography/caldo-cane-mirror-full-view.webp","image",{"fetchPriority":"high","imageSrcSet":"/images/events/infinity-4/liana/photography/responsive/4cc3113ee245/caldo-cane-mirror-full-view-320.webp 320w, /images/events/infinity-4/liana/photography/responsive/4cc3113ee245/caldo-cane-mirror-full-view-640.webp 640w, /images/events/infinity-4/liana/photography/responsive/4cc3113ee245/caldo-cane-mirror-full-view-960.webp 960w, /images/events/infinity-4/liana/photography/responsive/4cc3113ee245/caldo-cane-mirror-full-view-1280.webp 1280w, /images/events/infinity-4/liana/photography/caldo-cane-mirror-full-view.webp 1600w","imageSizes":"(max-width: 767px) 86vw, 42vw"}]
@@ -9,4 +9,4 @@
 3:[["children",{"s":"products","h":131104,"c":"$Q4"}]]
 2:[["children",{"s":"infinity-4","h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"events","h":131136,"c":"$Q2"}]]
-0:{"b":"V6pmpwnVl4DLhqmVTJFIZ","t":{"t":{"s":"","h":131092,"c":"$Q1"}}}
+0:{"b":"8yqrT_6wg67atY3zPtGAq","t":{"t":{"s":"","h":131092,"c":"$Q1"}}}
