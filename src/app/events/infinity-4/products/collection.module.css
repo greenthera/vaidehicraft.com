@@ -47,7 +47,11 @@
 .filters button{font:inherit;font-size:10px;text-transform:uppercase;letter-spacing:.11em;min-height:36px;cursor:pointer;padding:10px 16px;border:1px solid var(--line);color:var(--ink);background:transparent;transition:background-color .18s,color .18s}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .filters button:hover{border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:42px 28px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:42px 28px;align-items:stretch}
+/* Cards in a row share one button line: the button sits at the bottom, whatever the description length. */
+.card{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.card>.cardImage{align-self:stretch}
+.card>.textLink{margin-top:auto}
 .cardImage{display:block;position:relative;aspect-ratio:257.25/315;overflow:hidden;margin-bottom:14px;background:#e9e3d8}
 .cardImage img{object-fit:cover;object-position:center}
 .card .eyebrow{font-size:9px;letter-spacing:.17em;margin-bottom:8px}
