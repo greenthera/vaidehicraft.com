@@ -110,7 +110,6 @@ for (const route of routes) {
   }
   if (route === eventRoot || route.startsWith(`${eventRoot}/`)) {
     assert.match(html, /name="robots" content="[^"]*noindex/, `Event page should remain outside search: ${route}`);
-    assert(html.includes('data-event-access') && html.includes('name="collection-password"'), `Missing collection password gate: ${route}`);
     assert(!/class="[^"]*object-cover/.test(html), `Event photographs must show the full product without cropping: ${route}`);
     for (const link of html.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
       const href = link[1].split(/[?#]/)[0];
@@ -118,7 +117,6 @@ for (const route of routes) {
     }
     if (route === eventRoot) {
       assert(html.includes('data-liana-collection'), 'Missing LIANA collection page');
-      // The existing alternate password screen has its own heading, hidden once access is restored.
       assert.equal((html.match(/<h1\b[^>]*id="event-collection-title"/g) || []).length, 1, 'LIANA content must have one collection H1');
       assert.equal(lianaCollection.products.length, 10, 'LIANA collection must contain ten designs');
       assert.equal(lianaLinks.size, 10, 'LIANA product slugs must be unique');
@@ -153,9 +151,8 @@ for (const route of routes) {
       assert(html.includes('wa.me/919824177913'), `Missing event WhatsApp action: ${route}`);
     }
   }
-  const gated = route === eventRoot || route.startsWith(`${eventRoot}/`) || lianaDetails.some(product => route === `/make-an-inquiry/${product.slug}`);
-  if (gated) assert(html.includes('data-event-access') && html.includes('name="collection-password"'), `Missing collection password gate: ${route}`);
-  else assert(!html.includes('data-event-access'), `Collection password gate leaked to public page: ${route}`);
+  // The Infinity 4 collection is public: no page may carry the old password screen.
+  assert(!html.includes('data-event-access') && !html.includes('name="collection-password"'), `Password screen found on: ${route}`);
   for (const match of html.matchAll(/<a\b[^>]*aria-label="View [^"]+ details"[^>]*>/g)) {
     const href = match[0].match(/\bhref="([^"]+)"/)?.[1];
     assert(href?.startsWith(`${base}/furniture/`) && href.endsWith('/'), `Invalid product destination in ${route}: ${href}`);
