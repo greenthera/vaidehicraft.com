@@ -4,10 +4,12 @@ import { MobileIntentLink as Link } from "@/components/mobile-intent-link";
 import collection from "@/data/liana-collection.json";
 import images from "@/data/liana-event-images.json";
 
+// Homepage-only cut-outs on the card colour (#eae4d9), each product centred at the same size; other pages keep the original photos.
+const card = (name: string, alt: string) => ({ src: `/images/events/infinity-4/liana/home/${name}-home-card.webp`, width: 1600, height: 1200, alt });
 const featured = [
-  { name: "Perla", type: "Floor lamp", image: images.perla },
-  { name: "Mirador", type: "Partition", image: images.mirador },
-  { name: "Moraine", type: "Lounge chair", image: images.moraine },
+  { name: "Perla", type: "Floor lamp", image: card("perla", images.perla.alt) },
+  { name: "Mirador", type: "Partition", image: card("mirador", images.mirador.alt) },
+  { name: "Moraine", type: "Lounge chair", image: card("moraine", images.moraine.alt) },
 ];
 
 export function HomeLianaCollection() {
