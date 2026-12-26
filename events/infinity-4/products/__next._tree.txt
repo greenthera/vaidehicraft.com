@@ -3,9 +3,9 @@
 :HL["/_next/static/css/e98f61b8f49da5f3.css","style"]
 :HL["/fonts/century-gothic-mobile-82fa7dd7b5.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2","fetchPriority":"low","media":"(max-width: 750px)"}]
 :HL["/fonts/century-gothic-bold-mobile-fd967193c9.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2","fetchPriority":"low","media":"(max-width: 750px)"}]
-:HL["/images/events/infinity-4/liana/photography/spira-cane-floor-lamp-full-view.webp","image",{"fetchPriority":"high","imageSrcSet":"/images/events/infinity-4/liana/photography/responsive/4cc3113ee245/spira-cane-floor-lamp-full-view-320.webp 320w, /images/events/infinity-4/liana/photography/responsive/4cc3113ee245/spira-cane-floor-lamp-full-view-640.webp 640w, /images/events/infinity-4/liana/photography/responsive/4cc3113ee245/spira-cane-floor-lamp-full-view-960.webp 960w, /images/events/infinity-4/liana/photography/responsive/4cc3113ee245/spira-cane-floor-lamp-full-view-1280.webp 1280w, /images/events/infinity-4/liana/photography/spira-cane-floor-lamp-full-view.webp 1600w","imageSizes":"(max-width: 767px) 100vw, 43vw"}]
+:HL["/images/events/infinity-4/liana/photography/spira-cane-floor-lamp-full-view.webp","image",{"fetchPriority":"high","imageSrcSet":"/images/events/infinity-4/liana/photography/responsive/6135f2b73e5a/spira-cane-floor-lamp-full-view-320.webp 320w, /images/events/infinity-4/liana/photography/responsive/6135f2b73e5a/spira-cane-floor-lamp-full-view-640.webp 640w, /images/events/infinity-4/liana/photography/responsive/6135f2b73e5a/spira-cane-floor-lamp-full-view-960.webp 960w, /images/events/infinity-4/liana/photography/responsive/6135f2b73e5a/spira-cane-floor-lamp-full-view-1280.webp 1280w, /images/events/infinity-4/liana/photography/spira-cane-floor-lamp-full-view.webp 1600w","imageSizes":"(max-width: 767px) 100vw, 43vw"}]
 4:[["children",{"s":"__PAGE__","h":128}]]
 3:[["children",{"s":"products","h":32,"c":"$Q4"}]]
 2:[["children",{"s":"infinity-4","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"events","h":64,"c":"$Q2"}]]
-0:{"b":"XxP2zROCgmRCEMstNX6uH","t":{"t":{"s":"","h":20,"c":"$Q1"}}}
+0:{"b":"BiVN0Quze57NOsc65auRL","t":{"t":{"s":"","h":20,"c":"$Q1"}}}
