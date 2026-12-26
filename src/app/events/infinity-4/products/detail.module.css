@@ -1,7 +1,7 @@
 .back{padding-block:24px 0;font-size:12px}
 .back a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:6%;align-items:stretch;padding-block:20px 52px}
-.heroImage{position:relative;width:100%;aspect-ratio:278/400;min-height:480px;background:#eae4d9;overflow:hidden}
+.heroImage{position:relative;align-self:start;width:100%;aspect-ratio:4/5;background:#eae4d9;overflow:hidden}
 .heroImage img{object-fit:cover;object-position:center}
 .heroImage[data-orientation=landscape] img{object-fit:contain}
 .copy{align-self:center;padding-block:28px}
