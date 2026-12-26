@@ -1,5 +1,5 @@
 {
-  "version": "6135f2b73e5a",
+  "version": "06302e84e591",
   "widths": [
     320,
     640,
@@ -16,6 +16,10 @@
     "dew-pod-cane-swing-side-view": 1600,
     "dew-pod-cane-swing-teardrop-frame-detail": 1600,
     "dew-pod-cane-swing-woven-interior-detail": 1600,
+    "feugo-table-front-view": 2000,
+    "feugo-table-full-view": 1600,
+    "feugo-table-top-and-base-detail": 1600,
+    "feugo-table-woven-top-view": 2000,
     "fuego-cane-bench-curved-seat-detail": 1600,
     "fuego-cane-bench-full-view": 2000,
     "fuego-cane-bench-reed-back-detail": 2000,

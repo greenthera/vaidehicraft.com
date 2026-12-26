@@ -284,5 +284,28 @@
       "alt": "Prairie console table, top and weave detail",
       "label": "Top and weave detail"
     }
+  ],
+  "feugo": [
+    {
+      "src": "/images/events/infinity-4/liana/photography/feugo-table-front-view.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "Feugo table, front view",
+      "label": "Front view"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/feugo-table-top-and-base-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Feugo table, top and base detail",
+      "label": "Top and base detail"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/feugo-table-woven-top-view.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "Feugo table, woven top view",
+      "label": "Woven top view"
+    }
   ]
 }

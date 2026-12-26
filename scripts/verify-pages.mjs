@@ -118,8 +118,8 @@ for (const route of routes) {
     if (route === eventRoot) {
       assert(html.includes('data-liana-collection'), 'Missing LIANA collection page');
       assert.equal((html.match(/<h1\b[^>]*id="event-collection-title"/g) || []).length, 1, 'LIANA content must have one collection H1');
-      assert.equal(lianaCollection.products.length, 10, 'LIANA collection must contain ten designs');
-      assert.equal(lianaLinks.size, 10, 'LIANA product slugs must be unique');
+      assert.equal(lianaCollection.products.length, 11, 'LIANA collection must contain eleven designs');
+      assert.equal(lianaLinks.size, 11, 'LIANA product slugs must be unique');
       assert(html.includes(`<title>${lianaCollection.metaTitle}</title>`), 'LIANA metadata must use the PDF title');
       assert(html.includes('CollectionPage'), 'Missing collection structured data');
       for (const product of lianaCollection.products) assert(html.includes(`href="${base}${eventRoot}/${product.slug}/"`), `Missing LIANA link: ${product.slug}`);
