@@ -30,12 +30,13 @@ export function HomeLianaCollection() {
         {featured.map(item => <figure key={item.name} className="group relative min-w-0">
           <div className="relative aspect-[4/3] overflow-hidden border border-[#dfc69b]/30 bg-[#eae4d9] transition-colors group-hover:border-[#dfc69b]/70 sm:aspect-[4/5] lg:aspect-[4/3]">
             <Image src={item.image.src} alt={item.image.alt} fill loading="lazy" sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 1099px) calc((100vw - 80px) / 3), 28vw" className="object-contain transition-transform duration-500 motion-safe:group-hover:scale-[1.03]" />
+            <span className="absolute right-3 top-3 z-[1] bg-[#244536] px-2.5 py-1 text-[9px] font-bold uppercase leading-[14px] tracking-[0.16em] text-[#ede7df] sm:right-4 sm:top-4 sm:text-[10px]">Exclusive</span>
           </div>
           <figcaption className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-[#f7f4ee]/20 py-3 sm:py-4"><Link href={item.href} className="text-lg after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-[#dfc69b] sm:text-xl">{item.name}</Link><span className="text-[10px] uppercase tracking-[0.12em] text-[#dfc69b]">{item.type}</span></figcaption>
         </figure>)}
       </div>
       <div className="mt-7 flex justify-center sm:mt-10">
-        <Link href="/events/infinity-4/products" className="button-secondary inline-flex min-h-12 items-center justify-center gap-3 px-7 py-3 text-sm tracking-[0.08em]">
+        <Link href="/events/infinity-4/products" className="button-secondary button-attention relative inline-flex min-h-12 items-center justify-center gap-3 px-7 py-3 text-sm tracking-[0.08em]">
           <PiCouchDuotone aria-hidden="true" size={24} className="shrink-0" />
           EXPLORE ALL
         </Link>
