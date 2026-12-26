@@ -127,7 +127,7 @@
     },
     {
       "slug": "feugo-table",
-      "name": "Feugo",
+      "name": "Feugo Table",
       "piece": "Table",
       "category": "tables",
       "image": "feugo",
@@ -136,7 +136,7 @@
     },
     {
       "slug": "trigo-table",
-      "name": "Trigo",
+      "name": "Trigo Table",
       "piece": "Table",
       "category": "tables",
       "image": "trigo",

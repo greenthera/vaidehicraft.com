@@ -7,6 +7,7 @@ import collection from "@/data/liana-collection.json";
 import images from "@/data/liana-event-images.json";
 import details from "@/data/liana-product-details.json";
 import { breadcrumbSchema, serializeJsonLd, metaDescription } from "@/lib/seo";
+import { lianaFullName } from "@/lib/liana-inquiries";
 import { InsightsShare } from "@/components/insights-share";
 import shared from "@/app/events/infinity-4/products/collection.module.css";
 import styles from "@/app/events/infinity-4/products/detail.module.css";
@@ -51,7 +52,7 @@ export function LianaProductDetail({ slug }: { slug: string }) {
       </div></section>
       <section className={`${shared.container} ${styles.gallery}`} aria-labelledby="liana-gallery-title">
         <p className={shared.eyebrow}>Gallery</p><h2 id="liana-gallery-title">A closer look.</h2>
-        <LianaProductGallery key={slug} views={galleryViews} name={`${product.name} ${product.piece.toLowerCase()}`} description={detail.subtitle} />
+        <LianaProductGallery key={slug} views={galleryViews} name={lianaFullName(product, true)} description={detail.subtitle} />
       </section>
       <section className={`${shared.container} ${styles.related}`} aria-labelledby="liana-related-title">
         <div className={styles.relatedHeading}><div><p className={shared.eyebrow}>From the collection</p><h2 id="liana-related-title">You may also like</h2></div><EventProductLink href={root} className={shared.outlineButton}>All designs</EventProductLink></div>
