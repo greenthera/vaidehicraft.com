@@ -1,4 +1,4 @@
-:HL["/_next/static/css/a4df94c79610f21c.css","style"]
+:HL["/_next/static/css/f9a338862ac3d0b2.css","style"]
 :HL["/_next/static/css/8ae18525bfc1d713.css","style"]
 :HL["/_next/static/css/7d5f6e03bd831574.css","style"]
 :HL["/fonts/century-gothic-mobile-82fa7dd7b5.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2","fetchPriority":"low","media":"(max-width: 750px)"}]
@@ -8,4 +8,4 @@
 3:[["children",{"s":"insights","h":131168,"c":"$Q4"}]]
 2:[["children",{"s":"infinity-4","h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"events","h":131136,"c":"$Q2"}]]
-0:{"b":"8yqrT_6wg67atY3zPtGAq","t":{"t":{"s":"","h":131092,"c":"$Q1"}}}
+0:{"b":"XxP2zROCgmRCEMstNX6uH","t":{"t":{"s":"","h":131092,"c":"$Q1"}}}
