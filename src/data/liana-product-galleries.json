@@ -337,5 +337,35 @@
       "alt": "Trigo table, textured glass detail",
       "label": "Textured glass detail"
     }
+  ],
+  "bonito": [
+    {
+      "src": "/images/events/infinity-4/liana/photography/bonito-table-glass-top-and-ombre-base-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Bonito table, glass top and ombré base detail",
+      "label": "Glass top and ombré base detail"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/bonito-table-glass-and-weave-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Bonito table, glass and weave detail",
+      "label": "Glass and weave detail"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/bonito-table-ombre-weave-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Bonito table, ombré weave detail",
+      "label": "Ombré weave detail"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/bonito-table-textured-glass-detail.webp",
+      "width": 1333,
+      "height": 2000,
+      "alt": "Bonito table, textured glass detail",
+      "label": "Textured glass detail"
+    }
   ]
 }

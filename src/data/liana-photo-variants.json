@@ -1,5 +1,5 @@
 {
-  "version": "a647230f019e",
+  "version": "e1a4aae521a8",
   "widths": [
     320,
     640,
@@ -7,6 +7,11 @@
     1280
   ],
   "sources": {
+    "bonito-table-full-view": 1600,
+    "bonito-table-glass-and-weave-detail": 1600,
+    "bonito-table-glass-top-and-ombre-base-detail": 1600,
+    "bonito-table-ombre-weave-detail": 1600,
+    "bonito-table-textured-glass-detail": 1333,
     "caldo-cane-mirror-full-view": 1600,
     "caldo-cane-mirror-globe-light-detail": 1600,
     "caldo-cane-mirror-mirror-edge-detail": 1600,
