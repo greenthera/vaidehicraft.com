@@ -49,7 +49,7 @@ export function EventInviteActions() {
     }
   }
 
-  return <div className="mb-9 sm:mb-12">
+  return <div id="event-actions" className="mb-9 scroll-mt-28 sm:mb-12">
     {/* Equal-width actions with the collection link centred on its own row. */}
     <div className="mx-auto grid max-w-[560px] grid-cols-1 gap-3 sm:grid-cols-2">
       <a href={infinityVenueMapsUrl} target="_blank" rel="noopener noreferrer" aria-label="View event venue on Maps (opens in a new tab)" className={`button-primary ${buttonClass}`}>
