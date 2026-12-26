@@ -6,8 +6,8 @@ import Link from "next/link";
 import { PiCouchDuotone } from "react-icons/pi";
 import { infinityInsightsPath } from "@/lib/infinity-4-insights";
 import { assetPath } from "@/lib/site-path";
+import { infinityVenueMapsUrl } from "@/lib/announcement";
 
-const venue = "146/B, Althan - Sarsana Rd, near Khajod Chowkdi, Sarsana, Surat, Gujarat 395007";
 const buttonClass = "inline-flex min-h-12 items-center justify-center gap-2 px-5 py-3 text-sm uppercase transition-colors";
 
 export function EventInviteActions() {
@@ -52,7 +52,7 @@ export function EventInviteActions() {
   return <div className="mb-9 sm:mb-12">
     {/* Equal-width actions with the collection link centred on its own row. */}
     <div className="mx-auto grid max-w-[560px] grid-cols-1 gap-3 sm:grid-cols-2">
-      <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venue)}`} target="_blank" rel="noopener noreferrer" aria-label="View event venue on Maps (opens in a new tab)" className={`button-primary ${buttonClass}`}>
+      <a href={infinityVenueMapsUrl} target="_blank" rel="noopener noreferrer" aria-label="View event venue on Maps (opens in a new tab)" className={`button-primary ${buttonClass}`}>
         <IoLocationOutline aria-hidden="true" size={20} className="shrink-0" />View on Maps
       </a>
       <a href={assetPath("/events/infinity-4/vaidehi-craft-infinity-4.ics")} download="vaidehi-craft-infinity-4.ics" className={`button-primary ${buttonClass}`}>
