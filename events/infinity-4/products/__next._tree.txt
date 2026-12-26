@@ -1,6 +1,6 @@
 :HL["/_next/static/css/08f58a1c6b7ac696.css","style"]
 :HL["/_next/static/css/8ae18525bfc1d713.css","style"]
-:HL["/_next/static/css/d52a6ad43820e986.css","style"]
+:HL["/_next/static/css/a0556cd6bc7f04bc.css","style"]
 :HL["/fonts/century-gothic-mobile-82fa7dd7b5.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2","fetchPriority":"low","media":"(max-width: 750px)"}]
 :HL["/fonts/century-gothic-bold-mobile-fd967193c9.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2","fetchPriority":"low","media":"(max-width: 750px)"}]
 :HL["/images/events/infinity-4/liana/photography/spira-cane-floor-lamp-full-view.webp","image",{"fetchPriority":"high","imageSrcSet":"/images/events/infinity-4/liana/photography/responsive/a647230f019e/spira-cane-floor-lamp-full-view-320.webp 320w, /images/events/infinity-4/liana/photography/responsive/a647230f019e/spira-cane-floor-lamp-full-view-640.webp 640w, /images/events/infinity-4/liana/photography/responsive/a647230f019e/spira-cane-floor-lamp-full-view-960.webp 960w, /images/events/infinity-4/liana/photography/responsive/a647230f019e/spira-cane-floor-lamp-full-view-1280.webp 1280w, /images/events/infinity-4/liana/photography/spira-cane-floor-lamp-full-view.webp 1600w","imageSizes":"(max-width: 767px) 100vw, 43vw"}]
@@ -8,4 +8,4 @@
 3:[["children",{"s":"products","h":96,"c":"$Q4"}]]
 2:[["children",{"s":"infinity-4","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"events","h":64,"c":"$Q2"}]]
-0:{"b":"EPYfxYU2D9CctcdtKcXVP","t":{"t":{"s":"","h":20,"c":"$Q1"}}}
+0:{"b":"ZhM_0Z7syIHQXyH251QVm","t":{"t":{"s":"","h":20,"c":"$Q1"}}}
