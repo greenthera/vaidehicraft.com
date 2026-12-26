@@ -6,11 +6,16 @@ import images from "@/data/liana-event-images.json";
 
 // Homepage-only cut-outs on the card colour (#eae4d9), each product centred at the same size; other pages keep the original photos.
 const card = (name: string, alt: string) => ({ src: `/images/events/infinity-4/liana/home/${name}-home-card.webp`, width: 1600, height: 1200, alt });
+const productHref = (name: string) => {
+  const product = collection.products.find(item => item.name === name);
+  if (!product) throw new Error(`LIANA product "${name}" is missing from liana-collection.json`);
+  return `/events/infinity-4/products/${product.slug}`;
+};
 const featured = [
   { name: "Perla", type: "Floor lamp", image: card("perla", images.perla.alt) },
   { name: "Mirador", type: "Partition", image: card("mirador", images.mirador.alt) },
   { name: "Moraine", type: "Lounge chair", image: card("moraine", images.moraine.alt) },
-];
+].map(item => ({ ...item, href: productHref(item.name) }));
 
 export function HomeLianaCollection() {
   return <section aria-labelledby="home-liana-title" className="border-t-4 border-[#c06144] bg-[#244536] px-[var(--home-gutter)] py-10 text-[#f7f4ee] sm:py-14 lg:py-20">
@@ -22,11 +27,11 @@ export function HomeLianaCollection() {
         <p className="type-description text-[#d4ddd2]">{collection.heroLines[0]} {collection.heroLines[1]}</p>
       </header>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-4 lg:gap-7">
-        {featured.map(item => <figure key={item.name} className="min-w-0">
-          <div className="relative aspect-[4/3] overflow-hidden border border-[#dfc69b]/30 bg-[#eae4d9] sm:aspect-[4/5] lg:aspect-[4/3]">
-            <Image src={item.image.src} alt={item.image.alt} fill loading="lazy" sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 1099px) calc((100vw - 80px) / 3), 28vw" className="object-contain" />
+        {featured.map(item => <figure key={item.name} className="group relative min-w-0">
+          <div className="relative aspect-[4/3] overflow-hidden border border-[#dfc69b]/30 bg-[#eae4d9] transition-colors group-hover:border-[#dfc69b]/70 sm:aspect-[4/5] lg:aspect-[4/3]">
+            <Image src={item.image.src} alt={item.image.alt} fill loading="lazy" sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 1099px) calc((100vw - 80px) / 3), 28vw" className="object-contain transition-transform duration-500 motion-safe:group-hover:scale-[1.03]" />
           </div>
-          <figcaption className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-[#f7f4ee]/20 py-3 sm:py-4"><span className="text-lg sm:text-xl">{item.name}</span><span className="text-[10px] uppercase tracking-[0.12em] text-[#dfc69b]">{item.type}</span></figcaption>
+          <figcaption className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-[#f7f4ee]/20 py-3 sm:py-4"><Link href={item.href} className="text-lg after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-[#dfc69b] sm:text-xl">{item.name}</Link><span className="text-[10px] uppercase tracking-[0.12em] text-[#dfc69b]">{item.type}</span></figcaption>
         </figure>)}
       </div>
       <div className="mt-7 flex justify-center sm:mt-10">
