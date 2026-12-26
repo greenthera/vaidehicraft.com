@@ -26,8 +26,8 @@
 .galleryToolbar p{font-size:12px;color:#5b5446;margin:0}
 .galleryStage{position:relative;display:block;width:100%;height:clamp(340px,44vw,620px);overflow:hidden;background:#eae4d9;border:1px solid #d9d3c4;cursor:zoom-in;padding:0}
 .galleryPhoto{background:#eae4d9;object-fit:contain;object-position:center;transition:opacity 240ms ease}
-.galleryPhoto[data-orientation=landscape]{object-fit:cover}
-.enlargeIcon{position:absolute;right:16px;bottom:16px;display:flex;align-items:center;justify-content:center;width:40px;height:40px;background:#f7f4ee;color:#244536;border:1px solid #d9d3c4}
+.galleryPhoto[data-orientation=landscape]{object-fit:contain}
+.enlargeIcon{position:absolute;z-index:2;right:16px;bottom:16px;display:flex;align-items:center;justify-content:center;width:40px;height:40px;background:#f7f4ee;color:#244536;border:1px solid #d9d3c4}
 .galleryNavigation{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:16px}
 .thumbnails{display:flex;flex-wrap:wrap;gap:12px}
 .thumbnail{width:86px;padding:4px;border:1px solid #d9d3c4;background:transparent;color:#5b5446;cursor:pointer}

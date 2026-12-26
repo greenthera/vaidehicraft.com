@@ -4,7 +4,7 @@ import { EventProductLink } from "@/components/event-product-link";
 import { LianaProductGallery, type LianaGalleryView } from "@/components/liana-product-gallery";
 import galleryImages from "@/data/liana-product-galleries.json";
 import collection from "@/data/liana-collection.json";
-import images from "@/data/liana-collection-images.json";
+import images from "@/data/liana-event-images.json";
 import details from "@/data/liana-product-details.json";
 import { breadcrumbSchema, serializeJsonLd, metaDescription } from "@/lib/seo";
 import { InsightsShare } from "@/components/insights-share";

@@ -1,98 +1,288 @@
 {
   "perla": [
     {
-      "src": "/images/events/infinity-4/insights/look-three-times/liana-perla-cane-design-sketch.webp",
-      "alt": "Perla twisting cane lamp design sketch",
-      "label": "Design sketch",
-      "width": 1350,
-      "height": 1800
+      "src": "/images/events/infinity-4/liana/photography/perla-cane-floor-lamp-globe-and-weave-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Perla floor lamp, globe and weave detail",
+      "label": "Globe and weave detail"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/perla-cane-floor-lamp-illuminated-view.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Perla floor lamp, illuminated view",
+      "label": "Illuminated view"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/perla-cane-floor-lamp-illuminated-base-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Perla floor lamp, illuminated base detail",
+      "label": "Illuminated base detail"
     }
   ],
   "sylvana": [
     {
-      "src": "/images/events/infinity-4/insights/look-three-times/liana-sylvana-woven-light-detail.webp",
-      "alt": "Close-up of the woven petals and globe light on Sylvana",
-      "label": "Woven detail",
-      "width": 1800,
-      "height": 1476
+      "src": "/images/events/infinity-4/liana/photography/sylvana-cane-floor-lamp-woven-base-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Sylvana floor lamp, woven base detail",
+      "label": "Woven base detail"
     },
     {
-      "src": "/images/events/infinity-4/insights/look-three-times/liana-sylvana-full-design-sketch.webp",
-      "alt": "Sylvana full design sketch",
-      "label": "Design sketch",
-      "width": 1350,
-      "height": 1800
+      "src": "/images/events/infinity-4/liana/photography/sylvana-cane-floor-lamp-branching-light-detail.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "Sylvana floor lamp, branching light detail",
+      "label": "Branching light detail"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/sylvana-cane-floor-lamp-globe-and-petal-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Sylvana floor lamp, globe and petal detail",
+      "label": "Globe and petal detail"
     }
   ],
-  "orbi": [],
+  "orbi": [
+    {
+      "src": "/images/events/infinity-4/liana/photography/orbi-cane-floor-lamp-woven-pod-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Orbi floor lamp, woven pod detail",
+      "label": "Woven pod detail"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/orbi-cane-floor-lamp-woven-connection-detail.webp",
+      "width": 1333,
+      "height": 2000,
+      "alt": "Orbi floor lamp, woven connection detail",
+      "label": "Woven connection detail"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/orbi-cane-floor-lamp-illuminated-pod-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Orbi floor lamp, illuminated pod detail",
+      "label": "Illuminated pod detail"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/orbi-cane-floor-lamp-illuminated-view.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Orbi floor lamp, illuminated view",
+      "label": "Illuminated view"
+    }
+  ],
   "spira": [
     {
-      "src": "/images/events/infinity-4/insights/look-three-times/liana-spira-cane-floor-lamp.webp",
-      "alt": "Spira cane floor lamp in its interior setting",
-      "label": "In the room",
-      "width": 1800,
-      "height": 1629
+      "src": "/images/events/infinity-4/liana/photography/spira-cane-floor-lamp-illuminated-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Spira floor lamp, illuminated detail",
+      "label": "Illuminated detail"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/spira-cane-floor-lamp-base-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Spira floor lamp, base detail",
+      "label": "Base detail"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/spira-cane-floor-lamp-spiral-weave-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Spira floor lamp, spiral weave detail",
+      "label": "Spiral weave detail"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/spira-cane-floor-lamp-woven-form-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Spira floor lamp, woven form detail",
+      "label": "Woven form detail"
     }
   ],
   "dew-pod": [
     {
-      "src": "/images/events/infinity-4/insights/look-three-times/liana-dew-pod-cane-swing.webp",
-      "alt": "Dew-Pod woven swing and upholstered cushions",
-      "label": "Closer view",
-      "width": 1024,
-      "height": 1081
+      "src": "/images/events/infinity-4/liana/photography/dew-pod-cane-swing-side-view.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Dew-Pod swing, side view",
+      "label": "Side view"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/dew-pod-cane-swing-seat-cushion-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Dew-Pod swing, seat cushion detail",
+      "label": "Seat cushion detail"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/dew-pod-cane-swing-teardrop-frame-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Dew-Pod swing, teardrop frame detail",
+      "label": "Teardrop frame detail"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/dew-pod-cane-swing-woven-interior-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Dew-Pod swing, woven interior detail",
+      "label": "Woven interior detail"
     }
   ],
   "moraine": [
     {
-      "src": "/images/events/infinity-4/insights/look-three-times/liana-moraine-lounge-chair-and-footrest.webp",
-      "alt": "Moraine lounge chair and footrest in a sunlit interior",
-      "label": "In the room",
-      "width": 1800,
-      "height": 736
+      "src": "/images/events/infinity-4/liana/photography/moraine-cane-lounge-chair-chair-and-ottoman.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Moraine lounge chair, chair and ottoman",
+      "label": "Chair and ottoman"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/moraine-cane-lounge-chair-seat-and-ottoman-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Moraine lounge chair, seat and ottoman detail",
+      "label": "Seat and ottoman detail"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/moraine-cane-lounge-chair-woven-back-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Moraine lounge chair, woven back detail",
+      "label": "Woven back detail"
     }
   ],
   "fuego": [
     {
-      "src": "/images/events/infinity-4/insights/cane-bending/cane-bench-reed-back-detail.webp",
-      "alt": "Detail of the Fuego bench reed back",
-      "label": "Reed detail",
-      "width": 450,
-      "height": 440
+      "src": "/images/events/infinity-4/liana/photography/fuego-cane-bench-reed-back-detail.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "Fuego bench, reed back detail",
+      "label": "Reed back detail"
     },
     {
-      "src": "/images/events/infinity-4/insights/living-room/curved-cane-bench-design-sketch.webp",
-      "alt": "Fuego curved bench design sketch",
-      "label": "Design sketch",
-      "width": 900,
-      "height": 672
+      "src": "/images/events/infinity-4/liana/photography/fuego-cane-bench-curved-seat-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Fuego bench, curved seat detail",
+      "label": "Curved seat detail"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/fuego-cane-bench-woven-seating-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Fuego bench, woven seating detail",
+      "label": "Woven seating detail"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/fuego-cane-bench-woven-base-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Fuego bench, woven base detail",
+      "label": "Woven base detail"
     }
   ],
   "mirador": [
     {
-      "src": "/images/events/infinity-4/insights/look-three-times/liana-mirador-cane-partition.webp",
-      "alt": "Mirador arched panels and patterned inlays",
-      "label": "Panel detail",
-      "width": 1800,
-      "height": 791
+      "src": "/images/events/infinity-4/liana/photography/mirador-cane-partition-mosaic-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Mirador partition, mosaic detail",
+      "label": "Mosaic detail"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/mirador-cane-partition-frame-and-weave-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Mirador partition, frame and weave detail",
+      "label": "Frame and weave detail"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/mirador-cane-partition-circular-inlay-detail.webp",
+      "width": 1333,
+      "height": 2000,
+      "alt": "Mirador partition, circular inlay detail",
+      "label": "Circular inlay detail"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/mirador-cane-partition-blue-glass-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Mirador partition, blue glass detail",
+      "label": "Blue glass detail"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/mirador-cane-partition-mosaic-panel-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Mirador partition, mosaic panel detail",
+      "label": "Mosaic panel detail"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/mirador-cane-partition-wooden-arch-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Mirador partition, wooden arch detail",
+      "label": "Wooden arch detail"
     }
   ],
   "caldo": [
     {
-      "src": "/images/events/infinity-4/insights/cane-bending/cane-mirror-design-sketch.webp",
-      "alt": "Caldo mirror design sketch",
-      "label": "Design sketch",
-      "width": 600,
-      "height": 878
+      "src": "/images/events/infinity-4/liana/photography/caldo-cane-mirror-globe-light-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Caldo mirror, globe light detail",
+      "label": "Globe light detail"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/caldo-cane-mirror-woven-frame-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Caldo mirror, woven frame detail",
+      "label": "Woven frame detail"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/caldo-cane-mirror-mirror-edge-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Caldo mirror, mirror edge detail",
+      "label": "Mirror edge detail"
     }
   ],
   "prairie": [
     {
-      "src": "/images/events/infinity-4/insights/look-three-times/liana-prairie-console-table-detail.webp",
-      "alt": "Prairie patterned wooden top and cane weave detail",
-      "label": "Table detail",
-      "width": 1670,
-      "height": 495
+      "src": "/images/events/infinity-4/liana/photography/prairie-cane-console-table-woven-base-detail.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "Prairie console table, woven base detail",
+      "label": "Woven base detail"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/prairie-cane-console-table-wooden-top-detail.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Prairie console table, wooden top detail",
+      "label": "Wooden top detail"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/prairie-cane-console-table-console-side-view.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "Prairie console table, console side view",
+      "label": "Console side view"
+    },
+    {
+      "src": "/images/events/infinity-4/liana/photography/prairie-cane-console-table-top-and-weave-detail.webp",
+      "width": 2000,
+      "height": 1124,
+      "alt": "Prairie console table, top and weave detail",
+      "label": "Top and weave detail"
     }
   ]
 }

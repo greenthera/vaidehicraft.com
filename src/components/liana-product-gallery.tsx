@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { IoExpandOutline } from "react-icons/io5";
 import Image from "@/components/site-image";
 import { ProductImageViewer } from "@/components/product-image-viewer";
@@ -11,23 +11,29 @@ export type LianaGalleryView = { src: string; alt: string; label: string; width:
 
 export function LianaProductGallery({ views, name, description }: { views: LianaGalleryView[]; name: string; description: string }) {
   const [active, setActive] = useState(0);
-  const [previous, setPrevious] = useState(0);
-  const [loaded, setLoaded] = useState(0);
-  const loadedIndex = useRef(0);
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
   const photoSources = [...new Set(views.map(view => view.src))];
   function select(index: number) {
     if (index === active) return;
-    setPrevious(loadedIndex.current);
-    setLoaded(-1);
     setActive(index);
   }
   const current = views[active];
   return <div data-liana-gallery>
     <div className={styles.galleryToolbar}><p>Choose a view below or select the image to enlarge.</p><ProductShare name={name} description={description} /></div>
     <button type="button" aria-label={`Enlarge ${name}: ${current.label}`} className={styles.galleryStage} onClick={() => setViewerIndex(photoSources.indexOf(current.src))}>
-      <Image src={views[previous].src} alt="" fill sizes="(max-width: 767px) 86vw, 80vw" className={styles.galleryPhoto} data-orientation={views[previous].width > views[previous].height ? "landscape" : "portrait"} style={{ opacity: loaded === active ? 0 : 1, transform: `scale(${views[previous].zoom || 1})` }} />
-      <Image key={active} src={current.src} alt={current.alt} fill sizes="(max-width: 767px) 86vw, 80vw" className={styles.galleryPhoto} data-orientation={current.width > current.height ? "landscape" : "portrait"} style={{ opacity: loaded === active ? 1 : 0, transform: `scale(${current.zoom || 1})` }} onLoad={() => { loadedIndex.current = active; setLoaded(active); }} />
+      {/* Keep full-size views mounted so nearby lazy loading and decoding happen before selection. */}
+      {views.map((view, index) => <Image
+        key={`${view.src}-${index}`}
+        src={view.src}
+        alt={index === active ? view.alt : ""}
+        aria-hidden={index !== active}
+        fill
+        loading="lazy"
+        sizes="(max-width: 767px) 86vw, 80vw"
+        className={styles.galleryPhoto}
+        data-orientation={view.width > view.height ? "landscape" : "portrait"}
+        style={{ opacity: index === active ? 1 : 0, zIndex: index === active ? 1 : 0, transform: `scale(${view.zoom || 1})` }}
+      />)}
       <span className={styles.enlargeIcon} aria-hidden="true"><IoExpandOutline size={21} /></span>
     </button>
     <div className={styles.galleryNavigation}>

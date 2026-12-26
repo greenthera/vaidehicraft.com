@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props) {
   const liana = findLianaDetail(slug);
   if (liana) {
     const item = lianaProducts.find(product => product.slug === slug)!;
-    const images = (await import("@/data/liana-collection-images.json")).default;
+    const images = (await import("@/data/liana-event-images.json")).default;
     const image = images[item.image as keyof typeof images].src;
     const metadata = pageMetadata(liana.metaTitle, liana.metaDescription, infinityProductPath(slug), image, false);
     return { ...metadata, title: liana.metaTitle, openGraph: { ...metadata.openGraph, title: liana.metaTitle }, twitter: { ...metadata.twitter, title: liana.metaTitle } };

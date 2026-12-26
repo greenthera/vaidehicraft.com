@@ -1,0 +1,62 @@
+{
+  "perla": {
+    "src": "/images/events/infinity-4/liana/photography/perla-cane-floor-lamp-full-view.webp",
+    "width": 1600,
+    "height": 2000,
+    "alt": "Perla floor lamp, full view"
+  },
+  "sylvana": {
+    "src": "/images/events/infinity-4/liana/photography/sylvana-cane-floor-lamp-full-view.webp",
+    "width": 1600,
+    "height": 2000,
+    "alt": "Sylvana floor lamp, full view"
+  },
+  "orbi": {
+    "src": "/images/events/infinity-4/liana/photography/orbi-cane-floor-lamp-full-view.webp",
+    "width": 1600,
+    "height": 2000,
+    "alt": "Orbi floor lamp, full view"
+  },
+  "spira": {
+    "src": "/images/events/infinity-4/liana/photography/spira-cane-floor-lamp-full-view.webp",
+    "width": 1600,
+    "height": 2000,
+    "alt": "Spira floor lamp, full view"
+  },
+  "dew-pod": {
+    "src": "/images/events/infinity-4/liana/photography/dew-pod-cane-swing-full-view.webp",
+    "width": 1600,
+    "height": 2000,
+    "alt": "Dew-Pod swing, full view"
+  },
+  "moraine": {
+    "src": "/images/events/infinity-4/liana/photography/moraine-cane-lounge-chair-full-view.webp",
+    "width": 2000,
+    "height": 1333,
+    "alt": "Moraine lounge chair, full view"
+  },
+  "fuego": {
+    "src": "/images/events/infinity-4/liana/photography/fuego-cane-bench-full-view.webp",
+    "width": 2000,
+    "height": 1124,
+    "alt": "Fuego bench, full view"
+  },
+  "mirador": {
+    "src": "/images/events/infinity-4/liana/mirador-liana-cane-design.webp",
+    "width": 1639,
+    "height": 959,
+    "alt": "Mirador partition with arched cane panels and patterned inlays"
+  },
+  "caldo": {
+    "src": "/images/events/infinity-4/liana/photography/caldo-cane-mirror-full-view.webp",
+    "width": 1600,
+    "height": 2000,
+    "alt": "Caldo mirror, full view"
+  },
+  "prairie": {
+    "src": "/images/events/infinity-4/liana/photography/prairie-cane-console-table-full-view.webp",
+    "width": 2000,
+    "height": 1333,
+    "alt": "Prairie console table, full view"
+  }
+}

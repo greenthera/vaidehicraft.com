@@ -126,7 +126,7 @@ for (const route of routes) {
       assert(html.includes('CollectionPage'), 'Missing collection structured data');
       for (const product of lianaCollection.products) assert(html.includes(`href="${base}${eventRoot}/${product.slug}/"`), `Missing LIANA link: ${product.slug}`);
       for (const filter of ['All designs', 'Lighting', 'Seating', 'Swings', 'Décor', 'Tables']) assert(html.includes(`>${filter}</button>`), `Missing LIANA filter: ${filter}`);
-      for (const image of Object.values(JSON.parse(fs.readFileSync('src/data/liana-collection-images.json', 'utf8')))) assert(html.includes(`${base}${image.src}`), `Missing LIANA image: ${image.src}`);
+      for (const image of Object.values(JSON.parse(fs.readFileSync('src/data/liana-event-images.json', 'utf8')))) assert(html.includes(`${base}${image.src}`), `Missing LIANA image: ${image.src}`);
     }
     if (route !== eventRoot) {
       const slug = route.split('/').pop();
@@ -136,6 +136,14 @@ for (const route of routes) {
       assert(html.includes(`href="${base}${inquiryPath}/"`), `Missing product inquiry: ${route}`);
       if (detail) {
         assert(html.includes(`data-liana-product="${slug}"`), `Missing LIANA detail content: ${route}`);
+        const imageKey = lianaCollection.products.find(product => product.slug === slug).image;
+        const eventImages = JSON.parse(fs.readFileSync('src/data/liana-event-images.json', 'utf8'));
+        const galleryImages = JSON.parse(fs.readFileSync('src/data/liana-product-galleries.json', 'utf8'));
+        for (const image of [eventImages[imageKey], ...galleryImages[imageKey]]) {
+          assert(fs.existsSync(path.join('public', image.src)), `Missing LIANA photo file: ${image.src}`);
+          assert(html.includes(`${base}${image.src}`), `Missing assigned LIANA photo on ${slug}: ${image.src}`);
+        }
+
         assert(html.includes(`<title>${detail.metaTitle}</title>`), `Wrong LIANA product metadata: ${route}`);
         assert(!html.includes('Standard size: L __') && !html.includes('Catalogue shoot image'), `Draft placeholders must not appear: ${route}`);
         assert(html.includes('data-liana-gallery') && html.includes('Gallery views of '), `Missing LIANA thumbnail gallery: ${route}`);

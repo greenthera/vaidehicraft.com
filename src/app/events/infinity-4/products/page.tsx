@@ -3,7 +3,7 @@ import Image from "@/components/site-image";
 import { EventProductLink } from "@/components/event-product-link";
 import { LianaCollectionGrid } from "@/components/liana-collection-grid";
 import collection from "@/data/liana-collection.json";
-import images from "@/data/liana-collection-images.json";
+import images from "@/data/liana-event-images.json";
 import { infinityProductsPath } from "@/lib/infinity-4";
 import { metadataOrigin, pageMetadata, pageUrl, serializeJsonLd } from "@/lib/seo";
 import styles from "./collection.module.css";
